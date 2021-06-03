@@ -1,0 +1,17 @@
+############################################################################
+### input: medical为double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+### 例如：
+
+############################################################################
+### 1: 根据医疗评分计算重疾险评分规则
+println(" start multiple_life ... ");
+if (medical != nil) {
+  println("medical = " + medical[0]);
+
+  let lRatio = 0.83;
+  let lConstant = 10;
+
+  return max(medical[0] * lRatio, medical[0] - lConstant);
+}
+

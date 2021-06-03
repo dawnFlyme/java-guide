@@ -1,0 +1,26 @@
+package com.aviator.expression;
+
+import com.googlecode.aviator.AviatorEvaluator;
+
+public class AviatorInit {
+    public static void Init() {
+        System.out.println("*************** AviatorInit *********  ");
+        //AviatorEvaluator.addFunction(new ConcatFunction());
+        AviatorEvaluator.addFunction(new ContainsFunction());
+        AviatorEvaluator.addFunction(new StartWithFunction());
+        AviatorEvaluator.addFunction(new EndWithFunction());
+        AviatorEvaluator.addFunction(new StrlengthFunction());
+        AviatorEvaluator.addFunction(new SubstringFunction());
+        AviatorEvaluator.addFunction(new ToStringFunction());
+        AviatorEvaluator.addFunction(new IsStringFunction());
+        AviatorEvaluator.addFunction(new MD5Function());
+        AviatorEvaluator.addFunction(new UnixTimestampFunction());
+        AviatorEvaluator.addFunction(new EqualsFunction());
+        AviatorEvaluator.addFunction(new StripPrefix());
+        AviatorEvaluator.addFunction(new StripSuffix());
+        AviatorEvaluator.addFunction(new CeilFunction());
+        AviatorEvaluator.addFunction(new FloorFunction());
+        AviatorEvaluator.addFunction(new MaxFunction());
+        AviatorEvaluator.addFunction(new MapFunction());
+    }
+}

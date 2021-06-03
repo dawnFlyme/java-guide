@@ -1,0 +1,155 @@
+############################################################################
+### input: yibao, yikang, jindou, bairong, haisheng; 均为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+### 例如：
+###    province 为四川时，不会查询海盛的数据;
+###    province 为重庆时，不会查询数联易康的数据;
+###    既不是四川、也不是重庆时，才会查询金豆的数据;
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start life ... ");
+let yb = -1.0;
+if (yibao != nil) {
+    yb = ceil(yibao[0]/8) + 0.7797;
+    if (yb > 99.7797) {
+        yb = 99.7797;
+    }
+}
+println("yb = " + yb);
+
+let jd1 = -1.0;
+let jd2 = -1.0;
+
+if (jindou != nil) {
+    jd1 = jindou[0];
+    if (jd1 >= 10.0) {
+        jd1 = jd1 - 10;
+    }
+
+    jd2 = jindou[1];
+}
+println("jd1 = " + jd1);
+println("jd2 = " + jd2);
+
+let yk1 = -1.0;
+let yk2 = -1.0;
+
+if (yikang != nil) {
+    yk1 = yikang[0];
+    if (yk1 >= 10.0) {
+        yk1 = yk1 - 10;
+    }
+
+    yk2 = yikang[1];
+}
+println("yk1 = " + yk1);
+println("yk2 = " + yk2);
+
+
+let hs1 = -1.0;
+let hs2 = -1.0;
+
+if (haisheng != nil) {
+    hs1 = haisheng[0];
+    if (hs1 >= 10.0) {
+        hs1 = hs1 - 10;
+    }
+
+    hs2 = haisheng[1];
+}
+println("hs1 = " + hs1);
+println("hs2 = " + hs2);
+
+
+let br1 = -1.0;
+let br2 = -1.0;
+
+if (bairong != nil) {
+    br1 = bairong[0];
+    br2 = bairong[1];
+}
+println("br1 = " + br1);
+println("br2 = " + br2);
+
+
+### 2: 根据调整后的分数计算评分结果
+
+### 首先看地方数据源的评分结果；
+### 如果当前查询城市是“四川”，“数联易康”的数据不空;
+### 如果当前查询城市是“重庆”，“海盛”的数据不空;
+
+### TBD: 后续应该还是需要 province 这个变量
+
+### 设置随机数取值范围
+let max = 29;
+let min = 5;
+
+### 如果城市是 四川
+if (yikang != nil) {
+
+    let final = 0;
+
+    if (yk2 >= 80) {
+        return yk2;
+    }
+
+    if (br2 >= 95) {
+        return br2;
+    }
+
+    if (yk1 > 0) {
+        return yk1;
+    }
+
+    if(yb != -1.0){
+       return yb;
+    }
+
+    ### 前四个条件均不满足时 则按在5-29之间随机取分
+    println("max = " + max);
+    return 1;
+}
+
+### 如果城市是  重庆
+if (haisheng != nil) {
+    if (hs2 > 80) {
+        return hs2;
+    }
+
+    if (br2 >= 95) {
+        return br2;
+    }
+
+    if (hs1 > 0) {
+        return hs1;
+    }
+
+    if(yb != -1.0){
+       return yb;
+    }
+
+    ### 前四个条件均不满足时 则按在5-29之间随机取分
+    return 2;
+}
+
+### 如果没有当地数据源(既非 四川、也非 重庆)
+
+if (jd2 >= 80) {
+    return jd2;
+}
+
+if (br2 >= 95) {
+    return br2;
+}
+
+if (jd1 > 0) {
+    return jd1;
+}
+
+if(yb != -1.0){
+   return yb;
+}
+
+### 前四个条件均不满足时 则按在5-29之间随机取整数
+return floor(rand()*(max - min+ 1)) + min;
+

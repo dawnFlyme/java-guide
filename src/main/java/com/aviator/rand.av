@@ -1,0 +1,31 @@
+############################################################################
+### input: min max 均为 int类型
+### 随机取整函数，如果没有穿min max则变量为 nil;
+############################################################################
+### 默认设置5-24之间随机取整函数
+fn cusRand(min,max) {
+   println("min:"+min);
+   println("max:"+max);
+
+   return floor(rand()*(max - min+ 1)) + min;
+}
+
+let tMax = 24;
+let tMin = 5;
+
+if(max != nil){
+   tMax = max;
+}
+
+if(min != nil){
+   tMin = min;
+}
+
+### 若存在min大于max则置换
+if(tMin > tMax){
+   let  temp = tMin;
+   tMin = tMax;
+   tMax = temp;
+}
+
+return cusRand(tMin,tMax);
