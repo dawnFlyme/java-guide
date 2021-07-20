@@ -1,0 +1,30 @@
+############################################################################
+### input:  bairong tongdun,为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start pa002 ... ");
+
+let br1 = -1.0;
+let br2 = -1.0;
+let td  = -1.0;
+let basic_score  = 95.723;
+
+let a = multiply(basic_score,0.83M);
+let t1=  0.0 + 99.7797M;
+
+##println(subtract(65.4578  , 5.0));
+println(subtract(t1  , 5.0));
+
+let br1 = -1.0;
+let br2 = -1.0;
+let br2_original = -1.0;
+
+let t= tongdun[0];
+
+println(t1);
+println(tongdun[0]);
+println('t:'+plus(44.0 ,25.4458M));
+
+
+return br2;

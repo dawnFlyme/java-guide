@@ -1,0 +1,45 @@
+package com.aviator;
+
+import cn.hutool.core.io.FileUtil;
+import com.aviator.expression.AviatorInit;
+import com.googlecode.aviator.AviatorEvaluator;
+import com.googlecode.aviator.Expression;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class CI001002_Test {
+    public static void main(String[] args) {
+
+
+        String name = "ci_v001002.av";
+
+        String ci_v001002 = FileUtil.readString("F:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
+                "utf-8");
+
+
+        AviatorInit.Init();
+
+        Map<String, Object> params = new HashMap<>();
+
+        Double[] yibao = {83.3300};
+        Double[] tongdun = {44.0};
+        Double[] baihang = {564.00};
+        Double[] jindou = {0.00,0.00};
+        Double[] yilianzhong = {52.8894,44.9994};
+        Double[] br = { 20.4459,0.00};
+        params.put("yibao",yibao);
+        params.put("tongdun",null);
+        params.put("yilianzhong",null);
+        params.put("baihang",baihang);
+        params.put("yikang",null);
+        params.put("jindou",null);
+        params.put("bairong",br);
+        params.put("haisheng",null);
+        Expression compile1 = AviatorEvaluator.compile(ci_v001002);
+        Object execute1 = compile1.execute(params);
+        System.out.println("av:" + execute1);
+
+
+    }
+}

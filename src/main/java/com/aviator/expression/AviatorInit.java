@@ -20,7 +20,9 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new StripSuffix());
         AviatorEvaluator.addFunction(new CeilFunction());
         AviatorEvaluator.addFunction(new FloorFunction());
-        AviatorEvaluator.addFunction(new MaxFunction());
-        AviatorEvaluator.addFunction(new MapFunction());
+        AviatorEvaluator.addFunction(new PlusFunction());
+        AviatorEvaluator.addFunction(new MultiplyFunction());
+        AviatorEvaluator.addFunction(new SubtractFunction());
+//        AviatorEvaluator.addFunction(new MapFunction());
     }
 }

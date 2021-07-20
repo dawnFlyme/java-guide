@@ -10,10 +10,12 @@
 println(" start life ... ");
 let yb = -1.0;
 if (yibao != nil) {
-    yb = ceil(yibao[0]/8) + 0.7797;
-    if (yb > 99.7797) {
-        yb = 99.7797;
-    }
+
+let a  = yibao[0] + 0.244M;
+println("a = " + a);
+
+return a;
+
 }
 println("yb = " + yb);
 

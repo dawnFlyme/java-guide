@@ -1,12 +1,85 @@
 package com.test;
 
+import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import cn.hutool.json.JSONUtil;
+import com.test.multiple_v001002.MultipleV001002Data;
+import org.apache.commons.codec.digest.DigestUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Test {
     public static void main(String[] args) {
-        JSONObject json = JSONUtil.parseObj(new Tke1022Param(), false,true);
-
-        System.out.println( json.toStringPretty());
+        generatedigest();
     }
+
+    public static void generatedigest() {
+
+
+        List<People> peopleList = new ArrayList<>();
+        JSONArray params = new JSONArray();
+
+
+        peopleList = MultipleV001002Data.guoFuList;
+
+
+
+        Company company =CompanyData.buildCompany("bee", "prod","L001002");
+
+
+
+        String Url =  CompanyData.getUrl(company);
+        peopleList.forEach(people -> {
+            JSONObject jsonObject = new JSONObject(true);
+            jsonObject.putOpt("idMd5", people.getIdMd5());
+            jsonObject.putOpt("phoneMd5", people.getPhoneMd5());
+            jsonObject.putOpt("nameMd5", people.getNameMd5());
+            jsonObject.putOpt("timestamp", people.getTimestamp());
+            String serialNo = GeneratorUtils.genSerialNo();
+            jsonObject.putOpt("reqSerialNo", serialNo);
+            jsonObject.putOpt("sex", people.getSex());
+            jsonObject.putOpt("birthday", people.getBirthday());
+            jsonObject.putOpt("insureProvince", people.getInsureProvince());
+            jsonObject.putOpt("queryTime", people.getQueryTime());
+            StringBuilder stringBuilder = new StringBuilder();
+            Object[] arr = jsonObject.keySet().toArray();
+            Arrays.sort(arr);
+            for (Object key : arr) {
+                if (jsonObject.get(key) != null && !"timestamp".equals(key)) {
+                    stringBuilder.append(jsonObject.get(key)).append("_");
+                }
+            }
+            stringBuilder.append(jsonObject.get("timestamp")).append("_").append(company.getAppKey());
+            String signByMd5 = DigestUtils.md5Hex(stringBuilder.toString()).toUpperCase();
+
+            jsonObject.putOpt("digest", signByMd5);
+
+            String result2 = "idMd5:" + people.getIdMd5() + "\n" +
+                    "phoneMd5:" + people.getPhoneMd5() + "\n" +
+                    "nameMd5:" + people.getNameMd5() + "\n" +
+                    "timestamp:" + people.getTimestamp() + "\n" +
+                    "digest:" + signByMd5 + "\n" +
+                    "reqSerialNo:" + serialNo + "\n" +
+                    "sex:" + people.getSex() + "\n" +
+                    "birthday:" + people.getBirthday() + "\n" +
+                    "insureProvince:" + people.getInsureProvince() + "\n" +
+                    "queryTime:" + people.getQueryTime() + "";
+//            System.out.println(result2);
+            System.out.println("--------------------");
+
+            String result = "-d'idMd5=" + people.getIdMd5() + "&phoneMd5=" + people.getPhoneMd5() + "&nameMd5=" + people.getNameMd5() + "&timestamp=" + people.getTimestamp() + "&digest=" + signByMd5 + "&reqSerialNo=" + serialNo + "&sex=" + people.getSex() + "&birthday=" + people.getBirthday() + "&queryTime=" + people.getQueryTime() + "&insureProvince=" + people.getInsureProvince() + "'";
+            System.out.println("curl " + result + " " + Url);
+            System.out.println("--------------------");
+
+//            params.add(jsonObject);
+
+
+        });
+
+
+//        System.out.println(params);
+    }
+
+
 }

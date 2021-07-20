@@ -1,0 +1,60 @@
+############################################################################
+### input:  bairong tongdun,为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start pa_v001002 ... ");
+
+
+let br1 = -1.0;
+let br1_original = -1.0;
+let br2 = -1.0;
+let suffix_val = 0.4459M;
+
+### 1: 调整百荣评分
+if (bairong != nil) {
+    br1_original = bairong[0];
+    br1 = br1_original;
+    br2 = bairong[1];
+    if(br1_original >= 50.0 && br1_original <= 99.4459){
+         br1 = floor(1.06 * br1_original) + suffix_val
+    }elsif(br1 >= 30.0){
+         br1 = floor(1.1 * br1_original)  + suffix_val
+    }elsif(br1 < 30.0){
+         br1 = floor(0.95 * br1_original) + suffix_val
+    }
+}
+println("br1_original = " + br1_original +" br1 = " + br1);
+println("br2 = " + br2);
+
+### 2: 调用同盾评分
+let td  = -1.0;
+let td_original  = -1.0;
+if (tongdun != nil) {
+    td_original = tongdun[0];
+    td = plus(tongdun[0] , 25.4458M);
+}
+println("td_original = " + td_original +" td = " + td);
+
+
+### 3: 根据调整后的分数计算评分结果
+
+let score  = 0.0;
+let scorelist = seq.list();
+
+
+if (br1_original >= 0) {
+    seq.add(scorelist, br1);
+}
+
+if (br2 >= 96) {
+   seq.add(scorelist, br2);
+}
+
+if (td_original >= 0) {
+   seq.add(scorelist, td);
+}
+
+println("scorelist: " + scorelist);
+
+return is_empty(scorelist) ? score : seq.max(scorelist);

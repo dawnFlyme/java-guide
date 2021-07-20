@@ -1,0 +1,200 @@
+############################################################################
+### input: yibao, yikang, jindou, bairong, haisheng,yilianzhong; 均为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start ci_v001002 ... ");
+###调整亿保评分
+let yb = -1.0;
+let yb_original = -1.0;
+if (yibao != nil) {
+    yb_original = yibao[0];
+    yb = ceil(yb_original/8) + 0.7797;
+    if (yb > 99.7797) {
+        yb = 0.0 + 99.7797M;
+    }
+}
+println("yb_original = " + yb_original + " yb = " + yb);
+
+###调整金豆评分
+let jd1 = -1.0;
+let jd1_original = -1.0;
+let jd2 = -1.0;
+
+if (jindou != nil) {
+    jd1_original = jindou[0];
+    jd1 = jd1_original;
+    if (jd1 >= 5) {
+        jd1 = jd1 - 5;
+    }
+    jd2 = jindou[1];
+}
+println("jd1_original = " + jd1_original + " jd1 = " + jd1);
+println("jd2 = " + jd2);
+
+###调整易康评分
+let yk1_original = -1.0;
+let yk1 = -1.0;
+let yk2 = -1.0;
+
+if (yikang != nil) {
+    yk1_original = yikang[0];
+    yk1 = yk1_original;
+    if (yk1 >= 5) {
+        yk1 = yk1 - 5;
+    }
+    yk2 = yikang[1];
+}
+println("yk1_original = " + yk1_original + " yk1 = " + yk1);
+println("yk2 = " + yk2);
+
+###调整海盛评分
+let hs1_original = -1.0;
+let hs1 = -1.0;
+let hs2 = -1.0;
+
+if (haisheng != nil) {
+    hs1_original = haisheng[0];
+    hs1 = hs1_original;
+    if (hs1 >= 5) {
+        hs1 = hs1 - 5;
+    }
+    hs2 = haisheng[1];
+}
+println("hs1_original = " + hs1_original + " hs1 = " + hs1);
+println("hs2 = " + hs2);
+
+###调整易联众评分
+
+let ylz1_original = -1.0;
+let ylz1 = -1.0;
+let ylz2 = -1.0;
+
+if (yilianzhong != nil) {
+    ylz1_original = yilianzhong[0];
+    ylz1 = ylz1_original;
+    if (ylz1 >= 5) {
+      ylz1 = ylz1 - 5;
+    }
+    ylz2 = yilianzhong[1];
+}
+println("ylz1_original = " + ylz1_original + " ylz1 = " + ylz1);
+println("ylz2 = " + ylz2);
+
+
+let br1 = -1.0;
+let br2 = -1.0;
+let br2_original = -1.0;
+
+if (bairong != nil) {
+    br1 = bairong[0];
+    br2_original = bairong[1];
+    br2 = br2_original;
+    if br2 == 95.6659{
+       br2 = 0.0 + 50.6659M;
+    } elsif br2 == 96.6659 {
+       br2 = 0.0 + 60.6659M;
+    } elsif br2 == 97.6659 {
+       br2 = 0.0 + 70.6659M;
+    }
+}
+println("br1 = " + br1);
+println("br2_original = " + br2_original + " br2 = " + br2);
+
+
+###计算结果1（不含亿保评分，只考虑其他数据源的评分）：
+   ##（1）各数据源反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果1=纳入计算范畴的各数据源的各调整后的评分取最大值，如果没有任何数据符合计算范畴，取0
+
+   ##设置各数据源评分标准
+let jd1_standard = 40;
+let jd2_standard = 80;
+let yk1_standard = 40;
+let yk2_standard = 80;
+let hs1_standard = 40;
+let hs2_standard = 80;
+let ylz1_standard = 40;
+let ylz2_standard = 80;
+let br1_standard = 101;
+let br2_standard = 96;
+let yb_compare = 50;
+
+let calc_score1  = 0.0;
+let scorelist = seq.list();
+
+if(jindou != nil){
+  if (jd1_original >= jd1_standard) {
+      seq.add(scorelist, jd1);
+  }
+
+  if (jd2 >= jd2_standard) {
+      seq.add(scorelist, jd1);
+  }
+}
+
+if (yikang != nil) {
+     if (yk1_original >= yk1_standard) {
+        seq.add(scorelist, yk1);
+     }
+     if (yk2 >= yk2_standard) {
+        seq.add(scorelist, yk2);
+     }
+}
+
+if (haisheng != nil) {
+     if (hs1_original >= hs1_standard) {
+        seq.add(scorelist, hs1);
+     }
+     if (hs2 >= hs2_standard) {
+        seq.add(scorelist, hs2);
+     }
+}
+
+if (yilianzhong != nil) {
+     if (ylz1_original >= ylz1_standard) {
+        seq.add(scorelist, ylz1);
+     }
+     if (ylz2 >= ylz2_standard) {
+        seq.add(scorelist, ylz2);
+     }
+}
+
+if (bairong != nil) {
+     if (br1 >= br1_standard) {
+        seq.add(scorelist, br1);
+     }
+     if (br2_original >= br2_standard) {
+        seq.add(scorelist, br2);
+     }
+}
+
+println("score1 list = " + scorelist);
+calc_score1 = is_empty(scorelist) ? calc_score1 : seq.max(scorelist);
+
+###计算结果2：（考虑亿保）：
+   ##（1）如果亿保评分>=50分，取max(亿保，计算结果1）；
+   ##（2）如果亿保评分<50分，且计算结果1>0, 取计算结果1；
+   ##（3）如果亿保评分<50分，且计算结果1=0，取亿保评分
+
+let calc_score2 = -1.0;
+if(yb_original >= yb_compare){
+    calc_score2 =  max(yb,calc_score1);
+}elsif(yb_original < yb_compare && calc_score1 > 0){
+    calc_score2 = calc_score1;
+}elsif(yb_original < yb_compare && calc_score1 == 0){
+    calc_score2 =  yb;
+}
+
+   ##计算结果2即为最终结果。如果各数据源因任何原因无法反馈评分或评分结果小于1，则按在5-29之间随机取分
+fn cusRand(min,max) {
+   return floor(rand()*(max - min+ 1)) + min;
+}
+
+###基础评分
+let basic_score = calc_score2 < 1 ? cusRand(5,29) : calc_score2;
+
+println("basic_score = " + basic_score);
+
+return basic_score;
+

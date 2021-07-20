@@ -1,0 +1,83 @@
+package com.test;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class CompanyData {
+    private static Map<String, Company> companyMap = new HashMap<>();
+
+
+    static {
+
+        //国富人寿
+        String gfTestAppId = "IAvQIEuMy6qEfkf1";
+        String gfTestAppKey = "z3T1EzHGa9JKNzamAfSpqfnIbrxcfLuq";
+
+        Company company1Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("L001002"); // test
+        Company company2Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("CI001002"); // test
+        Company company3Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("MULTIPLE_LC"); // test
+        Company company4Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("MULTIPLE_CM"); // test
+
+        companyMap.put("guofu_test_" + company1Test.getApiNo(), company1Test);
+        companyMap.put("guofu_test_" + company2Test.getApiNo(), company2Test);
+        companyMap.put("guofu_test_" + company3Test.getApiNo(), company3Test);
+        companyMap.put("guofu_test_" + company4Test.getApiNo(), company4Test);
+
+        String gfProdAppId = "IABPOC5eNDI3ShDf";
+        String gfProdAppKey = "ks9WcaAETrR8F1bLYYJvO6ud35sNUUbe";
+        Company company1Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("L001002"); // prod
+        Company company2Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("CI001002"); // prod
+        Company company3Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("MULTIPLE_LC"); // prod
+        Company company4Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("MULTIPLE_CM"); // prod
+        companyMap.put("guofu_prod_" + company1Prod.getApiNo(), company1Prod);
+        companyMap.put("guofu_prod_" + company2Prod.getApiNo(), company2Prod);
+        companyMap.put("guofu_prod_" + company3Prod.getApiNo(), company3Prod);
+        companyMap.put("guofu_prod_" + company4Prod.getApiNo(), company4Prod);
+
+
+        //恒安标准
+        String haTestAppId = "IAhMnjg6H6J8YGNq";
+        String haTestAppKey = "4WXCuVEJT11BgMmocVumIuM3TaCnoiUf";
+        Company companyHa1Test = new Company("test").setAppId(haTestAppId).setAppKey(haTestAppKey).setApiNo("MULTIPLE_LPCM_V2");//test
+        companyMap.put("hengan_test_" + companyHa1Test.getApiNo(), companyHa1Test);
+
+
+        String haProdAppId = "IA1CQG0oGsQ5Jr4d";
+        String haProdAppKey = "79ESI3Zu4vYpNIcoK4S110S1saqsiARb";
+        Company companyHa1Prod = new Company("prod").setAppId(haProdAppId).setAppKey(haProdAppKey).setApiNo("MULTIPLE_LPCM_V2");//prod
+        companyMap.put("hengan_prod_" + companyHa1Prod.getApiNo(), companyHa1Prod);
+
+
+        //bee
+        String beeProdAppId = "IAd5113cf0";
+        String beeProdAppKey = "36dd404047820177872f8f1d37b7730e";
+        Company company1 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("L001002");
+        Company company2 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("CI001002");
+        Company company3 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("MULTIPLE_LC");
+        Company company4 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("MULTIPLE_CM");
+        Company company5 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("MULTIPLE_LPCM_V2");
+        companyMap.put("bee_prod_" + company1.getApiNo(), company1);
+        companyMap.put("bee_prod_" + company2.getApiNo(), company2);
+        companyMap.put("bee_prod_" + company3.getApiNo(), company3);
+        companyMap.put("bee_prod_" + company4.getApiNo(), company4);
+        companyMap.put("bee_prod_" + company5.getApiNo(), company4);
+
+
+    }
+
+    public static Company buildCompany(String name, String env, String apiNo) {
+        String key = name + "_" + env + "_" + apiNo;
+        return companyMap.get(key);
+    }
+
+
+    public static String getUrl(Company company) {
+        String UrlTest = "-X POST https://test.bee-tech.cn/api2/v1/risk/TKE/" + company.getApiNo() + "/appid/" + company.getAppId();
+
+        String UrlProd = "-X POST https://open.bee-tech.cn/api/v1/risk/TKE/" + company.getApiNo() + "/appid/" + company.getAppId();
+        ;
+
+        return company.getEnv().equals("test") ? UrlTest : UrlProd;
+    }
+
+}
