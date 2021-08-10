@@ -21,11 +21,16 @@ public class Test {
         JSONArray params = new JSONArray();
 
 
-        peopleList = MultipleV001002Data.guoFuList;
+//        peopleList = MultipleV001002Data.peopleList;
+
+
+        peopleList.add(new People().setIdMd5("be7ff10557c202161ba3fcb11a380336").setNameMd5("96b14df429691234c431339592a61fd8")
+                .setPhoneMd5("20f3be0508e9a6b445dbd961f1d1bb1c").setBirthday("1975/06/29").setInsureProvince("44").setQueryTime("2019/11/28").setSex("1"));
 
 
 
-        Company company =CompanyData.buildCompany("bee", "prod","L001002");
+
+        Company company =CompanyData.buildCompany("hengan", "test","MULTIPLE_LPCM");
 
 
 
@@ -65,7 +70,7 @@ public class Test {
                     "birthday:" + people.getBirthday() + "\n" +
                     "insureProvince:" + people.getInsureProvince() + "\n" +
                     "queryTime:" + people.getQueryTime() + "";
-//            System.out.println(result2);
+            System.out.println(result2);
             System.out.println("--------------------");
 
             String result = "-d'idMd5=" + people.getIdMd5() + "&phoneMd5=" + people.getPhoneMd5() + "&nameMd5=" + people.getNameMd5() + "&timestamp=" + people.getTimestamp() + "&digest=" + signByMd5 + "&reqSerialNo=" + serialNo + "&sex=" + people.getSex() + "&birthday=" + people.getBirthday() + "&queryTime=" + people.getQueryTime() + "&insureProvince=" + people.getInsureProvince() + "'";

@@ -19,7 +19,16 @@ public class MultiplyFunction extends AbstractFunction {
         Number number2 = FunctionUtils.getNumberValue(arg2, env);
         BigDecimal val1 = BigDecimal.valueOf(number1.doubleValue());
         BigDecimal val2 = BigDecimal.valueOf(number2.doubleValue());
-        return new AviatorDouble(val1.multiply(val2).setScale(4, BigDecimal.ROUND_DOWN).doubleValue());
+
+        //此时val1 应取整数部分进行计算 然后再加小数部分
+        BigDecimal[] parts = val1.divideAndRemainder( BigDecimal.ONE );
+        BigDecimal integerPart = parts[0] ;
+        BigDecimal fractionPart = parts[1];
+
+        //乘部分向上取证
+        BigDecimal bigDecimal = integerPart.multiply(val2).setScale(0, BigDecimal.ROUND_UP);
+
+        return new AviatorDouble(bigDecimal.add(fractionPart).doubleValue());
     }
 
     @Override

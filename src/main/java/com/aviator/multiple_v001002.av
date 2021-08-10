@@ -9,15 +9,13 @@
 ### 1: 根据规则调整数据源的分数
 println(" start multiple_v001002 ... ");
 let yb = -1.0;
-let yb_original = -1.0;
 if (yibao != nil) {
-    yb_original = yibao[0];
-    yb = ceil(yb_original/8) + 0.7797M;
+    yb = ceil(yibao[0]/8) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
     }
 }
-println("yb_original = " + yb_original + " yb = " + yb);
+println(" yb = " + yb);
 
 let jd1 = -1.0;
 let jd2 = -1.0;
@@ -124,7 +122,7 @@ if(jindou != nil){
   }
 
   if (jd2 >= jd2_standard) {
-      seq.add(scorelist, jd1);
+      seq.add(scorelist, jd2);
   }
 }
 
@@ -172,11 +170,12 @@ basic_score1 = is_empty(scorelist) ? basic_score1 : seq.max(scorelist);
     ##（2）如果亿保评分<50分，且计算结果1>0, 取计算结果1；
     ##（3）如果亿保评分<50分，且计算结果1=0，取亿保评分
 let basic_score2 = -1.0;
-if(yb_original >= yb_compare){
+let yb_compare = 50;
+if(yb >= yb_compare){
     basic_score2 =  max(yb,basic_score1);
-}elsif(yb_original < yb_compare && basic_score1 > 0){
+}elsif(yb < yb_compare && basic_score1 > 0){
     basic_score2 = basic_score1;
-}elsif(yb_original < yb_compare && basic_score1 == 0){
+}elsif(yb < yb_compare && basic_score1 == 0){
     basic_score2 =  yb;
 }
 

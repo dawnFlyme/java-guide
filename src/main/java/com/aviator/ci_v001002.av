@@ -7,15 +7,13 @@
 println(" start ci_v001002 ... ");
 ###调整亿保评分
 let yb = -1.0;
-let yb_original = -1.0;
 if (yibao != nil) {
-    yb_original = yibao[0];
-    yb = ceil(yb_original/8) + 0.7797;
+    yb = ceil(yibao[0]/8) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
     }
 }
-println("yb_original = " + yb_original + " yb = " + yb);
+println(" yb = " + yb);
 
 ###调整金豆评分
 let jd1 = -1.0;
@@ -129,7 +127,7 @@ if(jindou != nil){
   }
 
   if (jd2 >= jd2_standard) {
-      seq.add(scorelist, jd1);
+      seq.add(scorelist, jd2);
   }
 }
 
@@ -178,23 +176,15 @@ calc_score1 = is_empty(scorelist) ? calc_score1 : seq.max(scorelist);
    ##（3）如果亿保评分<50分，且计算结果1=0，取亿保评分
 
 let calc_score2 = -1.0;
-if(yb_original >= yb_compare){
+if(yb >= yb_compare){
     calc_score2 =  max(yb,calc_score1);
-}elsif(yb_original < yb_compare && calc_score1 > 0){
+}elsif(yb < yb_compare && calc_score1 > 0){
     calc_score2 = calc_score1;
-}elsif(yb_original < yb_compare && calc_score1 == 0){
+}elsif(yb < yb_compare && calc_score1 == 0){
     calc_score2 =  yb;
 }
 
-   ##计算结果2即为最终结果。如果各数据源因任何原因无法反馈评分或评分结果小于1，则按在5-29之间随机取分
-fn cusRand(min,max) {
-   return floor(rand()*(max - min+ 1)) + min;
-}
+println("calc_score2 = " + calc_score2);
 
-###基础评分
-let basic_score = calc_score2 < 1 ? cusRand(5,29) : calc_score2;
-
-println("basic_score = " + basic_score);
-
-return basic_score;
+return calc_score2;
 

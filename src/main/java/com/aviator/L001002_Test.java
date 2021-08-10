@@ -22,22 +22,22 @@ public class L001002_Test {
 
         Map<String, Object> params = new HashMap<>();
 
-        Double[] yibao = {226.4800};
-        Double[] tongdun = {44.0};
-        Double[] baihang = {564.00};
-        Double[] jindou = {0.00,0.00};
+        Double[] yibao = {794.1200};
+        Double[] tongdun = {35.0};
+        Double[] baihang = {423.0};
+        Double[] jindou = {61.8896,90.9996};
         Double[] yilianzhong = {52.8894,44.9994};
-        Double[] br = { 25.4459,0.00};
+        Double[] br = { 49.4459,0.0};
         params.put("yibao",yibao);
-        params.put("tongdun",null);
+        params.put("tongdun",tongdun);
         params.put("yilianzhong",null);
         params.put("baihang",baihang);
         params.put("yikang",null);
-        params.put("jindou",null);
+        params.put("jindou",jindou);
         params.put("bairong",br);
         params.put("haisheng",null);
         Expression compile1 = AviatorEvaluator.compile(life_v001002);
-        Object execute1 = compile1.execute(params);
+        Double execute1 = (Double)compile1.execute(params);
         System.out.println("av:" + execute1);
 
 

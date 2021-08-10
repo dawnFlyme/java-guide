@@ -22,19 +22,19 @@ public class MultipleLPCMV001002_Test {
 
         Map<String, Object> params = new HashMap<>();
 
-        Double[] yibao = {378.92};
-        Double[] tongdun = {44.0};
-        Double[] baihang = {564.00};
+        Double[] yibao = {578.92};
+        Double[] tongdun = {74.0};
+        Double[] baihang = {664.00};
         Double[] jindou = {0.00,0.00};
         Double[] yilianzhong = {52.8894,44.9994};
-        Double[] br = { 20.4459,0.00};
+        Double[] br = { 52.4459,97.6659};
         params.put("yibao",yibao);
-        params.put("tongdun",null);
+        params.put("tongdun",tongdun);
         params.put("yilianzhong",yilianzhong);
         params.put("baihang",baihang);
         params.put("yikang",null);
         params.put("jindou",null);
-        params.put("bairong",null);
+        params.put("bairong",br);
         params.put("haisheng",null);
         Expression compile1 = AviatorEvaluator.compile(multiple_v001002);
         Object execute1 = compile1.execute(params);
