@@ -55,6 +55,12 @@ public class CompanyData {
 
 
         //bee
+        String beeTestAppId = "IAo81CP0UwpGESfr";
+        String beeTestAppKey = "XkQdgnoHvxyJrJPhMokHT4AAW4PAMbeC";
+        Company companyTest1 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("L001001");
+        companyMap.put("bee_test_" + companyTest1.getApiNo(), companyTest1);
+
+
         String beeProdAppId = "IAd5113cf0";
         String beeProdAppKey = "36dd404047820177872f8f1d37b7730e";
         Company company1 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("L001002");
@@ -64,6 +70,7 @@ public class CompanyData {
         Company company5 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("MULTIPLE_LPCM_V2");
         Company company6 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("M001002");
         Company company7 = new Company("prod").setAppId(beeProdAppId).setAppKey(beeProdAppKey).setApiNo("L001001");
+
         companyMap.put("bee_prod_" + company1.getApiNo(), company1);
         companyMap.put("bee_prod_" + company2.getApiNo(), company2);
         companyMap.put("bee_prod_" + company3.getApiNo(), company3);

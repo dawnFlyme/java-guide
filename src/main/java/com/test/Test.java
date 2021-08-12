@@ -29,8 +29,7 @@ public class Test {
 
 
 
-
-        Company company =CompanyData.buildCompany("hengan", "test","MULTIPLE_LPCM");
+        Company company =CompanyData.buildCompany("bee", "prod","L001002");
 
 
 
