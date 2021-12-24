@@ -1,5 +1,5 @@
 ############################################################################
-### input: yibao, yikang, jindou, bairong, haisheng; 均为 double 类型数组
+### input: yibao, yikang, jindou, bairong, haisheng,age; 均为 double 类型数组
 ### 如果没有查询该数据源，则变量为 nil;
 ### 例如：
 ###    province 为四川时，不会查询海盛的数据;
@@ -10,12 +10,10 @@
 println(" start life ... ");
 let yb = -1.0;
 if (yibao != nil) {
-
-let a  = yibao[0] + 0.244M;
-println("a = " + a);
-
-return a;
-
+    yb = ceil(yibao[0]/8) + 0.7797;
+    if (yb > 99.7797) {
+        yb = 0.0 + 99.7797M;
+    }
 }
 println("yb = " + yb);
 
@@ -25,7 +23,7 @@ let jd2 = -1.0;
 if (jindou != nil) {
     jd1 = jindou[0];
     if (jd1 >= 10.0) {
-        jd1 = jd1 - 10;
+        jd1 = subtract(jd1 , 10);
     }
 
     jd2 = jindou[1];
@@ -39,7 +37,7 @@ let yk2 = -1.0;
 if (yikang != nil) {
     yk1 = yikang[0];
     if (yk1 >= 10.0) {
-        yk1 = yk1 - 10;
+        yk1 = subtract(yk1 , 10);
     }
 
     yk2 = yikang[1];
@@ -54,7 +52,7 @@ let hs2 = -1.0;
 if (haisheng != nil) {
     hs1 = haisheng[0];
     if (hs1 >= 10.0) {
-        hs1 = hs1 - 10;
+        hs1 =  subtract(hs1 , 10);
     }
 
     hs2 = haisheng[1];
@@ -73,6 +71,8 @@ if (bairong != nil) {
 println("br1 = " + br1);
 println("br2 = " + br2);
 
+let br2Compare = 96.0;
+
 
 ### 2: 根据调整后的分数计算评分结果
 
@@ -82,76 +82,57 @@ println("br2 = " + br2);
 
 ### TBD: 后续应该还是需要 province 这个变量
 
-### 设置随机数取值范围
-let max = 29;
-let min = 5;
+
+let calcScore = -1.0;
 
 ### 如果城市是 四川
 if (yikang != nil) {
 
-    let final = 0;
-
     if (yk2 >= 80) {
-        return yk2;
+        calcScore =  yk2;
+    }elsif(br2 >= br2Compare) {
+        calcScore = br2;
+    }elsif(yk1 > 0) {
+        calcScore = yk1;
+    }else{
+        calcScore = yb;
     }
 
-    if (br2 >= 95) {
-        return br2;
-    }
-
-    if (yk1 > 0) {
-        return yk1;
-    }
-
-    if(yb != -1.0){
-       return yb;
-    }
-
-    ### 前四个条件均不满足时 则按在5-29之间随机取分
-    println("max = " + max);
-    return 1;
-}
-
-### 如果城市是  重庆
-if (haisheng != nil) {
+}elsif(haisheng != nil) { ### 如果城市是  重庆
     if (hs2 > 80) {
-        return hs2;
+        calcScore = hs2;
+    }elsif(br2 >= br2Compare) {
+        calcScore = br2;
+    }elsif(hs1 > 0) {
+        calcScore = hs1;
+    }else{
+        calcScore = yb;
     }
-
-    if (br2 >= 95) {
-        return br2;
+}else{
+    ### 如果没有当地数据源(既非 四川、也非 重庆)
+    if (jd2 >= 80) {
+         calcScore = jd2;
+    }elsif(br2 >= br2Compare) {
+         calcScore = br2;
+    }elsif(jd1 > 0) {
+         calcScore = jd1;
+    }else{
+         calcScore = yb;
     }
-
-    if (hs1 > 0) {
-        return hs1;
-    }
-
-    if(yb != -1.0){
-       return yb;
-    }
-
-    ### 前四个条件均不满足时 则按在5-29之间随机取分
-    return 2;
 }
 
-### 如果没有当地数据源(既非 四川、也非 重庆)
-
-if (jd2 >= 80) {
-    return jd2;
+fn cusRand(min,max) {
+   return floor(rand()*(max - min+ 1)) + min;
 }
 
-if (br2 >= 95) {
-    return br2;
+println("calcScore = " + calcScore);
+
+
+let finalScore = calcScore < 0 ? cusRand(5,29) : calcScore;
+
+#### 如果年龄为18-34岁（含），则最终分数=max(上述5步确定的分数-12，5)
+if(age[0] >= 18.0 && age[0] <= 34.0){
+    return max(subtract(finalScore , 12.0),subtract(plus(finalScore , 5.0), math.floor(finalScore)));
 }
 
-if (jd1 > 0) {
-    return jd1;
-}
-
-if(yb != -1.0){
-   return yb;
-}
-
-### 前四个条件均不满足时 则按在5-29之间随机取整数
-return floor(rand()*(max - min+ 1)) + min;
-
+return finalScore;

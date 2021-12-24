@@ -1,0 +1,261 @@
+############################################################################
+### input: bairong, baihang_alpha,tongdun; 均为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start pa_v002001 ... ");
+
+###调整百融-行为分数
+let br1 = -1.0;
+let br2 = -1.0;
+let br3 = -1.0;
+let br4 = -1.0;
+let br5 = -1.0;
+let br6 = -1.0;
+let br7 = -1.0;
+let br1_original = -1.0;
+let br2_original = -1.0;
+let br3_original = -1.0;
+let br4_original = -1.0;
+let br5_original = -1.0;
+let br6_original = -1.0;
+let br7_original = -1.0;
+
+if (bairong != nil) {
+    br1_original = floor(bairong.bfscoreintegrated) + 0.6659M;    
+    br1 = br1_original - 0.0;
+    br2_original = floor(bairong.bftl_id_m6_nbank_passnum) + 0.6659M;
+    br2 = br2_original;
+    br3_original = floor(bairong.bftl_id_m6_nbank_passorg) + 0.6659M;
+    br3 = br3_original;
+    br4_original = floor(bairong.bftl_id_m6_nbank_passlendamt) + 0.6659M;
+    br4 = br4_original;
+    br5_original = floor(bairong.bftl_cell_m6_nbank_passnum) + 0.6659M;
+    br5 = br5_original;
+    br6_original = floor(bairong.bftl_cell_m6_nbank_passorg) + 0.6659M;
+    br6 = br6_original;
+    br7_original = floor(bairong.bftl_cell_m6_nbank_passlendamt) + 0.6659M;
+    br7 = br7_original;
+    if br1 < 97.0{
+       br1 = 0.0 + 0.6659M;
+    } 
+    if br2 >0.0{
+       br2 = 0.0 + 0.6659M;
+    }
+    if br3 >0.0{
+       br3 = 0.0 + 0.6659M;
+    }
+    if br4 >0.0{
+       br4 = 0.0 + 0.6659M;
+    }
+    if br5 >0.0{
+       br5 = 0.0 + 0.6659M;
+    }
+    if br6 >0.0{
+       br6 = 0.0 + 0.6659M;
+    }
+    if br7 >0.0{
+       br7 = 0.0 + 0.6659M;
+    }
+}
+
+###调整百行-阿尔法分数
+let bha1 = -1.0;
+let bha2 = -1.0;
+let bha3 = -1.0;
+let bha4 = -1.0;
+let bha5 = -1.0;
+let bha6 = -1.0;
+let bha7 = -1.0;
+let bha8 = -1.0;
+let bha9 = -1.0;
+let bha10 = -1.0;
+let bha11 = -1.0;
+let bha12 = -1.0;
+let bha13 = -1.0;
+let bha14 = -1.0;
+let bha15 = -1.0;
+let bha16 = -1.0;
+let bha17 = -1.0;
+let bha18 = -1.0;
+let bha19 = -1.0;
+let bha20 = -1.0;
+let bha21 = -1.0;
+let bha22 = -1.0;
+let bha1_original = -1.0;
+let bha2_original = -1.0;
+let bha3_original = -1.0;
+let bha4_original = -1.0;
+let bha5_original = -1.0;
+let bha6_original = -1.0;
+let bha7_original = -1.0;
+let bha8_original = -1.0;
+let bha9_original = -1.0;
+let bha10_original = -1.0;
+let bha11_original = -1.0;
+let bha12_original = -1.0;
+let bha13_original = -1.0;
+let bha14_original = -1.0;
+let bha15_original = -1.0;
+let bha16_original = -1.0;
+let bha17_original = -1.0;
+let bha18_original = -1.0;
+let bha19_original = -1.0;
+let bha20_original = -1.0;
+let bha21_original = -1.0;
+let bha22_original = -1.0;
+
+if (baihang_alpha != nil) {
+    bha1_original = floor(baihang_alpha.daysLatestApprvQuery) + 0.6657M;
+    bha1 = floor(bha1_original * 9)+ 0.6657M;
+    bha2_original = floor(baihang_alpha.queryCnt90) + 0.6657M;
+    bha2 = floor(bha2_original * 9)+ 0.6657M;
+    bha3_original = floor(baihang_alpha.apprvQueryCnt270) + 0.6657M;
+    bha3 = floor(bha3_original * 9)+ 0.6657M;
+    bha4_original = floor(baihang_alpha.xdgsQueryCnt90) + 0.6657M;
+    bha4 = floor(bha4_original * 9)+ 0.6657M;
+    bha5_original = floor(baihang_alpha.jrgsQueryCnt270) + 0.6657M;
+    bha5 = floor(bha5_original * 9)+ 0.6657M;
+    bha6_original = floor(baihang_alpha.queryOrgCnt270) +0.6657M;
+    bha6 = floor(bha6_original * 9)+ 0.6657M;
+    bha7_original = floor(baihang_alpha.lendAcctCntHis) + 0.6657M;
+    bha7 = floor(bha7_original * 9)+ 0.6657M;
+    bha8_original = floor(baihang_alpha.lendAcctCnt180) +0.6657M;
+    bha8 = floor(bha8_original * 9)+ 0.6657M;
+    bha9_original = floor(baihang_alpha.lendOrgCnt180) +0.6657M;
+    bha9 = floor(bha9_original * 9)+ 0.6657M;
+    bha10_original = floor(baihang_alpha.qtjgLendAcctCntHis) +0.6657M;
+    bha10 = floor(bha10_original * 9)+ 0.6657M;
+    bha11_original = floor(baihang_alpha.lendAvgAmt90) +0.6657M;
+    bha11 = floor(bha11_original * 9)+ 0.6657M;
+    bha12_original = floor(baihang_alpha.xdgsLendSumAmt1080) +0.6657M;
+    bha12 = floor(bha12_original * 9)+ 0.6657M;
+    bha13_original = floor(baihang_alpha.jrgsLendSumAmt270) +0.6657M;
+    bha13 = floor(bha13_original * 9)+ 0.6657M;
+    bha14_original = floor(baihang_alpha.revolvLendAcctCntHis) +0.6657M;
+    bha14 = floor(bha14_original * 9)+ 0.6657M;
+    bha15_original = floor(baihang_alpha.noClosedLendAcctCnt) +0.6657M;
+    bha15 = floor(bha15_original * 9)+ 0.6657M;
+    bha16_original = floor(baihang_alpha.normLendSumAmt) +0.6657M;
+    bha16 = floor(bha16_original * 9)+ 0.6657M;
+    bha17_original = floor(baihang_alpha.normLendSumBal) +0.6657M;
+    bha17 = floor(bha17_original * 9)+ 0.6657M;
+    bha18_original = floor(baihang_alpha.paidLendGoodToBadCnt1080) +0.6657M;
+    bha18 = floor(bha18_original * 9)+ 0.6657M;
+    bha19_original = floor(baihang_alpha.daysLatestOverdue30Lend) +0.6657M;
+    bha19 = floor(bha19_original * 9)+ 0.6657M;
+    bha20_original = floor(baihang_alpha.bhGscore21) +0.4457M;
+    bha20 = floor((850 - floor(bha20_original))/550*100)+ 0.4457M;
+    bha21_original = floor(baihang_alpha.bhGscore23) +0.4457M;
+    bha21 = floor((850 - floor(bha21_original))/550*100)+ 0.4457M;
+    bha22_original = floor(baihang_alpha.bhGscore25) +0.4457M;
+    bha22 = floor((850 - floor(bha22_original))/550*100)+ 0.4457M;
+
+    if bha1 > 0.0{
+       bha1 = 0.0 + 0.6657M;
+    } 
+    if bha2 >0.0{
+       bha2 = 0.0 + 0.6657M;
+    }
+    if bha3 >0.0{
+       bha3 = 0.0 + 0.6657M;
+    }
+    if bha4 >0.0{
+       bha4 = 0.0 + 0.6657M;
+    }
+    if bha5 >0.0{
+       bha5 = 0.0 + 0.6657M;
+    }
+    if bha6 >0.0{
+       bha6 = 0.0 + 0.6657M;
+    }
+    if bha7 >0.0{
+       bha7 = 0.0 + 0.6657M;
+    }
+    if bha8 >0.0{
+       bha8 = 0.0 + 0.6657M;
+    }
+    if bha9 >0.0{
+       bha9 = 0.0 + 0.6657M;
+    }
+    if bha10 >0.0{
+       bha10 = 0.0 + 0.6657M;
+    }
+    if bha11 >0.0{
+       bha11 = 0.0 + 0.6657M;
+    }
+    if bha12 >0.0{
+       bha12 = 0.0 + 0.6657M;
+    }
+    if bha13 >0.0{
+       bha13 = 0.0 + 0.6657M;
+    }
+    if bha14 >0.0{
+       bha14 = 0.0 + 0.6657M;
+    }
+    if bha15 >0.0{
+       bha15 = 0.0 + 0.6657M;
+    }
+    if bha16 >0.0{
+       bha16 = 0.0 + 0.6657M;
+    }
+    if bha17 >0.0{
+       bha17 = 0.0 + 0.6657M;
+    }
+    if bha18 >0.0{
+       bha18 = 0.0 + 0.6657M;
+    }
+    if bha19 >0.0{
+       bha19 = 0.0 + 0.6657M;
+    }
+    if (bha20 > 51.0){
+       bha20 = floor(bha20 -51.0);
+    }else{
+       bha20 = 0.0 + 0.4457M;
+    }
+    if (bha21 > 51.0){
+       bha21 = floor(bha21 -51.0);
+    }else{
+       bha21 = 0.0 + 0.4457M;
+    }
+    if (bha22 > 30.0){
+       bha22 = floor(bha20 -30.0);
+    }else{
+       bha22 = 0.0 + 0.4457M;
+    }
+}
+
+
+###调整同盾分数
+let td = -1.0;
+let td_original = -1.0;
+if (tongdun != nil) {
+    td_original = floor(tongdun.score1) + 0.4458M ;
+    td = td_original -30 ;
+    if (td < 0.0) {
+       td = 0.0 + 0.4458M;
+    }
+}
+println("td_original = " + td_original + " td = " + td);
+
+
+###（1）各数据源反馈的评分超过标准（含），纳入计算范畴
+###（2）结果评分=纳入计算范畴的各数据源的各调整后的评分取最大值，如果没有任何数据符合计算范畴，取1；
+###如果各数据源因任何原因无法反馈评分或评分结果小于5，则按在5-28之间随机取分
+
+let scorelist = seq.list(br1, br2, br3, br4, br5, br6, br7, bha1, bha2, bha3, bha4, bha5, bha6, bha7, bha8, bha9, bha10, bha11, bha12, bha13, bha14, bha15, bha16, bha17, bha18, bha19, bha20, bha21, bha22, td);
+let pa_score = -1.0;
+
+if (seq.max(scorelist)< 1.0) {
+    pa_score = seq.max(scorelist) + 1.0;
+    }else{
+    pa_score = seq.max(scorelist);
+    }
+
+if ( pa_score <5){
+    pa_score = floor(rand()*23 +5);
+}
+
+println("pa_score = " + pa_score);
+return pa_score;

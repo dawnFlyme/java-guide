@@ -10,7 +10,7 @@
 println(" start multiple_v001002 ... ");
 let yb = -1.0;
 if (yibao != nil) {
-    yb = ceil(yibao[0]/8) + 0.7797M;
+    yb = ceil((yibao[0]/8) * 0.88) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
     }
@@ -68,7 +68,7 @@ if (bairong != nil) {
     br2_original = bairong[1];
     br2 = br2_original;
     if br2 == 95.6659{
-       br2 = 0.0 + 50.6659M;
+       br2 = 0.0 + 49.6659M;
     } elsif br2 == 96.6659 {
        br2 = 0.0 + 60.6659M;
     } elsif br2 == 97.6659 {
@@ -83,6 +83,9 @@ let td_original = -1.0;
 if (tongdun != nil) {
     td_original = tongdun[0] ;
     td = td_original + 0.4458M;
+    if (td > 99.4458) {
+      td = 0.0 + 99.4458M;
+    }
 }
 println("td_original = " + td_original + " td = " + td);
 
@@ -91,6 +94,9 @@ let bh_original = -1.0;
 if (baihang != nil) {
     bh_original = baihang[0];
     bh = floor(bh_original / 10) + 0.4456M;
+    if (bh > 99.4456) {
+       bh = 0.0 + 99.4456M;
+    }
 }
 println("bh_original = " + bh_original + " bh = " + bh);
 

@@ -21,19 +21,16 @@ public class Test {
         JSONArray params = new JSONArray();
 
 
-//        peopleList = MultipleV001002Data.peopleList;
-
-
-        peopleList.add(new People().setIdMd5("be7ff10557c202161ba3fcb11a380336").setNameMd5("96b14df429691234c431339592a61fd8")
-                .setPhoneMd5("20f3be0508e9a6b445dbd961f1d1bb1c").setBirthday("1975/06/29").setInsureProvince("44").setQueryTime("2019/11/28").setSex("1"));
+        peopleList.add(new People().setIdMd5("e09c67f8b062962daeddaf97db3a7cec").setNameMd5("d3d65be6ce1d5179885edb6a956a9ba9")
+                .setPhoneMd5("535aff72fcf74c69a8c43efe5ddaa3aa").setBirthday("1985/09/23").setInsureProvince("35").setQueryTime("2019/10/20").setSex("0"));
 
 
 
-        Company company =CompanyData.buildCompany("bee", "prod","L001002");
+        Company company =CompanyData.buildCompany("guofu", "test","L001002");
 
 
 
-        String Url =  CompanyData.getUrl(company);
+        String Url =  CompanyData.getUrl(company,"dev");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
             jsonObject.putOpt("idMd5", people.getIdMd5());
@@ -44,6 +41,11 @@ public class Test {
             jsonObject.putOpt("reqSerialNo", serialNo);
             jsonObject.putOpt("sex", people.getSex());
             jsonObject.putOpt("birthday", people.getBirthday());
+            jsonObject.putOpt("productName", "bee0001");
+            jsonObject.putOpt("productCode", "bee0001");
+            jsonObject.putOpt("authorAgreementUrl", "https://test-yxz.bee-tech.cn");
+            jsonObject.putOpt("occupationName", "police");
+            jsonObject.putOpt("occupationGrade", "6");
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
             jsonObject.putOpt("queryTime", people.getQueryTime());
             StringBuilder stringBuilder = new StringBuilder();
@@ -59,21 +61,17 @@ public class Test {
 
             jsonObject.putOpt("digest", signByMd5);
 
-            String result2 = "idMd5:" + people.getIdMd5() + "\n" +
-                    "phoneMd5:" + people.getPhoneMd5() + "\n" +
-                    "nameMd5:" + people.getNameMd5() + "\n" +
-                    "timestamp:" + people.getTimestamp() + "\n" +
-                    "digest:" + signByMd5 + "\n" +
-                    "reqSerialNo:" + serialNo + "\n" +
-                    "sex:" + people.getSex() + "\n" +
-                    "birthday:" + people.getBirthday() + "\n" +
-                    "insureProvince:" + people.getInsureProvince() + "\n" +
-                    "queryTime:" + people.getQueryTime() + "";
-            System.out.println(result2);
-            System.out.println("--------------------");
+
+            StringBuilder curlBuilder = new StringBuilder();
+
+            for (Object key : jsonObject.keySet()) {
+                    curlBuilder.append(key).append("=").append(jsonObject.get(key)).append("&");
+            }
+
+            String curStr = "-d'" + curlBuilder.substring(0,curlBuilder.length() - 1) + "'";
 
             String result = "-d'idMd5=" + people.getIdMd5() + "&phoneMd5=" + people.getPhoneMd5() + "&nameMd5=" + people.getNameMd5() + "&timestamp=" + people.getTimestamp() + "&digest=" + signByMd5 + "&reqSerialNo=" + serialNo + "&sex=" + people.getSex() + "&birthday=" + people.getBirthday() + "&queryTime=" + people.getQueryTime() + "&insureProvince=" + people.getInsureProvince() + "'";
-            System.out.println("curl " + result + " " + Url);
+            System.out.println("curl " + curStr + " " + Url);
             System.out.println("--------------------");
 
 //            params.add(jsonObject);

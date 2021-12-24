@@ -12,7 +12,7 @@ public class MultipleLPCMV001002_Test {
     public static void main(String[] args) {
 
 
-        String name = "multiple_v001002.av";
+        String name = "multiple_lpcm_v001002.av";
 
         String multiple_v001002 = FileUtil.readString("F:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
                 "utf-8");
@@ -22,20 +22,21 @@ public class MultipleLPCMV001002_Test {
 
         Map<String, Object> params = new HashMap<>();
 
-        Double[] yibao = {578.92};
-        Double[] tongdun = {74.0};
-        Double[] baihang = {664.00};
-        Double[] jindou = {0.00,0.00};
+        Double[] yibao = {488.66};
+
+        Double[] jindou = {50.8896,46.9996};
         Double[] yilianzhong = {52.8894,44.9994};
-        Double[] br = { 52.4459,97.6659};
+        Double[] tongdun = {41.0};
+        Double[] baihang = {-1.0};
+        Double[] br = { 43.4459,0.0};
         params.put("yibao",yibao);
-        params.put("tongdun",tongdun);
-        params.put("yilianzhong",yilianzhong);
-        params.put("baihang",baihang);
-        params.put("yikang",null);
-        params.put("jindou",null);
-        params.put("bairong",br);
-        params.put("haisheng",null);
+//        params.put("tongdun",null);
+        params.put("yilianzhong",null);
+//        params.put("baihang",null);
+//        params.put("yikang",null);
+        params.put("jindou",jindou);
+//        params.put("bairong",null);
+//        params.put("haisheng",null);
         Expression compile1 = AviatorEvaluator.compile(multiple_v001002);
         Object execute1 = compile1.execute(params);
         System.out.println("av:" + execute1);
