@@ -15,7 +15,7 @@ public class SubtractFunction extends AbstractFunction {
 
     @Override
     public AviatorObject call(Map<String, Object> env, AviatorObject arg1, AviatorObject arg2) {
-        System.out.println("subtract function call !");
+//        System.out.println("subtract function call !");
         Number number1 = FunctionUtils.getNumberValue(arg1, env);
         Number number2 = FunctionUtils.getNumberValue(arg2, env);
         BigDecimal val1=BigDecimal.valueOf(number1.doubleValue());

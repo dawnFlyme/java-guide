@@ -14,7 +14,7 @@ public class FloorFunction extends AbstractFunction {
 
     @Override
     public AviatorObject call(Map<String, Object> env, AviatorObject arg1) {
-        System.out.println("floor function call !");
+//        System.out.println("floor function call !");
         Number left = FunctionUtils.getNumberValue(arg1, env);
         double val = left.doubleValue();
         return new AviatorDouble(Math.floor(val));

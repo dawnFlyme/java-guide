@@ -1,5 +1,5 @@
 ############################################################################
-### input: yibao, yikang, jindou, bairong, baihang,tongdun; 均为 double 类型数组
+### input: yibao, yikang, jindou, bairong, baihang,tongdun; 均为 map 类型
 ### 如果没有查询该数据源，则变量为 nil;
 ### 例如：
 ###    province 为四川时，不会查询金豆的数据;
@@ -10,10 +10,8 @@ println(" start life_v002001 ... ");
 
 ###调整亿保分数
 let yb = -1.0;
-let yb_original = -1.0;
 if (yibao != nil) {
-    yb_original = floor(yibao.score1) + 0.7797M;
-    yb = floor(yb_original/12) + 0.7797M;
+    yb = floor(yibao.score1/12) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
     }
@@ -22,45 +20,43 @@ println(" yb = " + yb);
 
 ###调整金豆分数
 let jd1 = -1.0;
-let jd1_original = -1.0;
 let jd2 = -1.0;
 let jd2_original = -1.0;
 
 if (jindou != nil) {
-    jd1_original = floor(jindou.score1) + 0.8896M;
-    jd1 = floor(jd1_original - 13.0) + 0.8896M;
+    jd1 = floor(jindou.score1 - 13.0) + 0.8896M;
     if (jd1 <= 5.0) {
-        jd1 = 5.0 + 0.8896M;
+        jd1 = 0.0 + 5.8896M;
     }
-    jd2_original = floor(jindou.score2) + 0.9996M;
-    jd2 = jd2_original;
+    jd2_original = jindou.score2;
+    jd2 =  floor(jd2_original) + 0.9996M;
     if (jd2 < 80.0) {
         jd2 = 0.0 + 0.9996M;
     }
 }
-println("jd1_original = " + jd1_original + " jd1 = " + jd1);
-println("jd1_origina2 = " + jd2_original + " jd2 = " + jd2);
+println("jd1 = " + jd1);
+println("jd2 = " + jd2);
+println("jd2_original = " + jd2_original);
+
 
 ###调整易康分数
 let yk1 = -1.0;
-let yk1_original = -1.0;
 let yk2 = -1.0;
 let yk2_original = -1.0;
 
 if (yikang != nil) {
-    yk1_original = floor(yikang.score1) + 0.8898M;
-    yk1 = floor(yk1_original - 13.0) + 0.8898M;
+    yk1 = floor(yikang.score1 - 13.0) + 0.8898M;
     if (yk1 <= 5.0) {
-        yk1 = 5.0 + 0.8898M;
+        yk1 = 0.0 + 5.8898M;
     }
-    yk2_original = floor(yikang.score2) + 0.9998M;
-    yk2 = yk2_original;
+    yk2_original = yikang.score2;
+    yk2 = floor(yk2_original) + 0.9998M;
     if (yk2 < 80.0) {
         yk2 = 0.0 + 0.8898M;
     }
 }
-println("yk1_original = " + yk1_original + " yk1 = " + yk1);
-println("yk2_original = " + yk2_original + " yk2 = " + yk2);
+println("yk1 = " + yk1);
+println("yk2 = " + yk2);
 
 ###调整百融-行为分数
 let br1 = -1.0;
@@ -70,58 +66,67 @@ let br4 = -1.0;
 let br5 = -1.0;
 let br6 = -1.0;
 let br7 = -1.0;
-let br1_original = -1.0;
-let br2_original = -1.0;
-let br3_original = -1.0;
-let br4_original = -1.0;
-let br5_original = -1.0;
-let br6_original = -1.0;
-let br7_original = -1.0;
 
 if (bairong != nil) {
-    br1_original = floor(bairong.bfscoreintegrated) + 0.6659M;    
-    br1 = br1_original - 0.0;
-    br2_original = floor(bairong.bftl_id_m6_nbank_passnum) + 0.6659M;
-    br2 = br2_original;
-    br3_original = floor(bairong.bftl_id_m6_nbank_passorg) + 0.6659M;
-    br3 = br3_original;
-    br4_original = floor(bairong.bftl_id_m6_nbank_passlendamt) + 0.6659M;
-    br4 = br4_original;
-    br5_original = floor(bairong.bftl_cell_m6_nbank_passnum) + 0.6659M;
-    br5 = br5_original;
-    br6_original = floor(bairong.bftl_cell_m6_nbank_passorg) + 0.6659M;
-    br6 = br6_original;
-    br7_original = floor(bairong.bftl_cell_m6_nbank_passlendamt) + 0.6659M;
-    br7 = br7_original;
-    if br1 < 97.0{
+    if(bairong.bfscoreintegrated != nil){
+           let br1_original = floor(decimal(bairong.bfscoreintegrated)) + 0.6659M;
+           br1 = br1_original - 0.0;
+    }
+
+    if(bairong.bftl_id_m6_nbank_passnum != nil){
+           br2 = floor(decimal(bairong.bftl_id_m6_nbank_passnum)) + 0.6659M;
+    }
+
+    if(bairong.bftl_id_m6_nbank_passorg != nil){
+           br3 = floor(decimal(bairong.bftl_id_m6_nbank_passorg)) + 0.6659M;
+    }
+
+    if(bairong.bftl_id_m6_nbank_passlendamt != nil){
+           br4 = floor(decimal(bairong.bftl_id_m6_nbank_passlendamt)) + 0.6659M;
+    }
+
+    if(bairong.bftl_cell_m6_nbank_passnum != nil){
+           br5 = floor(decimal(bairong.bftl_cell_m6_nbank_passnum)) + 0.6659M;
+    }
+
+
+    if(bairong.bftl_cell_m6_nbank_passorg != nil){
+           br6 = floor(decimal(bairong.bftl_cell_m6_nbank_passorg)) + 0.6659M;
+    }
+
+    if(bairong.bftl_cell_m6_nbank_passorg != nil){
+           br7 = floor(decimal(bairong.bftl_cell_m6_nbank_passlendamt)) + 0.6659M;
+    }
+
+    if br1 < 97.0 {
        br1 = 0.0 + 0.6659M;
-    } 
-    if br2 >0.0{
+    }
+    if br2 > 0.0 {
        br2 = 0.0 + 0.6659M;
     }
-    if br3 >0.0{
+    if br3 > 0.0 {
        br3 = 0.0 + 0.6659M;
     }
-    if br4 >0.0{
+    if br4 > 0.0 {
        br4 = 0.0 + 0.6659M;
     }
-    if br5 >0.0{
+    if br5 > 0.0 {
        br5 = 0.0 + 0.6659M;
     }
-    if br6 >0.0{
+    if br6 > 0.0 {
        br6 = 0.0 + 0.6659M;
     }
-    if br7 >0.0{
+    if br7 > 0.0 {
        br7 = 0.0 + 0.6659M;
     }
 }
-println("br1_original = " + br1_original + " br1 = " + br1);
-println("br2_original = " + br2_original + " br2 = " + br2);
-println("br3_original = " + br3_original + " br3 = " + br3);
-println("br4_original = " + br4_original + " br4 = " + br4);
-println("br5_original = " + br5_original + " br5 = " + br5);
-println("br6_original = " + br6_original + " br6 = " + br6);
-println("br7_original = " + br7_original + " br7 = " + br7);
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+println("br4 = " + br4);
+println("br5 = " + br5);
+println("br6 = " + br6);
+println("br7 = " + br7);
 
 ###调整百行-反欺诈分数
 let bh1 = -1.0;
@@ -134,90 +139,115 @@ let bh7 = -1.0;
 let bh8 = -1.0;
 let bh9 = -1.0;
 let bh10 = -1.0;
-let bh1_original = -1.0;
-let bh2_original = -1.0;
-let bh3_original = -1.0;
-let bh4_original = -1.0;
-let bh5_original = -1.0;
-let bh6_original = -1.0;
-let bh7_original = -1.0;
-let bh8_original = -1.0;
-let bh9_original = -1.0;
-let bh10_original = -1.0;
 
 if (baihang != nil) {
-    bh1_original = floor(baihang.person_credit_indice) + 0.4456M;
-    bh1 = floor(bh1_original * 9)+ 0.4456M;
-    bh2_original = floor(baihang.person_cheat_indices) + 0.4456M;
-    bh2 = floor(bh2_original * 9)+ 0.4456M;
-    bh3_original = floor(baihang.loan_active_indices) + 0.4456M;
-    bh3 = floor(bh3_original * 9)+ 0.4456M;
-    bh4_original = floor(baihang.break_active_indices) + 0.4456M;
-    bh4 = floor(bh4_original * 9)+ 0.4456M;
-    bh5_original = floor(baihang.gang_credit_label) + 0.4456M;
-    bh5 = floor(bh5_original * 9)+ 0.4456M;
-    bh6_original = floor(baihang.gang_cheat_indices) +0.4456M;
-    bh6 = floor(bh6_original * 9)+ 0.4456M;
-    bh7_original = floor(baihang.gang_active_indices) + 0.4456M;
-    bh7 = floor(bh7_original * 9)+ 0.4456M;
-    bh8_original = floor(baihang.gang_scale_indices) +0.4456M;
-    bh8 = floor(bh8_original * 9)+ 0.4456M;
-    bh9_original = baihang.cheat_name_hit;
-    bh9 = bh9_original;
-    bh10_original = floor(baihang.risk_score) + 0.6656M;
-    bh10 = bh10_original;
+
+    let person_credit_indice = baihang.person_credit_indice;
+    if(person_credit_indice != nil && person_credit_indice != -1){
+        bh1 = floor(person_credit_indice * 9)+ 0.4456M;
+    }
+
+    let person_cheat_indices = baihang.person_cheat_indices;
+    if(person_cheat_indices != nil && person_cheat_indices != -1){
+        bh2 = floor(person_cheat_indices * 9)+ 0.4456M;
+    }
+
+    let loan_active_indices = baihang.loan_active_indices;
+    if(loan_active_indices != nil && loan_active_indices != -1){
+        bh3 = floor(loan_active_indices * 9)+ 0.4456M;
+    }
+
+
+    let break_active_indices = baihang.break_active_indices;
+    if(break_active_indices != nil && break_active_indices != -1){
+        bh4 = floor(break_active_indices * 9)+ 0.4456M;
+    }
+
+    let gang_credit_label = baihang.gang_credit_label;
+    if(gang_credit_label != nil && gang_credit_label != -1){
+        bh5 = floor(gang_credit_label * 9)+ 0.4456M;
+    }
+
+    let gang_cheat_indices = baihang.gang_cheat_indices;
+    if(gang_cheat_indices != nil && gang_cheat_indices != -1){
+        bh6 = floor(gang_cheat_indices * 9)+ 0.4456M;
+    }
+
+    let gang_active_indices = baihang.gang_active_indices;
+    if(gang_active_indices != nil && gang_active_indices != -1){
+        bh7 = floor(gang_active_indices * 9)+ 0.4456M;
+    }
+
+    let gang_scale_indices = baihang.gang_scale_indices;
+    if(gang_scale_indices != nil && gang_scale_indices != -1){
+        bh8 = floor(gang_scale_indices * 9)+ 0.4456M;
+    }
+
+    bh9 = baihang.cheat_name_hit;
+
+    bh10 =  baihang.risk_score;
+
     if bh1 > 0.0{
        bh1 = 0.0 + 0.4456M;
-    } 
+    }
+
     if bh2 >0.0{
        bh2 = 0.0 + 0.4456M;
     }
+
     if bh3 >0.0{
        bh3 = 0.0 + 0.4456M;
     }
+
     if bh4 >0.0{
        bh4 = 0.0 + 0.4456M;
     }
+
     if bh5 >0.0{
        bh5 = 0.0 + 0.4456M;
     }
+
     if bh6 >0.0{
        bh6 = 0.0 + 0.4456M;
     }
+
     if bh7 >0.0{
        bh7 = 0.0 + 0.4456M;
     }
+
     if bh8 >0.0{
        bh8 = 0.0 + 0.4456M;
     }
-    if bh9 =='Y'{
-       bh9 = 40.0 + 0.4456M;
+
+    if bh9 == 'Y'{
+        bh9 = 0.0 + 40.4456M;
     }else{
         bh9 = 0.0 + 0.4456M;
     }
+
     if bh10 < 1000.0{
-       bh10 = 0.0 + 0.6656M;
+        bh10 = 0.0 + 0.6656M;
     }else{
-        bh10 = floor(bh10_original/25) + 0.6656M;
+        bh10 = floor(bh10/25) + 0.6656M;
     }
 }
-println("bh1_original = " + bh1_original + " bh1 = " + bh1);
-println("bh2_original = " + bh2_original + " bh2 = " + bh2);
-println("bh3_original = " + bh3_original + " bh3 = " + bh3);
-println("bh4_original = " + bh4_original + " bh4 = " + bh4);
-println("bh5_original = " + bh5_original + " bh5 = " + bh5);
-println("bh6_original = " + bh6_original + " bh6 = " + bh6);
-println("bh7_original = " + bh7_original + " bh7 = " + bh7);
-println("bh8_original = " + bh8_original + " bh8 = " + bh8);
-println("bh9_original = " + bh9_original + " bh9 = " + bh9);
-println("bh10_original = " + bh10_original + " bh10 = " + bh10);
+println("bh1 = " + bh1);
+println("bh2 = " + bh2);
+println("bh3 = " + bh3);
+println("bh4 = " + bh4);
+println("bh5 = " + bh5);
+println("bh6 = " + bh6);
+println("bh7 = " + bh7);
+println("bh8 = " + bh8);
+println("bh9 = " + bh9);
+println("bh10 = " + bh10);
 
 ###调整同盾分数
 let td = -1.0;
 let td_original = -1.0;
 if (tongdun != nil) {
     td_original = floor(tongdun.score1) + 0.4458M ;
-    td = td_original -30 ;
+    td = subtract(td_original,30.0M) ;
     if (td < 0.0) {
        td = 0.0 + 0.4458M;
     }
@@ -234,15 +264,16 @@ let scorelist1 = seq.list(yb, jd1, jd2, yk1, yk2);
 let med_score1 = -1.0;
 
 ###金豆2是38   ###易康2是38
-if (floor(jd2) == 38) {
-    med_score1 = 38.0 + 0.9996M;
-}elseif(floor(yk2) == 38) {
-    med_score1 = 38.0 + 0.9998M;
+if (floor(jd2_original) == 38) {
+    med_score1 = 0.0 + 38.9996M;
+}elsif(floor(yk2_original) == 38) {
+    med_score1 = 0.0 + 38.9998M;
 }else{
-    if (seq.max(scorelist1)< 1.0) {
-    med_score1 = seq.max(scorelist1) + 1.0;
+    let tmpMax1 =  seq.max(scorelist1);
+    if (tmpMax1 < 1.0) {
+        med_score1 = seq.max(scorelist1) + 1.0;
     }else{
-    med_score1 = seq.max(scorelist1);
+        med_score1 = tmpMax1;
     }
 }
 println("score1 list = " + scorelist1);
@@ -254,21 +285,22 @@ println("med_score1 = " + med_score1);
 let scorelist2 = seq.list(br1, br2, br3, br4, br5, br6, br7, bh1, bh2, bh3, bh4, bh5, bh6, bh7, bh8, bh9, bh10, td);
 let fin_score2 = -1.0;
 
-if (seq.max(scorelist2)< 1.0) {
-    fin_score2 = seq.max(scorelist2) + 1.0;
-    }else{
-    fin_score2 = seq.max(scorelist2);
-    }
+let tmpMax2 =  seq.max(scorelist2);
+if (tmpMax2 < 1.0) {
+    fin_score2 = tmpMax2 + 1.0;
+}else{
+    fin_score2 = tmpMax2;
+}
 println("score2 list = " + scorelist2);
 println("fin_score2 = " + fin_score2);
 
 ##计算结果3-综合评分：=max(计算结果1，计算结果2）
   ##计算结果3即为最终结果。但如果各数据源因任何原因无法反馈评分或计算结果3小于5，则按在5-28之间随机取分
 let life_score = -1.0;
-if ( med_score1 <5 && fin_score2 <5){
+if (med_score1 <5 && fin_score2 <5){
     life_score = floor(rand()*23 +5);
 }else{
-    life_score = max(med_score1, fin_score2)
+    life_score = max(med_score1, fin_score2);
 }
 
 

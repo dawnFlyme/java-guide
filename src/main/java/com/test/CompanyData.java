@@ -103,7 +103,15 @@ public class CompanyData {
         String piccTestAppKey = "bCiDyp3MLMeuEjzbBY38ERcpMSlCGGZi";
         Company companypicc1Test = new Company("test").setAppId(piccTestAppId).setAppKey(piccTestAppKey).setApiNo("CI001002");//test
         companyMap.put("picc_test_" + companypicc1Test.getApiNo(), companypicc1Test);
+        companyMap.put("picc_dev_" + companypicc1Test.getApiNo(), companypicc1Test);
 
+
+        String xysTestAppId = "IAU7wX73gjENadwT";
+        String xysTestAppKey = "PQV2VS4hkxHoedqg2F9bPS2a9iqzOPLg";
+        Company companyxys1Test = new Company("test").setAppId(xysTestAppId).setAppKey(xysTestAppKey).setApiNo("PA002001");//test
+        Company companyxys1Dev = new Company("dev").setAppId(xysTestAppId).setAppKey(xysTestAppKey).setApiNo("PA002001");//test
+        companyMap.put("xys_test_" + companyxys1Test.getApiNo(), companyxys1Test);
+        companyMap.put("xys_dev_" + companyxys1Test.getApiNo(), companyxys1Dev);
 
 
 

@@ -21,16 +21,16 @@ public class Test {
         JSONArray params = new JSONArray();
 
 
-        peopleList.add(new People().setIdMd5("e09c67f8b062962daeddaf97db3a7cec").setNameMd5("d3d65be6ce1d5179885edb6a956a9ba9")
-                .setPhoneMd5("535aff72fcf74c69a8c43efe5ddaa3aa").setBirthday("1985/09/23").setInsureProvince("35").setQueryTime("2019/10/20").setSex("0"));
+        peopleList.add(new People().setIdMd5("435a3c4c4ee9d6cdba22bf1f30a7f336").setNameMd5("07bef03b6b09a8a9988dd9af256d3b6c")
+                .setPhoneMd5("29a12a2e478b37499fff09313be5cb2e").setBirthday("1985/09/23").setInsureProvince("35").setQueryTime("2019/10/20").setSex("0"));
 
 
 
-        Company company =CompanyData.buildCompany("guofu", "test","L001002");
+        Company company =CompanyData.buildCompany("xys", "test","PA002001");
 
 
 
-        String Url =  CompanyData.getUrl(company,"dev");
+        String Url =  CompanyData.getUrl(company,company.getEnv());
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
             jsonObject.putOpt("idMd5", people.getIdMd5());

@@ -1,66 +1,64 @@
 ############################################################################
-### input: yibao, yikang, jindou, baihang_alpha, baihang; 均为 double 类型数组
+### input: yibao, yikang, jindou, baihang_alpha, baihang; 均为 map 类型
 ### 如果没有查询该数据源，则变量为 nil;
 ### 例如：
 ###    province 为四川时，不会查询金豆的数据;
 ###    不是四川时，才会查询金豆的数据;
 ############################################################################
 ### 1: 根据规则调整数据源的分数
-println(" start ci_v002001 ... ");
+println(" start medexv002001 ... ");
 
 ###调整亿保分数
 let yb = -1.0;
-let yb_original = -1.0;
 if (yibao != nil) {
-    yb_original = floor(yibao.score1) + 0.7797M;
-    yb = floor(yb_original/10) + 0.7797M;
+    yb = floor(yibao.score1/10) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
     }
 }
-println(" yb = " + yb);
+println("yb = " + yb);
 
 ###调整金豆分数
 let jd1 = -1.0;
-let jd1_original = -1.0;
 let jd2 = -1.0;
 let jd2_original = -1.0;
 
 if (jindou != nil) {
-    jd1_original = floor(jindou.score1) + 0.8896M;
-    jd1 = floor( floor(jd1_original)*1.1 - 10.0 ) + 0.8896M;
+    jd1 = floor(jindou.score1*1.1 - 10.0 ) + 0.8896M;
     if (jd1 <= 5.0) {
-        jd1 = 5.0 + 0.8896M;
+        jd1 = 0.0 + 5.8896M;
     }
-    jd2_original = floor(jindou.score2) + 0.9996M;
-    jd2 = jd2_original;
+
+    jd2_original = jindou.score2;
+    jd2 = floor(jd2_original) + 0.9996M;
     if (jd2 < 80.0) {
         jd2 = 0.0 + 0.9996M;
     }
 }
-println("jd1_original = " + jd1_original + " jd1 = " + jd1);
-println("jd1_origina2 = " + jd2_original + " jd2 = " + jd2);
+println("jd1 = " + jd1);
+println("jd2 = " + jd2);
+println("jd2_original = " + jd2_original);
 
 ###调整易康分数
 let yk1 = -1.0;
-let yk1_original = -1.0;
 let yk2 = -1.0;
 let yk2_original = -1.0;
 
 if (yikang != nil) {
-    yk1_original = floor(yikang.score1) + 0.8898M;
-    yk1 = floor( floor(yk1_original)*1.1 - 10.0 ) + 0.8898M;
+    yk1 = floor(yikang.score1*1.1 - 10.0) + 0.8898M;
     if (yk1 <= 5.0) {
-        yk1 = 5.0 + 0.8898M;
+        yk1 = 0.0 + 5.8898M;
     }
-    yk2_original = floor(yikang.score2) + 0.9998M;
-    yk2 = yk2_original;
+
+    yk2_original = yikang.score2;
+    yk2 = floor(yk2_original) + 0.9998M;
     if (yk2 < 80.0) {
         yk2 = 0.0 + 0.8898M;
     }
 }
-println("yk1_original = " + yk1_original + " yk1 = " + yk1);
-println("yk2_original = " + yk2_original + " yk2 = " + yk2);
+println(" yk1 = " + yk1);
+println(" yk2 = " + yk2);
+println(" yk2_original = " + yk2_original);
 
 ###调整百行-阿尔法分数
 let bha1 = -1.0;
@@ -85,78 +83,107 @@ let bha19 = -1.0;
 let bha20 = -1.0;
 let bha21 = -1.0;
 let bha22 = -1.0;
-let bha1_original = -1.0;
-let bha2_original = -1.0;
-let bha3_original = -1.0;
-let bha4_original = -1.0;
-let bha5_original = -1.0;
-let bha6_original = -1.0;
-let bha7_original = -1.0;
-let bha8_original = -1.0;
-let bha9_original = -1.0;
-let bha10_original = -1.0;
-let bha11_original = -1.0;
-let bha12_original = -1.0;
-let bha13_original = -1.0;
-let bha14_original = -1.0;
-let bha15_original = -1.0;
-let bha16_original = -1.0;
-let bha17_original = -1.0;
-let bha18_original = -1.0;
-let bha19_original = -1.0;
-let bha20_original = -1.0;
-let bha21_original = -1.0;
-let bha22_original = -1.0;
+
 
 if (baihang_alpha != nil) {
-    bha1_original = floor(baihang_alpha.daysLatestApprvQuery) + 0.6657M;
-    bha1 = floor(bha1_original * 9)+ 0.6657M;
-    bha2_original = floor(baihang_alpha.queryCnt90) + 0.6657M;
-    bha2 = floor(bha2_original * 9)+ 0.6657M;
-    bha3_original = floor(baihang_alpha.apprvQueryCnt270) + 0.6657M;
-    bha3 = floor(bha3_original * 9)+ 0.6657M;
-    bha4_original = floor(baihang_alpha.xdgsQueryCnt90) + 0.6657M;
-    bha4 = floor(bha4_original * 9)+ 0.6657M;
-    bha5_original = floor(baihang_alpha.jrgsQueryCnt270) + 0.6657M;
-    bha5 = floor(bha5_original * 9)+ 0.6657M;
-    bha6_original = floor(baihang_alpha.queryOrgCnt270) +0.6657M;
-    bha6 = floor(bha6_original * 9)+ 0.6657M;
-    bha7_original = floor(baihang_alpha.lendAcctCntHis) + 0.6657M;
-    bha7 = floor(bha7_original * 9)+ 0.6657M;
-    bha8_original = floor(baihang_alpha.lendAcctCnt180) +0.6657M;
-    bha8 = floor(bha8_original * 9)+ 0.6657M;
-    bha9_original = floor(baihang_alpha.lendOrgCnt180) +0.6657M;
-    bha9 = floor(bha9_original * 9)+ 0.6657M;
-    bha10_original = floor(baihang_alpha.qtjgLendAcctCntHis) +0.6657M;
-    bha10 = floor(bha10_original * 9)+ 0.6657M;
-    bha11_original = floor(baihang_alpha.lendAvgAmt90) +0.6657M;
-    bha11 = floor(bha11_original * 9)+ 0.6657M;
-    bha12_original = floor(baihang_alpha.xdgsLendSumAmt1080) +0.6657M;
-    bha12 = floor(bha12_original * 9)+ 0.6657M;
-    bha13_original = floor(baihang_alpha.jrgsLendSumAmt270) +0.6657M;
-    bha13 = floor(bha13_original * 9)+ 0.6657M;
-    bha14_original = floor(baihang_alpha.revolvLendAcctCntHis) +0.6657M;
-    bha14 = floor(bha14_original * 9)+ 0.6657M;
-    bha15_original = floor(baihang_alpha.noClosedLendAcctCnt) +0.6657M;
-    bha15 = floor(bha15_original * 9)+ 0.6657M;
-    bha16_original = floor(baihang_alpha.normLendSumAmt) +0.6657M;
-    bha16 = floor(bha16_original * 9)+ 0.6657M;
-    bha17_original = floor(baihang_alpha.normLendSumBal) +0.6657M;
-    bha17 = floor(bha17_original * 9)+ 0.6657M;
-    bha18_original = floor(baihang_alpha.paidLendGoodToBadCnt1080) +0.6657M;
-    bha18 = floor(bha18_original * 9)+ 0.6657M;
-    bha19_original = floor(baihang_alpha.daysLatestOverdue30Lend) +0.6657M;
-    bha19 = floor(bha19_original * 9)+ 0.6657M;
-    bha20_original = floor(baihang_alpha.bhGscore21) +0.4457M;
-    bha20 = floor((850 - floor(bha20_original))/550*100)+ 0.4457M;
-    bha21_original = floor(baihang_alpha.bhGscore23) +0.4457M;
-    bha21 = floor((850 - floor(bha21_original))/550*100)+ 0.4457M;
-    bha22_original = floor(baihang_alpha.bhGscore25) +0.4457M;
-    bha22 = floor((850 - floor(bha22_original))/550*100)+ 0.4457M;
+    if(baihang_alpha.daysLatestApprvQuery != nil){
+        bha1 = floor(baihang_alpha.daysLatestApprvQuery * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.queryCnt90 != nil){
+         bha2 = floor(baihang_alpha.queryCnt90 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.apprvQueryCnt270 != nil){
+         bha3 = floor(baihang_alpha.apprvQueryCnt270 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.xdgsQueryCnt90 != nil){
+          bha4 = floor(baihang_alpha.xdgsQueryCnt90 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.jrgsQueryCnt270 != nil){
+          bha5 = floor(baihang_alpha.jrgsQueryCnt270 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.queryOrgCnt270 != nil){
+           bha6 = floor(baihang_alpha.queryOrgCnt270 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.lendAcctCntHis != nil){
+           bha7 = floor(baihang_alpha.lendAcctCntHis * 9)+ 0.6657M;
+    }
+
+
+    if(baihang_alpha.lendAcctCnt180 != nil){
+           bha8 = floor(baihang_alpha.lendAcctCnt180 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.lendOrgCnt180 != nil){
+           bha9 = floor(baihang_alpha.lendOrgCnt180 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.qtjgLendAcctCntHis != nil){
+           bha10 = floor(baihang_alpha.qtjgLendAcctCntHis * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.lendAvgAmt90 != nil){
+           bha11 = floor(baihang_alpha.lendAvgAmt90 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.xdgsLendSumAmt1080 != nil){
+           bha12 = floor(baihang_alpha.xdgsLendSumAmt1080 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.jrgsLendSumAmt270 != nil){
+           bha13 = floor(baihang_alpha.jrgsLendSumAmt270 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.revolvLendAcctCntHis != nil){
+           bha14 = floor(baihang_alpha.revolvLendAcctCntHis * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.noClosedLendAcctCnt != nil){
+            bha15 = floor(baihang_alpha.noClosedLendAcctCnt * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.normLendSumAmt != nil){
+           bha16 = floor(baihang_alpha.normLendSumAmt * 9)+ 0.6657M;
+     }
+
+    if(baihang_alpha.normLendSumBal != nil){
+           bha17 = floor(baihang_alpha.normLendSumBal * 9)+ 0.6657M;
+     }
+
+    if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
+           bha18 = floor(baihang_alpha.paidLendGoodToBadCnt1080 * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
+            bha19 = floor(baihang_alpha.daysLatestOverdue30Lend * 9)+ 0.6657M;
+    }
+
+
+    if(baihang_alpha.bhGscore21 > 0){
+            bha19 = floor(baihang_alpha.daysLatestOverdue30Lend * 9)+ 0.6657M;
+    }
+
+    if(baihang_alpha.bhGscore21 > 0){
+          bha20 = floor((850 - baihang_alpha.bhGscore21)/550*100) + 0.4457M;
+    }
+
+
+    if(baihang_alpha.bhGscore23 > 0){
+          bha21 = floor((850 - baihang_alpha.bhGscore23)/550*100) + 0.4457M;
+    }
+
+    if(baihang_alpha.bhGscore25 > 0){
+          bha22 = floor((850 - baihang_alpha.bhGscore25)/550*100) + 0.4457M;
+    }
 
     if bha1 > 0.0{
        bha1 = 0.0 + 0.6657M;
-    } 
+    }
     if bha2 >0.0{
        bha2 = 0.0 + 0.6657M;
     }
@@ -212,17 +239,17 @@ if (baihang_alpha != nil) {
        bha19 = 0.0 + 0.6657M;
     }
     if (bha20 > 51.0){
-       bha20 = floor(bha20 -51.0);
+       bha20 = subtract(bha20, 51.0M);
     }else{
        bha20 = 0.0 + 0.4457M;
     }
     if (bha21 > 51.0){
-       bha21 = floor(bha21 -51.0);
+       bha21 = subtract(bha21, 51.0M);
     }else{
        bha21 = 0.0 + 0.4457M;
     }
     if (bha22 > 30.0){
-       bha22 = floor(bha20 -30.0);
+       bha22 = subtract(bha22, 30.0M);
     }else{
        bha22 = 0.0 + 0.4457M;
     }
@@ -239,41 +266,57 @@ let bh7 = -1.0;
 let bh8 = -1.0;
 let bh9 = -1.0;
 let bh10 = -1.0;
-let bh1_original = -1.0;
-let bh2_original = -1.0;
-let bh3_original = -1.0;
-let bh4_original = -1.0;
-let bh5_original = -1.0;
-let bh6_original = -1.0;
-let bh7_original = -1.0;
-let bh8_original = -1.0;
-let bh9_original = -1.0;
-let bh10_original = -1.0;
 
 if (baihang != nil) {
-    bh1_original = floor(baihang.person_credit_indice) + 0.4456M;
-    bh1 = floor(bh1_original * 9)+ 0.4456M;
-    bh2_original = floor(baihang.person_cheat_indices) + 0.4456M;
-    bh2 = floor(bh2_original * 9)+ 0.4456M;
-    bh3_original = floor(baihang.loan_active_indices) + 0.4456M;
-    bh3 = floor(bh3_original * 9)+ 0.4456M;
-    bh4_original = floor(baihang.break_active_indices) + 0.4456M;
-    bh4 = floor(bh4_original * 9)+ 0.4456M;
-    bh5_original = floor(baihang.gang_credit_label) + 0.4456M;
-    bh5 = floor(bh5_original * 9)+ 0.4456M;
-    bh6_original = floor(baihang.gang_cheat_indices) +0.4456M;
-    bh6 = floor(bh6_original * 9)+ 0.4456M;
-    bh7_original = floor(baihang.gang_active_indices) + 0.4456M;
-    bh7 = floor(bh7_original * 9)+ 0.4456M;
-    bh8_original = floor(baihang.gang_scale_indices) +0.4456M;
-    bh8 = floor(bh8_original * 9)+ 0.4456M;
-    bh9_original = baihang.cheat_name_hit;
-    bh9 = bh9_original;
-    bh10_original = floor(baihang.risk_score) + 0.6656M;
-    bh10 = bh10_original;
+
+    let person_credit_indice = baihang.person_credit_indice;
+    if(person_credit_indice != nil && person_credit_indice != -1){
+        bh1 = floor(person_credit_indice * 9)+ 0.4456M;
+    }
+
+    let person_cheat_indices = baihang.person_cheat_indices;
+    if(person_cheat_indices != nil && person_cheat_indices != -1){
+        bh2 = floor(person_cheat_indices * 9)+ 0.4456M;
+    }
+
+    let loan_active_indices = baihang.loan_active_indices;
+    if(loan_active_indices != nil && loan_active_indices != -1){
+        bh3 = floor(loan_active_indices * 9)+ 0.4456M;
+    }
+
+
+    let break_active_indices = baihang.break_active_indices;
+    if(break_active_indices != nil && break_active_indices != -1){
+        bh4 = floor(break_active_indices * 9)+ 0.4456M;
+    }
+
+    let gang_credit_label = baihang.gang_credit_label;
+    if(gang_credit_label != nil && gang_credit_label != -1){
+        bh5 = floor(gang_credit_label * 9)+ 0.4456M;
+    }
+
+    let gang_cheat_indices = baihang.gang_cheat_indices;
+    if(gang_cheat_indices != nil && gang_cheat_indices != -1){
+        bh6 = floor(gang_cheat_indices * 9)+ 0.4456M;
+    }
+
+    let gang_active_indices = baihang.gang_active_indices;
+    if(gang_active_indices != nil && gang_active_indices != -1){
+        bh7 = floor(gang_active_indices * 9)+ 0.4456M;
+    }
+
+    let gang_scale_indices = baihang.gang_scale_indices;
+    if(gang_scale_indices != nil && gang_scale_indices != -1){
+        bh8 = floor(gang_scale_indices * 9)+ 0.4456M;
+    }
+
+    bh9  =  baihang.cheat_name_hit;
+
+    bh10 =  baihang.risk_score;
+
     if bh1 > 0.0{
        bh1 = 0.0 + 0.4456M;
-    } 
+    }
     if bh2 >0.0{
        bh2 = 0.0 + 0.4456M;
     }
@@ -296,14 +339,14 @@ if (baihang != nil) {
        bh8 = 0.0 + 0.4456M;
     }
     if bh9 =='Y'{
-       bh9 = 40.0 + 0.4456M;
+        bh9 =  0.0 + 40.4456M;
     }else{
         bh9 = 0.0 + 0.4456M;
     }
     if bh10 < 1000.0{
        bh10 = 0.0 + 0.6656M;
     }else{
-        bh10 = floor(bh10_original/25) + 0.6656M;
+        bh10 = floor(bh10/25) + 0.6656M;
     }
 }
 
@@ -317,16 +360,17 @@ let scorelist1 = seq.list(yb, jd1, jd2, yk1, yk2);
 let med_score1 = -1.0;
 
 ###金豆2是38   ###易康2是38
-if (floor(jd2) == 38) {
-    med_score1 = 38.0 + 0.9996M;
-}elseif(floor(yk2) == 38) {
-    med_score1 = 38.0 + 0.9998M;
+if (floor(jd2_original) == 38) {
+    med_score1 = 0.0 + 38.9996M;
+}elsif(floor(yk2_original) == 38) {
+    med_score1 = 0.0 + 38.9998M;
 }else{
-    if (seq.max(scorelist1)< 1.0) {
-    med_score1 = seq.max(scorelist1) + 1.0;
-    }else{
-    med_score1 = seq.max(scorelist1);
-    }
+  let tmpMax1 =  seq.max(scorelist1);
+  if (tmpMax1 < 1.0) {
+    med_score1 = tmpMax1 + 1.0;
+  }else{
+    med_score1 = tmpMax1;
+  }
 }
 println("score1 list = " + scorelist1);
 println("med_score1 = " + med_score1);
@@ -337,11 +381,12 @@ println("med_score1 = " + med_score1);
 let scorelist2 = seq.list(bha1, bha2, bha3, bha4, bha5, bha6, bha7, bha8, bha9, bha10, bha11, bha12, bha13, bha14, bha15, bha16, bha17, bha18, bha19, bha20, bha21, bha22, bh1, bh2, bh3, bh4, bh5, bh6, bh7, bh8, bh9, bh10);
 let fin_score2 = -1.0;
 
-if (seq.max(scorelist2)< 1.0) {
-    fin_score2 = seq.max(scorelist2) + 1.0;
-    }else{
-    fin_score2 = seq.max(scorelist2);
-    }
+let tmpMax2 =  seq.max(scorelist2);
+if (tmpMax2 < 1.0) {
+    fin_score2 = tmpMax2 + 1.0;
+ }else{
+    fin_score2 = tmpMax2;
+}
 println("score2 list = " + scorelist2);
 println("fin_score2 = " + fin_score2);
 
