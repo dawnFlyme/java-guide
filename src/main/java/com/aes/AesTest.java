@@ -1,5 +1,7 @@
 package com.aes;
 
+import cn.hutool.core.codec.Base64Decoder;
+
 import javax.xml.bind.DatatypeConverter;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
@@ -20,7 +22,7 @@ public class AesTest {
         String s = new String(bytes, StandardCharsets.UTF_8);
 
 
-        int len = 16;
+        int len = 32;
         int f =0;
         char[] pwd = new char[len];
         for(int i = 0 ; i<len;i++){
@@ -39,7 +41,7 @@ public class AesTest {
 
         }
         String str = new String(pwd);
-        System.out.print(str);
+        System.out.print(Base64Decoder.decodeStr(str).substring(0,16));
 //        System.out.print(getCode(16));
 
     }

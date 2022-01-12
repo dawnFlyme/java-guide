@@ -169,16 +169,16 @@ if (baihang_alpha != nil) {
     }
 
     if(baihang_alpha.bhGscore21 > 0){
-          bha20 = floor((850 - baihang_alpha.bhGscore21)/550*100) + 0.4457M;
+          bha20 = floor((850 - baihang_alpha.bhGscore21)/550M*100) + 0.4457M;
     }
 
 
     if(baihang_alpha.bhGscore23 > 0){
-          bha21 = floor((850 - baihang_alpha.bhGscore23)/550*100) + 0.4457M;
+          bha21 = floor((850 - baihang_alpha.bhGscore23)/550M*100) + 0.4457M;
     }
 
     if(baihang_alpha.bhGscore25 > 0){
-          bha22 = floor((850 - baihang_alpha.bhGscore25)/550*100) + 0.4457M;
+          bha22 = floor((850 - baihang_alpha.bhGscore25)/550M*100) + 0.4457M;
     }
 
     if bha1 > 0.0{

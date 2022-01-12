@@ -1,5 +1,5 @@
 ############################################################################
-### input: bairong, baihang_alpha,tongdun; 均为 map 类型
+### input: bairong_v2, baihang_alpha,tongdun; 均为 map 类型
 ### 如果没有查询该数据源，则变量为 nil;
 
 ############################################################################
@@ -16,36 +16,36 @@ let br6 = -1.0;
 let br7 = -1.0;
 
 
-if (bairong != nil) {
+if (bairong_v2 != nil) {
 
-    if(bairong.bfscoreintegrated != nil){
-           let br1_original = floor(decimal(bairong.bfscoreintegrated)) + 0.6659M;
+    if(bairong_v2.bfscoreintegrated != nil){
+           let br1_original = floor(decimal(bairong_v2.bfscoreintegrated)) + 0.6659M;
            br1 = br1_original - 0.0;
     }
 
-    if(bairong.bftl_id_m6_nbank_passnum != nil){
-           br2 = floor(decimal(bairong.bftl_id_m6_nbank_passnum)) + 0.6659M;
+    if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
+           br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum)) + 0.6659M;
     }
 
-    if(bairong.bftl_id_m6_nbank_passorg != nil){
-           br3 = floor(decimal(bairong.bftl_id_m6_nbank_passorg)) + 0.6659M;
+    if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
+           br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg)) + 0.6659M;
     }
 
-    if(bairong.bftl_id_m6_nbank_passlendamt != nil){
-           br4 = floor(decimal(bairong.bftl_id_m6_nbank_passlendamt)) + 0.6659M;
+    if(bairong_v2.bftl_id_m6_nbank_passlendamt != nil){
+           br4 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passlendamt)) + 0.6659M;
     }
 
-    if(bairong.bftl_cell_m6_nbank_passnum != nil){
-           br5 = floor(decimal(bairong.bftl_cell_m6_nbank_passnum)) + 0.6659M;
+    if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)) + 0.6659M;
     }
 
 
-    if(bairong.bftl_cell_m6_nbank_passorg != nil){
-           br6 = floor(decimal(bairong.bftl_cell_m6_nbank_passorg)) + 0.6659M;
+    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+           br6 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)) + 0.6659M;
     }
 
-    if(bairong.bftl_cell_m6_nbank_passorg != nil){
-           br7 = floor(decimal(bairong.bftl_cell_m6_nbank_passlendamt)) + 0.6659M;
+    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+           br7 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passlendamt)) + 0.6659M;
     }
 
     if br1 < 97.0{
@@ -181,16 +181,16 @@ if (baihang_alpha != nil) {
     }
 
     if(baihang_alpha.bhGscore21 > 0){
-          bha20 = floor((850 - baihang_alpha.bhGscore21)/550*100) + 0.4457M;
+          bha20 = floor((850 - baihang_alpha.bhGscore21)/550M*100) + 0.4457M;
     }
 
 
     if(baihang_alpha.bhGscore23 > 0){
-          bha21 = floor((850 - baihang_alpha.bhGscore23)/550*100) + 0.4457M;
+          bha21 = floor((850 - baihang_alpha.bhGscore23)/550M*100) + 0.4457M;
     }
 
     if(baihang_alpha.bhGscore25 > 0){
-          bha22 = floor((850 - baihang_alpha.bhGscore25)/550*100) + 0.4457M;
+          bha22 = floor((850 - baihang_alpha.bhGscore25)/550M*100) + 0.4457M;
     }
 
     if bha1 > 0.0{
@@ -264,7 +264,7 @@ if (baihang_alpha != nil) {
     }
 
     if (bha22 > 30.0){
-       bha22 = subtract(bha20 , 30.0M);
+       bha22 = subtract(bha22 , 30.0M);
     }else{
        bha22 = 0.0 + 0.4457M;
     }

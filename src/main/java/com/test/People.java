@@ -8,7 +8,7 @@ public class People {
     private String insureProvince = "51";
     private String sex = "1";
     private String birthday = "2000/01/01";
-    private String queryTime = "2000/01/01";
+    private String queryTime;
 
 
     public String getQueryTime() {

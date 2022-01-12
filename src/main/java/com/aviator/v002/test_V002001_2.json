@@ -1,0 +1,27 @@
+{
+  "ci005": {
+    "jindou": {
+      "score2": 93.9996,
+      "score1": 42.8896
+    },
+    "yibao": {
+      "score1": 79.16
+    },
+    "yikang": null,
+    "baihang": {
+      "person_credit_indices": -1,
+      "person_cheat_indices": -1,
+      "loan_active_indices": -1,
+      "break_active_indices": -1,
+      "gang_credit_label": -1,
+      "gang_cheat_indices": -1,
+      "gang_active_indices": -1,
+      "gang_scale_indices": -1,
+      "cheat_name_hit": "N",
+      "risk_score": -1
+    },
+    "bairong_v2": {
+      "bfscoreintegrated": "0"
+    }
+  }
+}

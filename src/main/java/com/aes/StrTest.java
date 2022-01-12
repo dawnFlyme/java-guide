@@ -3,43 +3,33 @@ package com.aes;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.commons.codec.binary.Base64;
 
 
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class StrTest {
     public static void main(String[] args){
-        String getScoreUrl="http://IP:PORT/ylzbigdata/rs/data?resourceId=findScorInfos&access_token=${token}";
-
-
-        getScoreUrl = getScoreUrl.replace("${token}","ada");
-
-        System.out.println(getScoreUrl);
-
-        ObjectMapper objectMapper = new ObjectMapper();
-
-        Map<String, Map<String, String>> param = new HashMap<>(3);
-        Map<String, String> paramSecond = new HashMap<>(3);
-        paramSecond.put("cardno", "qweq");
-        paramSecond.put("name", "qeq");
-        paramSecond.put("startTime", "");
-        param.put("params",paramSecond);
-
+        System.out.println("2021/06/01".replaceAll("/","-"));
+    }
+    public static String genAesSecret(){
         try {
-            System.out.println(objectMapper.writeValueAsString(param));
-
-
-            //language=JSON
-            String jsonArray = "[{\"score1\": \"64.8894\",\"score2\": \"95.9994\"}]";
-            List<YiLianZhongScore> scores = objectMapper.readValue(jsonArray,new TypeReference<List<YiLianZhongScore>>() {});
-
-
-            System.out.println(scores);
-
-        } catch (Exception e) {
+            KeyGenerator kg = KeyGenerator.getInstance("AES");
+            //下面调用方法的参数决定了生成密钥的长度，可以修改为128, 192或256
+            kg.init(192);
+            SecretKey sk = kg.generateKey();
+            byte[] b = sk.getEncoded();
+            String secret = Base64.encodeBase64String(b);
+            return secret;
+        }
+        catch (NoSuchAlgorithmException e) {
             e.printStackTrace();
+            throw new RuntimeException("没有此算法");
         }
     }
 }
