@@ -1,5 +1,7 @@
 package com.demo;
 
+import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.json.JSONUtil;
 
@@ -17,13 +19,18 @@ public class DemoTest {
 
 
         //language=JSON
-        String json = "{\"age\": \"asdada\",\"name\": \"zxf\",\"phone\": \"152\"}\n";
+//        String json = "{\"age\": \"asdada\",\"name\": \"zxf\",\"phone\": \"152\"}\n";
+//
+//
+//        Test test = JSONUtil.toBean(json, Test.class, true);
+//
+//
+//        System.out.println(test.toString());
 
 
-        Test test = JSONUtil.toBean(json, Test.class, true);
+        DateTime date = DateUtil.date(1642521600);
 
-
-        System.out.println(test.toString());
+        System.out.println(date.toString());
 
     }
 
