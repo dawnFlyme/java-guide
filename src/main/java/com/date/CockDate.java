@@ -10,7 +10,8 @@ public class CockDate {
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-        LocalDateTime startDate = LocalDateTime.of(2021,10,26,16,17,49);
+        LocalDateTime startDate = LocalDateTime.of(2022,3,3,11,11,11);
+        LocalDateTime now = startDate;
 
 
         //2021-10-01 16:17:49
@@ -22,11 +23,12 @@ public class CockDate {
                 "VALUES";
 
         StringBuilder stringBuilder = new StringBuilder();
-        for (int i = 1; i <= 25; i++) {
-            LocalDateTime localDateTime = startDate.plusDays(i);
+        for (int i = 1; i <= 150; i++) {
 //            System.out.println(localDateTime.format(formatter));
-            stringBuilder.append("('e92309d0927c4b4391274a7b8c9783d4', 10, 2, '16c1b329eae041b5809c372de8a3baff', null, 1, '16c1b329eae041b5809c372de8a3baff', '").append(localDateTime.format(formatter)).append("', null, null, '0'),").append("\n");
-//            stringBuilder.append("('d959e71aee1e4f0ba7950257819a80d0', 1, null, 1, null, 'd959e71aee1e4f0ba7950257819a80d0', '").append(localDateTime.format(formatter)).append("', null, null)").append(",").append("\n");
+//            stringBuilder.append("('e92309d0927c4b4391274a7b8c9783d4', 10, 2, '16c1b329eae041b5809c372de8a3baff', null, 1, '16c1b329eae041b5809c372de8a3baff', '").append(localDateTime.format(formatter)).append("', null, null, '0'),").append("\n");
+             stringBuilder.append("('fb80cfe043bd4376aa966b7ebb4d64a4', 1, null, 1, null, 'fb80cfe043bd4376aa966b7ebb4d64a4', '").append(startDate.format(formatter)).append("', null, null)").append(",").append("\n");
+             startDate = now.plusDays(-i);
+
         }
 
         System.out.println(stringBuilder);

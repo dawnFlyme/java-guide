@@ -283,12 +283,25 @@ if (tongdun != nil) {
 }
 println("td_original = " + td_original + " td = " + td);
 
+###调整四川分数 取ICD评分
+### 当分数整数部分=（99，98，97，96，95，92，91，90，89，88，87，86，85，84，83，82,81，80,79）时，取值为该整数部分+0.9998, 否则为0
+let yk = 0.0;
+if (yikang != nil) {
+    yk = floor(yikang.score2);
+    if(yk >= 79.0){
+        yk = yk + 0.8898M;
+    }else{
+        yk = 0.0;
+    }
+}
+println("yk_score = " + yk);
+
 
 ###（1）各数据源反馈的评分超过标准（含），纳入计算范畴
 ###（2）结果评分=纳入计算范畴的各数据源的各调整后的评分取最大值，如果没有任何数据符合计算范畴，取1；
 ###如果各数据源因任何原因无法反馈评分或评分结果小于5，则按在5-28之间随机取分
 
-let scorelist = seq.list(br1, br2, br3, br4, br5, br6, br7, bha1, bha2, bha3, bha4, bha5, bha6, bha7, bha8, bha9, bha10, bha11, bha12, bha13, bha14, bha15, bha16, bha17, bha18, bha19, bha20, bha21, bha22, td);
+let scorelist = seq.list(br1, br2, br3, br4, br5, br6, br7, bha1, bha2, bha3, bha4, bha5, bha6, bha7, bha8, bha9, bha10, bha11, bha12, bha13, bha14, bha15, bha16, bha17, bha18, bha19, bha20, bha21, bha22, td,yk);
 let pa_score = -1.0;
 
 println("scorelist = " + scorelist);

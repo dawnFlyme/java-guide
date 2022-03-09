@@ -23,6 +23,7 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new PlusFunction());
         AviatorEvaluator.addFunction(new MultiplyFunction());
         AviatorEvaluator.addFunction(new SubtractFunction());
+//        AviatorEvaluator.addFunction(new PlusFunction());
 //        AviatorEvaluator.addFunction(new MapFunction());
     }
 }

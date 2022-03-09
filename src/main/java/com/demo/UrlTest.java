@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 public class UrlTest {
     public static void main(String[] args) {
-        String Url = "https://mpcoss-int.ygibao.com/mpc-doc-manage/fileApi/authAgreementDownload?orderNo=O1493410216956461056";
+        String Url = "https://mpcoss.ygibao.com/mpc-doc-manage/fileApi/authAgreementDownload?orderNo=O1499331739132604416";
 //        String Url = "http://localhost:8180/guozhi/login.jsp?preappid=guozhi&preownerid=1234";
 
         System.out.println("参数orderNo的值是：" + getUrl(Url, "orderNo"));
@@ -20,11 +20,17 @@ public class UrlTest {
         String orderNo = getUrl(Url, "orderNo");
 
         String cid = "FZ";
-        String sign = DigestUtils.md5Hex(orderNo+cid+ "e021447589a1fdb3616ba24e73642db7").toLowerCase(Locale.ROOT);
+        String sign = DigestUtils.md5Hex(orderNo+cid+ "9d802d025089abb7d0525f3ce68c13e3").toLowerCase(Locale.ROOT);
         String finalUrl =  Url + "&cid=" + cid + "&sign=" + sign;
 
 
         System.out.println(finalUrl);
+
+
+        String srt = "||||";
+
+        System.out.println(srt.split("//|").length);
+
     }
 
     public static String getUrl(String url, String key) {

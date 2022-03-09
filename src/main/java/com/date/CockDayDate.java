@@ -24,7 +24,7 @@ public class CockDayDate {
         for (int i = 1; i < 25; i++) {
             LocalDateTime localDateTime = startDate.plusDays(i);
 //            System.out.println(localDateTime.format(formatter));
-             stringBuilder.append("('e92309d0927c4b4391274a7b8c9783d4', 2, '16c1b329eae041b5809c372de8a3baff', 2, null, '16c1b329eae041b5809c372de8a3baff', '").append(localDateTime.format(formatter)).append("', null, null),").append("\n");
+             stringBuilder.append("('fb80cfe043bd4376aa966b7ebb4d64a4', 2, 'fb80cfe043bd4376aa966b7ebb4d64a4', 2, null, '16c1b329eae041b5809c372de8a3baff', '").append(localDateTime.format(formatter)).append("', null, null),").append("\n");
 
         }
 

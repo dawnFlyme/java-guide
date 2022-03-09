@@ -1,0 +1,369 @@
+############################################################################
+### input: haina, baihang_alpha,tongdun,yikang_v2,jindou_v2; 均为 map 类型
+### 如果没有查询该数据源，则变量为 nil;
+
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start op_v002001 ... ");
+
+
+###调整海纳-行为分数
+let hn1 = -1.0;
+let hn2 = -1.0;
+let hn3 = -1.0;
+let hn4 = -1.0;
+let hn5 = -1.0;
+let hn6 = -1.0;
+let hn7 = -1.0;
+let hn8 = -1.0;
+let hn9 = -1.0;
+let hn10 = -1.0;
+
+if(haina != nil){
+      if(haina.antifraud_01 != nil){
+         hn1 = floor(decimal(haina.antifraud_01)*90) + 0.4455M;
+         if(hn1 <= 0.0){
+              hn1 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_02 != nil){
+         hn2 = floor(decimal(haina.antifraud_02)*85) + 0.4455M;
+         if(hn2 <= 0.0){
+             hn2 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_03 != nil){
+         hn3 = floor(decimal(haina.antifraud_03)*80) + 0.4455M;
+         if(hn3 <= 0.0){
+            hn3 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_04 != nil){
+         hn4 = floor(decimal(haina.antifraud_04)*75) + 0.4455M;
+         if(hn4 <= 0.0){
+            hn4 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_05 != nil){
+         hn5 = floor(decimal(haina.antifraud_05)*65) + 0.4455M;
+         if(hn5 <= 0.0){
+            hn5 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_06 != nil){
+         hn6 = floor(decimal(haina.antifraud_06)*49) + 0.4455M;
+         if(hn6 <= 0.0){
+            hn6 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_07 != nil){
+         hn7 = floor(decimal(haina.antifraud_07)*48) + 0.4455M;
+         if(hn7 <= 0.0){
+            hn7 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_08 != nil){
+         hn8 = floor(decimal(haina.antifraud_08)*47) + 0.4455M;
+         if(hn8 <= 0.0){
+             hn8 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_09 != nil){
+         hn9 = floor(decimal(haina.antifraud_09)*55) + 0.4455M;
+         if(hn9 <= 0.0){
+            hn9 = 0.0 + 0.4455M;
+         }
+      }
+
+      if(haina.antifraud_10 != nil){
+         hn10 = floor(decimal(haina.antifraud_10)*45) + 0.4455M;
+         if(hn10 <= 0.0){
+             hn10 = 0.0 + 0.4455M;
+         }
+      }
+}
+
+
+###调整百行-阿尔法分数
+let bha1 = -1.0;
+let bha2 = -1.0;
+let bha3 = -1.0;
+let bha4 = -1.0;
+let bha5 = -1.0;
+let bha6 = -1.0;
+let bha7 = -1.0;
+let bha8 = -1.0;
+let bha9 = -1.0;
+let bha10 = -1.0;
+let bha11 = -1.0;
+let bha12 = -1.0;
+let bha13 = -1.0;
+let bha14 = -1.0;
+let bha15 = -1.0;
+let bha16 = -1.0;
+let bha17 = -1.0;
+let bha18 = -1.0;
+let bha19 = -1.0;
+let bha20 = -1.0;
+let bha21 = -1.0;
+let bha22 = -1.0;
+
+
+if (baihang_alpha != nil) {
+
+    if(baihang_alpha.daysLatestApprvQuery != nil){
+        bha1 = floor(baihang_alpha.daysLatestApprvQuery * 9)+ 0.6657M;
+        if bha1 > 0.0{
+           bha1 = 0.0 + 0.6657M;
+        }
+    }
+
+    if(baihang_alpha.queryCnt90 != nil){
+         bha2 = floor(baihang_alpha.queryCnt90 * 9)+ 0.6657M;
+         if bha2 >0.0{
+             bha2 = 0.0 + 0.6657M;
+         }
+    }
+
+    if(baihang_alpha.apprvQueryCnt270 != nil){
+         bha3 = floor(baihang_alpha.apprvQueryCnt270 * 9)+ 0.6657M;
+         if bha3 >0.0{
+            bha3 = 0.0 + 0.6657M;
+         }
+    }
+
+    if(baihang_alpha.xdgsQueryCnt90 != nil){
+          bha4 = floor(baihang_alpha.xdgsQueryCnt90 * 9)+ 0.6657M;
+          if bha4 >0.0{
+            bha4 = 0.0 + 0.6657M;
+          }
+    }
+
+    if(baihang_alpha.jrgsQueryCnt270 != nil){
+          bha5 = floor(baihang_alpha.jrgsQueryCnt270 * 2.5)+ 0.6657M;
+          if bha5 > 90.0{
+             bha5 = 90.0 + 0.6657M;
+          }
+    }
+
+    if(baihang_alpha.queryOrgCnt270 != nil){
+           bha6 = floor(baihang_alpha.queryOrgCnt270 * 5.0)+ 0.6657M;
+           if bha6 > 90.0{
+              bha6 = 90.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.lendAcctCntHis != nil){
+            bha7 = floor(baihang_alpha.lendAcctCntHis * 9)+ 0.6657M;
+            if bha7 >0.0{
+               bha7 = 0.0 + 0.6657M;
+            }
+    }
+
+    if(baihang_alpha.lendAcctCnt180 != nil){
+           bha8 = floor(baihang_alpha.lendAcctCnt180 * 5)+ 0.6657M;
+           if bha8 > 10.0{
+              bha8 = 10.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.lendOrgCnt180 != nil){
+            bha9 = floor(baihang_alpha.lendOrgCnt180 * 5)+ 0.6657M;
+            if bha9 > 10.0{
+                 bha9 = 10.0 + 0.6657M;
+            }
+    }
+
+    if(baihang_alpha.qtjgLendAcctCntHis != nil){
+            bha10 = floor(baihang_alpha.qtjgLendAcctCntHis * 9)+ 0.6657M;
+            if bha10 >0.0{
+               bha10 = 0.0 + 0.6657M;
+            }
+    }
+
+    if(baihang_alpha.lendAvgAmt90 != nil){
+           bha11 = floor(baihang_alpha.lendAvgAmt90 * 9)+ 0.6657M;
+           if bha11 >0.0{
+               bha11 = 0.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.xdgsLendSumAmt1080 != nil){
+           bha12 = floor(baihang_alpha.xdgsLendSumAmt1080 * 9)+ 0.6657M;
+           if bha12 >0.0{
+               bha12 = 0.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.jrgsLendSumAmt270 != nil){
+           bha13 = floor(baihang_alpha.jrgsLendSumAmt270 * 9)+ 0.6657M;
+           if bha13 >0.0{
+               bha13 = 0.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.revolvLendAcctCntHis != nil){
+           bha14 = floor(baihang_alpha.revolvLendAcctCntHis * 9)+ 0.6657M;
+           if bha14 >0.0{
+             bha14 = 0.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.noClosedLendAcctCnt != nil){
+            bha15 = floor(baihang_alpha.noClosedLendAcctCnt * 9)+ 0.6657M;
+            if bha15 >0.0{
+              bha15 = 0.0 + 0.6657M;
+            }
+    }
+
+    if(baihang_alpha.normLendSumAmt != nil){
+           bha16 = floor(baihang_alpha.normLendSumAmt * 9)+ 0.6657M;
+            if bha16 >0.0{
+               bha16 = 0.0 + 0.6657M;
+            }
+     }
+
+    if(baihang_alpha.normLendSumBal != nil){
+             bha17 = floor(baihang_alpha.normLendSumBal * 9)+ 0.6657M;
+             if bha17 >0.0{
+                bha17 = 0.0 + 0.6657M;
+             }
+     }
+
+     if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
+            bha18 = floor(baihang_alpha.paidLendGoodToBadCnt1080 * 9)+ 0.6657M;
+            if bha18 >0.0{
+               bha18 = 0.0 + 0.6657M;
+            }
+      }
+
+    if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
+           bha19 = floor(baihang_alpha.daysLatestOverdue30Lend * 9)+ 0.6657M;
+           if bha19 >0.0{
+              bha19 = 0.0 + 0.6657M;
+           }
+    }
+
+    if(baihang_alpha.bhGscore21 > 0){
+          bha20 = floor((850 - baihang_alpha.bhGscore21)/550M*100) + 0.4457M;
+          if (bha20 > 51.0){
+             bha20 = subtract(bha20, 51.0M);
+          }else{
+             bha20 = 0.0 + 0.4457M;
+          }
+    }
+
+    if(baihang_alpha.bhGscore23 > 0){
+          bha21 = floor((850 - baihang_alpha.bhGscore23)/550M*100) + 0.4457M;
+          if (bha21 > 51.0){
+               bha21 = subtract(bha21, 51.0M);
+          }else{
+               bha21 = 0.0 + 0.4457M;
+          }
+    }
+
+    if(baihang_alpha.bhGscore25 > 0){
+          bha22 = floor((850 - baihang_alpha.bhGscore25)/550M*100) + 0.4457M;
+         if (bha22 > 30.0){
+            bha22 = subtract(bha22 , 30.0M);
+         }else{
+            bha22 = 0.0 + 0.4457M;
+         }
+    }
+}
+
+
+###调整同盾分数
+let td = -1.0;
+let td_original = -1.0;
+if (tongdun != nil) {
+    td_original = floor(tongdun.score1) + 0.4458M ;
+    td = subtract(td_original,30M) ;
+    if (td < 0.0) {
+       td = 0.0 + 0.4458M;
+    }
+}
+println("td_original = " + td_original + " td = " + td);
+
+fn dealIcdScore(icdScore) {
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|");
+      ##当icd没有分数时 ||||
+      if(icdArr != nil && count(icdArr) >= 3){
+        let  icdThree = icdArr[2];
+        if(icdThree != nil && string.length(icdThree) != 0){
+            let  icds = string.split(icdThree,"/");
+            let scoreList = seq.list();
+            for x in icds {
+                if(x != nil && string.length(x) != 0){
+                    seq.add(scoreList,decimal(x));
+                }
+            }
+            return floor(seq.max(scoreList));
+        }
+      }
+    }
+    return -1.0;
+}
+
+###调整易康v2数据 取ICD评分
+### 当分数整数部分=（99，98，97，96，95，92，91，90，89，88，87，86，85，84，83，82,81，80,79）时，取值为该整数部分+0.9998, 否则为0
+let yk = 0.0;
+if (yikang_v2 != nil) {
+    ##处理icd评分
+    let ykIcdScore =  yikang_v2.icdScore;
+    yk = dealIcdScore(ykIcdScore);
+    if(yk >= 79.0){
+        yk = yk + 0.9998M;
+    }else{
+        yk = 0.0;
+    }
+}
+println("yk_v2_score = " + yk);
+
+
+###调整金豆v2数据 取ICD评分
+let jd = 0.0;
+if (jindou_v2 != nil) {
+    ##处理icd评分
+    let jdIcdScore =  jindou_v2.icdScore;
+    jd = dealIcdScore(jdIcdScore);
+    if(jd>= 79.0){
+        jd = jd + 0.9996M;
+    }else{
+        jd = 0.0;
+    }
+}
+println("jd_v2_score = " + jd);
+
+
+###（1）各数据源反馈的评分超过标准（含），纳入计算范畴
+###（2）结果评分=纳入计算范畴的各数据源的各调整后的评分取最大值，如果没有任何数据符合计算范畴，取1；
+###如果各数据源因任何原因无法反馈评分或评分结果小于5，则按在5-28之间随机取分
+
+let scorelist = seq.list(hn1,hn2,hn3,hn4,hn5,hn6,hn7,hn8,hn9,hn10, bha1, bha2, bha3, bha4, bha5, bha6, bha7, bha8, bha9, bha10, bha11, bha12, bha13, bha14, bha15, bha16, bha17, bha18, bha19, bha20, bha21, bha22, td,yk,jd);
+let op_score = -1.0;
+
+println("scorelist = " + scorelist);
+
+let tmpMax = seq.max(scorelist);
+if (tmpMax < 1.0) {
+    op_score = tmpMax + 1.0;
+   }else{
+    op_score = tmpMax;
+   }
+
+if ( op_score <5){
+    op_score = floor(rand()*23 +5);
+}
+
+println("op_score = " + op_score);
+return op_score;

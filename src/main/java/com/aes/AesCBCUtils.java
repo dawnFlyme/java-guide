@@ -1,7 +1,6 @@
 package com.aes;
 
 import org.apache.commons.codec.binary.Base64;
-import org.bouncycastle.util.encoders.UrlBase64Encoder;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;

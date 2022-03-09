@@ -58,7 +58,9 @@ public class CompanyData {
         String beeTestAppId = "IAo81CP0UwpGESfr";
         String beeTestAppKey = "XkQdgnoHvxyJrJPhMokHT4AAW4PAMbeC";
         Company companyTest1 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("L001001");
+        Company companyTest2 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("OP002001");
         companyMap.put("bee_test_" + companyTest1.getApiNo(), companyTest1);
+        companyMap.put("bee_test_" + companyTest2.getApiNo(), companyTest2);
 
 
         String beeProdAppId = "IAd5113cf0";
@@ -117,6 +119,12 @@ public class CompanyData {
         companyMap.put("picc_dev_" + companypicc1Test.getApiNo(), companypicc1Test);
 
 
+        String piccProAppId = "IAcmiZPcgGELJPcD";
+        String piccProAppKey = "noRHLobfZB3MgDburG7YMUqJWUwICMSO";
+        Company companypicc1Pro = new Company("prod").setAppId(piccProAppId).setAppKey(piccProAppKey).setApiNo("CI001002");//test
+        companyMap.put("picc_prod_" + companypicc1Pro.getApiNo(), companypicc1Pro);
+
+
         String xysTestAppId = "IAU7wX73gjENadwT";
         String xysTestAppKey = "PQV2VS4hkxHoedqg2F9bPS2a9iqzOPLg";
         Company companyxys1Test = new Company("test").setAppId(xysTestAppId).setAppKey(xysTestAppKey).setApiNo("PA002001");//test
@@ -128,6 +136,18 @@ public class CompanyData {
         companyMap.put("xys_dev_" + companyxys1Test.getApiNo(), companyxys1Dev);
 
 
+        //华贵
+        Company huaguiTest = new Company("test").setAppId("IAo3uT4MYeS4dJwE").setAppKey("FFCCgY1uurBBCEjjPhKppSkOlcMxFNCp").setApiNo("L002001");//test
+        Company huaguiPro = new Company("prod").setAppId("IAfduSsHHrAs3QAL").setAppKey("YzAGWOgWvzx5CqICbXshl89XNdIPOMYc").setApiNo("L002001");//test
+        companyMap.put("huagui_test_" + huaguiTest.getApiNo(), huaguiTest);
+        companyMap.put("huagui_prod_" + huaguiPro.getApiNo(), huaguiPro);
+
+
+        //太平财
+        Company taipingcaiTest = new Company("test").setAppId("IAJC0EKBPwXbNIiV").setAppKey("4Y33AZBegvbVkaPHc69UuXeKONiP8Akl").setApiNo("PA002001");//test
+        Company taipingcaiPro = new Company("prod").setAppId("IAWINkFxiGZ2EadU").setAppKey("PBY4rZJeAirtbmhaAV1rROlldyk5RVBM").setApiNo("PA002001");//test
+        companyMap.put("taipingcai_test_" + taipingcaiTest.getApiNo(), taipingcaiTest);
+        companyMap.put("taipingcai_prod_" + taipingcaiPro.getApiNo(), taipingcaiPro);
 
     }
 

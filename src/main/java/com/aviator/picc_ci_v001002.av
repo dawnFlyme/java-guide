@@ -1,0 +1,116 @@
+############################################################################
+### input: yikang, jindou, haisheng; 均为 double 类型数组
+### 如果没有查询该数据源，则变量为 nil;
+
+############################################################################
+### 1: 根据规则调整数据源的分数
+println(" start picc ci_v001002 ... ");
+
+###调整金豆评分
+let jd1 = -1.0;
+let jd2 = -1.0;
+let jd2_original = -1.0;
+
+
+let str = "||||";
+let array = string.split(str,"\\|");
+
+println("array count:"+ count(array));
+println("array [0]:"+array[0]);
+println("array [1]:"+array[1]);
+println("array [2]:"+array[2]);
+
+let icdThree = array[2];
+let icds = string.split(icdThree,"/");
+println("icds max:"+  seq.max(icds));
+
+
+
+if (jindou != nil) {
+    jd1 = plus(floor(jindou[0] * 1.2 - 22.0 ) , 0.8896);
+    if (jd1 <= 5.0) {
+        jd1 = 0.0 + 5.8896M;
+    }
+    jd2_original = jindou[1];
+    jd2 = floor(jd2_original) + 0.9996M;
+    if (jd2 < 80.0) {
+        jd2 = 0.0 + 0.9996M;
+    }
+}
+
+println("jd1 = " + jd1);
+println("jd2_original = " + jd2_original + " jd2 = " + jd2);
+
+###调整易康评分
+let yk1 = -1.0;
+let yk2 = -1.0;
+let yk2_original = -1.0;
+
+if (yikang != nil) {
+    yk1 =  plus(floor(yikang[0] * 1.2 - 22.0 ) , 0.8898);
+    if (yk1 <= 5.0) {
+        yk1 = 0.0 + 5.8898M;
+    }
+    yk2_original = yikang[1];
+    yk2 = floor(yk2_original) + 0.9998M;
+    if (yk2 < 80.0) {
+        yk2 = 0.0 + 0.8898M;
+    }
+}
+
+println("yk1 = " + yk1);
+println("yk2_original = " + yk2_original + " yk2 = " + yk2);
+
+###调整海盛评分
+let hs1 = -1.0;
+let hs2 = -1.0;
+let hs2_original = -1.0;
+
+
+if (haisheng != nil) {
+    hs1 = plus(floor(haisheng[0] * 1.2 - 22.0) , 0.8895);
+    if (hs1 <= 5.0) {
+        hs1 = 0.0 + 5.8895M;
+    }
+
+    hs2_original = haisheng[1];
+    hs2 = floor(hs2_original) + 0.9995M;
+    if (hs2 < 80.0) {
+      hs2 = 0.0 + 0.9995M;
+    }
+}
+
+
+
+println("hs1 = " + hs1);
+println("hs2_original = " + hs2_original + " hs2 = " + hs2);
+
+
+
+let scorelist = seq.list(jd1, jd2, yk1, yk2,hs1,hs2);
+
+
+let med_score = -1.0;
+
+###金豆2是38   ###易康2是38  ##海盛2是38
+if (floor(jd2_original) == 38) {
+     med_score = 0.0 + 38.9996M;
+}elsif(floor(yk2_original) == 38) {
+     med_score = 0.0 + 38.9998M;
+}elsif(floor(hs2_original) == 38) {
+     med_score = 0.0 + 38.9995M;
+}else{
+     med_score = is_empty(scorelist) ? med_score : seq.max(scorelist);
+}
+
+println("med_score = " + med_score);
+
+
+let ci_score = -1.0;
+if (med_score < 5){
+    ci_score = floor(rand()*23 +5);
+}else{
+    ci_score = med_score;
+}
+
+return ci_score;

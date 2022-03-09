@@ -11,6 +11,8 @@ import com.util.JacksonUtil;
 
 import java.io.File;
 import java.nio.charset.Charset;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
@@ -25,9 +27,9 @@ public class JSON_Test {
         Map<String,String> avFile = new HashMap<>();
 
 //        avFile.put("life","xys_life_v002001.av");
-        avFile.put("ci","xys_ci_v002001.av");
-//        avFile.put("pa","xys_pa_v002001.av");
-        avFile.put("medex","xys_medex_v002001.av");
+//        avFile.put("ci","xys_ci_v002001.av");
+        avFile.put("op","op_v002001.av");
+//        avFile.put("medex","xys_medex_v002001.av");
 
 
         String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v002\\";
@@ -36,7 +38,7 @@ public class JSON_Test {
         AviatorInit.Init();
 
 
-        JSONObject json = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v002\\test_V002001_2.json"), Charset.defaultCharset());
+        JSONObject json = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v002\\test_op_V002001_3.json"), Charset.defaultCharset());
 
 
         Set<String> keySet = json.keySet().stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));

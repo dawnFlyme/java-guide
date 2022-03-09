@@ -22,10 +22,10 @@ public class Test {
 
 
 //        String name = "ci_v001002.av";
-        String name = "life.av";
+        String name = "picc_ci_v001002.av";
 
         String av = FileUtil.
-                readString("F:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
+                readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
                         "utf-8");
 
 
@@ -40,10 +40,11 @@ public class Test {
         Double[] yibao = { 78.34};
         Double[] tongdun = {44.0};
         Double[] baihang = {954.00};
-        Double[] jindou = {41.8896, 66.0};
+        Double[] jindou = {71.8896, 38.9995};
+        Double[] yikang = {68.8896, 38.222};
         Double[] yilianzhong = {51.8896, 66.0};
         Double[] br = {	49.4459	, 95.6659};
-        Double[] haisheng = {	21.8895	, 29.9995};
+        Double[] haisheng = {	41.8895	, 49.9995};
         Double[] age = {26.0};
         params.put("yibao", yibao);
         params.put("age", age);
@@ -57,7 +58,7 @@ public class Test {
         params.put("bairong", br);
         params.put("haisheng", haisheng);
 
-        AviatorEvaluator.setOption(Options.ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL,true);
+//        AviatorEvaluator.setOption(Options.ALWAYS_PARSE_FLOATING_POINT_NUMBER_INTO_DECIMAL,true);
 
 
         Expression compile1 = AviatorEvaluator.compile(av);

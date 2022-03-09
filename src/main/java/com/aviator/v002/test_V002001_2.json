@@ -1,5 +1,8 @@
 {
-  "ci005": {
+  "pa005": {
+    "tongdun": {
+      "score1": 20
+    },
     "jindou": {
       "score2": 93.9996,
       "score1": 42.8896
@@ -7,18 +10,32 @@
     "yibao": {
       "score1": 79.16
     },
-    "yikang": null,
-    "baihang": {
-      "person_credit_indices": -1,
-      "person_cheat_indices": -1,
-      "loan_active_indices": -1,
-      "break_active_indices": -1,
-      "gang_credit_label": -1,
-      "gang_cheat_indices": -1,
-      "gang_active_indices": -1,
-      "gang_scale_indices": -1,
-      "cheat_name_hit": "N",
-      "risk_score": -1
+    "yikang":  {
+      "score2": 79.16
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 2,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 1,
+      "lendOrgCnt180": 5,
+      "paidLendGoodToBadCnt1080": 8,
+      "xdgsQueryCnt90": 10,
+      "lendAcctCnt180": 9,
+      "daysLatestOverdue30Lend": 8,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 10,
+      "revolvLendAcctCntHis": 9,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 7,
+      "queryOrgCnt270": 6,
+      "queryCnt90": 9,
+      "jrgsQueryCnt270": 4,
+      "normLendSumBal": 12708.2,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 300
     },
     "bairong_v2": {
       "bfscoreintegrated": "0"
