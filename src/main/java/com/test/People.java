@@ -1,7 +1,13 @@
 package com.test;
 
 public class People {
-    private String idMd5;
+
+
+    private String idCard;
+    private String name ;
+    private String phone;
+
+    private String idMd5 = "ced39980328cfc1b2bfb59af2573ad80";
     private String nameMd5 = "e7154deb0e73396847fd2806e2e22b90";
     private String phoneMd5 = "3321e36178307fedc6caf77186efbf06";
     private String timestamp = "20250101";
@@ -80,6 +86,33 @@ public class People {
 
     public People setPhoneMd5(String phoneMd5) {
         this.phoneMd5 = phoneMd5;
+        return this;
+    }
+
+    public String getIdCard() {
+        return idCard;
+    }
+
+    public People setIdCard(String idCard) {
+        this.idCard = idCard;
+        return this;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public People setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public People setPhone(String phone) {
+        this.phone = phone;
         return this;
     }
 }

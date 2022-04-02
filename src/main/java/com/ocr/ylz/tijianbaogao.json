@@ -1,0 +1,535 @@
+{
+  "code": 200,
+  "data": {
+    "gsParentModels": [
+      {
+        "item": "基本信息",
+        "itemId": "0101",
+        "gsSubModels": [
+          {
+            "rootProject": "基本信息",
+            "rootNumber": "01",
+            "parentProject": "基本信息",
+            "parentNumber": "0101",
+            "project": "姓名",
+            "projectNumber": "01010001",
+            "result": "性别女",
+            "unit": "",
+            "range": "",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 138,
+                "left": 226,
+                "width": 83,
+                "height": 46
+              },
+              "resultLocation": {
+                "top": 141,
+                "left": 609,
+                "width": 151,
+                "height": 43
+              },
+              "unitLocation": null,
+              "rangeLocation": null
+            }
+          },
+          {
+            "rootProject": "基本信息",
+            "rootNumber": "01",
+            "parentProject": "基本信息",
+            "parentNumber": "0101",
+            "project": "性别",
+            "projectNumber": "01010002",
+            "result": "女",
+            "unit": "",
+            "range": "",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 141,
+                "left": 609,
+                "width": 151,
+                "height": 43
+              },
+              "resultLocation": {
+                "top": 141,
+                "left": 609,
+                "width": 151,
+                "height": 43
+              },
+              "unitLocation": null,
+              "rangeLocation": null
+            }
+          },
+          {
+            "rootProject": "基本信息",
+            "rootNumber": "01",
+            "parentProject": "基本信息",
+            "parentNumber": "0101",
+            "project": "年龄",
+            "projectNumber": "01010003",
+            "result": "53岁",
+            "unit": "",
+            "range": "",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 140,
+                "left": 947,
+                "width": 190,
+                "height": 44
+              },
+              "resultLocation": {
+                "top": 140,
+                "left": 947,
+                "width": 190,
+                "height": 44
+              },
+              "unitLocation": null,
+              "rangeLocation": null
+            }
+          }
+        ]
+      },
+      {
+        "item": "血常规",
+        "itemId": "0301",
+        "gsSubModels": [
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "血常规",
+            "parentNumber": "0301",
+            "project": "红细胞分布宽度-标准差",
+            "projectNumber": "03010012",
+            "result": "43.0",
+            "unit": "fl",
+            "range": "37.000-50.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 391,
+                "left": 190,
+                "width": 385,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 387,
+                "left": 1073,
+                "width": 85,
+                "height": 35
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 400,
+                "left": 1590,
+                "width": 275,
+                "height": 37
+              }
+            }
+          }
+        ]
+      },
+      {
+        "item": "肝功能",
+        "itemId": "0304",
+        "gsSubModels": [
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "转氨酶比值(AST/ALT)",
+            "projectNumber": "03040005",
+            "result": "0.92",
+            "unit": null,
+            "range": null,
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 912,
+                "left": 193,
+                "width": 142,
+                "height": 37
+              },
+              "resultLocation": {
+                "top": 902,
+                "left": 1071,
+                "width": 85,
+                "height": 40
+              },
+              "unitLocation": null,
+              "rangeLocation": null
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "胆碱酯酶",
+            "projectNumber": "03040010",
+            "result": "7693.0",
+            "unit": "U/L",
+            "range": "5000.000-12000.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 974,
+                "left": 191,
+                "width": 258,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 974,
+                "left": 1051,
+                "width": 125,
+                "height": 35
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 986,
+                "left": 1532,
+                "width": 384,
+                "height": 38
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "总蛋白",
+            "projectNumber": "03040018",
+            "result": "69.35",
+            "unit": "g/L",
+            "range": "65.000-85.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1045,
+                "left": 191,
+                "width": 282,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 1045,
+                "left": 1062,
+                "width": 107,
+                "height": 35
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1057,
+                "left": 1586,
+                "width": 275,
+                "height": 38
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "球蛋白",
+            "projectNumber": "03040020",
+            "result": "24.28",
+            "unit": "g/L",
+            "range": "20.000-40.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1119,
+                "left": 193,
+                "width": 213,
+                "height": 37
+              },
+              "resultLocation": {
+                "top": 1111,
+                "left": 1057,
+                "width": 113,
+                "height": 42
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1125,
+                "left": 1586,
+                "width": 275,
+                "height": 38
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "白蛋白",
+            "projectNumber": "03040019",
+            "result": "45.07",
+            "unit": "g/L",
+            "range": "40.000-55.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1185,
+                "left": 191,
+                "width": 217,
+                "height": 44
+              },
+              "resultLocation": {
+                "top": 1179,
+                "left": 1061,
+                "width": 102,
+                "height": 42
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1197,
+                "left": 1586,
+                "width": 272,
+                "height": 37
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "血清白/球比值",
+            "projectNumber": "03040021",
+            "result": "1.86",
+            "unit": null,
+            "range": "1.200-2.400",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1257,
+                "left": 196,
+                "width": 438,
+                "height": 38
+              },
+              "resultLocation": {
+                "top": 1251,
+                "left": 1071,
+                "width": 85,
+                "height": 41
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1264,
+                "left": 1607,
+                "width": 234,
+                "height": 38
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "γ-谷氨酰转移酶",
+            "projectNumber": "03040007",
+            "result": "8",
+            "unit": "U/L",
+            "range": "7.000-45.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1329,
+                "left": 199,
+                "width": 394,
+                "height": 38
+              },
+              "resultLocation": {
+                "top": 1319,
+                "left": 1098,
+                "width": 31,
+                "height": 40
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1336,
+                "left": 1593,
+                "width": 258,
+                "height": 37
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "碱性磷酸酶",
+            "projectNumber": "03040008",
+            "result": "74",
+            "unit": "U/L",
+            "range": "50.000-125.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1395,
+                "left": 191,
+                "width": 299,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 1391,
+                "left": 1086,
+                "width": 52,
+                "height": 42
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1407,
+                "left": 1573,
+                "width": 299,
+                "height": 37
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "总胆红素",
+            "projectNumber": "03040012",
+            "result": "6.2",
+            "unit": "μmol/L",
+            "range": "3.400-28.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1466,
+                "left": 194,
+                "width": 276,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 1461,
+                "left": 1074,
+                "width": 76,
+                "height": 45
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1478,
+                "left": 1593,
+                "width": 258,
+                "height": 38
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "直接胆红素",
+            "projectNumber": "03040013",
+            "result": "1.5",
+            "unit": "μmoL/L",
+            "range": "<10.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1540,
+                "left": 194,
+                "width": 316,
+                "height": 46
+              },
+              "resultLocation": {
+                "top": 1536,
+                "left": 1078,
+                "width": 68,
+                "height": 44
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1553,
+                "left": 1652,
+                "width": 144,
+                "height": 37
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "间接胆红素",
+            "projectNumber": "03040014",
+            "result": "4.7",
+            "unit": "μmoL/L",
+            "range": "5.000-18.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1612,
+                "left": 191,
+                "width": 319,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 1608,
+                "left": 1079,
+                "width": 69,
+                "height": 39
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1619,
+                "left": 1591,
+                "width": 262,
+                "height": 44
+              }
+            }
+          },
+          {
+            "rootProject": "实验室检查",
+            "rootNumber": "03",
+            "parentProject": "肝功能",
+            "parentNumber": "0304",
+            "project": "丙氨酸氨基转移酶",
+            "projectNumber": "03040002",
+            "result": "24.00",
+            "unit": "U/L",
+            "range": "7.000-40.000",
+            "imagePath": "kfpt",
+            "gsSubLocation": {
+              "projectLocation": {
+                "top": 1683,
+                "left": 190,
+                "width": 426,
+                "height": 45
+              },
+              "resultLocation": {
+                "top": 1678,
+                "left": 1057,
+                "width": 106,
+                "height": 41
+              },
+              "unitLocation": null,
+              "rangeLocation": {
+                "top": 1695,
+                "left": 1593,
+                "width": 255,
+                "height": 38
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "gsCcModels": []
+  },
+  "success": true
+}

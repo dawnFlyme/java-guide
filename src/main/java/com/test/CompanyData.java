@@ -136,6 +136,13 @@ public class CompanyData {
         companyMap.put("xys_dev_" + companyxys1Test.getApiNo(), companyxys1Dev);
 
 
+        String xysProdAppId = "IAZcXGhhXqucQ8Qi";
+        String xysProdAppKey = "3pNigpWiC0CDIru200OrZVSC423MS5fr";
+        Company companyxys1Prod = new Company("prod").setAppId(xysProdAppId).setAppKey(xysProdAppKey).setApiNo("PA002001");//test
+        companyMap.put("xys_prod_CI002001", companyxys1Prod);
+        companyMap.put("xys_prod_M002001", companyxys1Prod);
+
+
         //华贵
         Company huaguiTest = new Company("test").setAppId("IAo3uT4MYeS4dJwE").setAppKey("FFCCgY1uurBBCEjjPhKppSkOlcMxFNCp").setApiNo("L002001");//test
         Company huaguiPro = new Company("prod").setAppId("IAfduSsHHrAs3QAL").setAppKey("YzAGWOgWvzx5CqICbXshl89XNdIPOMYc").setApiNo("L002001");//test
