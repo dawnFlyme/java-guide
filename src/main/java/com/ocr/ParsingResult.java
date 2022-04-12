@@ -3,6 +3,7 @@ package com.ocr;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
+import com.util.JacksonUtil;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
@@ -22,10 +23,13 @@ public class ParsingResult {
         String structureResult = resultsJSONObject.getStr("StructureResult");
 
 
-        JSONObject jsonObject1 = JSONUtil.parseObj(structureResult);
+        System.out.println(JSONUtil.toJsonStr(structureResult));
 
 
-        System.out.println(jsonObject1.toString());
+//        Result jsonObject1 = JacksonUtil.parseObject(structureResult,Result.class);
+//
+//
+//        System.out.println(jsonObject1.toString());
 
 
     }

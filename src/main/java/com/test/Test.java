@@ -47,12 +47,18 @@ public class Test {
 //                .setIdCard(MD5.create().digestHex("522422199503216845")).setNameMd5(MD5.create().digestHex("熊影")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("34").setSex("0"));
 //
 //
-//        peopleList.add(new People().setName("张帆").setIdCard("371327198806061521")
-//                .setIdCard(MD5.create().digestHex("371327198806061521")).setNameMd5(MD5.create().digestHex("张帆")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("37").setSex("0"));
-//
+        peopleList.add(new People().setName("王河南").setIdCard("440303199003072631")
+                .setIdMd5(MD5.create().digestHex("440303199003072631")).setNameMd5(MD5.create().digestHex("王河南")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("41").setSex("0"));
+
+       peopleList.add(new People().setName("张福建").setIdCard("350102199003077679")
+                .setIdMd5(MD5.create().digestHex("350102199003077679")).setNameMd5(MD5.create().digestHex("张福建")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("22").setSex("0"));
+
+       peopleList.add(new People().setName("张福建").setIdCard("350102199003077679")
+                .setIdMd5(MD5.create().digestHex("350102199003077679")).setNameMd5(MD5.create().digestHex("张福建")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("35").setSex("0"));
+
 //
 
-        peopleList.add(new People().setIdMd5("435a3c4c4ee9d6cdba22bf1f30a7f336").setNameMd5("82fc070c536452c2ffe9f6963e22e7c7").setPhoneMd5("34347c343003e57232a5d21f14fe399e").setBirthday("1992/08/25").setInsureProvince("51").setSex("0"));
+//        peopleList.add(new People().setIdMd5("435a3c4c4ee9d6cdba22bf1f30a7f336").setNameMd5("82fc070c536452c2ffe9f6963e22e7c7").setPhoneMd5("34347c343003e57232a5d21f14fe399e").setBirthday("1992/08/25").setInsureProvince("51").setSex("0"));
 //        peopleList.add(new People().setQueryTime("2017/01/01").setIdMd5("720e59eea926547afcece9e03966a7b6").setNameMd5("82fc070c536452c2ffe9f6963e22e7c7").setPhoneMd5("a4d9e6bc74ce1bfdff66ce7da854791d").setBirthday("1992/08/25").setInsureProvince("41").setSex("0"));
 //        peopleList.add(new People().setIdMd5("ce8ecb80b0268f91ae0b981dd0e8e46a").setNameMd5("82fc070c536452c2ffe9f6963e22e7c7").setPhoneMd5("a4d9e6bc74ce1bfdff66ce7da854791d").setBirthday("1992/08/25").setInsureProvince("41").setSex("0"));
 //        peopleList.add(new People().setIdMd5("1b0b0dbf7650414b7117fcaadce9ddad").setNameMd5("36c942351ec9cc3ad124e288a5c9cf0b").setPhoneMd5("36c942351ec9cc3ad124e288a5c9cf0b").setBirthday("1992/08/25").setInsureProvince("41").setSex("0"));

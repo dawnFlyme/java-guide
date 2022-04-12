@@ -86,112 +86,88 @@ let bha11 = -1.0;
 let bha12 = -1.0;
 let bha13 = -1.0;
 let bha14 = -1.0;
-let bha15 = -1.0;
-let bha16 = -1.0;
-let bha17 = -1.0;
-let bha18 = -1.0;
-let bha19 = -1.0;
-let bha20 = -1.0;
-let bha21 = -1.0;
-let bha22 = -1.0;
 
+  ##min(xdgsQueryCnt90 *9，0)，向下取整，再加0.6657
+  ##min(jrgsQueryCnt270 *9，0)，向下取整，再加0.6657
+  ##min(queryOrgCnt270 *9，0)，向下取整，再加0.6657
+  ##min(lendAcctCntHis*9，0)，向下取整，再加0.6657
+  ##min(lendAcctCnt180 *20，65)，向下取整，再加0.6657
+  ##min(lendOrgCnt180 *20，65)，向下取整，再加0.6657
+  ##min(lendAvgAmt90*9，0)，向下取整，再加0.6657
+  ##min(xdgsLendSumAmt1080 *9，0)，向下取整，再加0.6657
+  ##min(jrgsLendSumAmt270 *9，0)，向下取整，再加0.6657
+  ##min(revolvLendAcctCntHis*9，0)，向下取整，再加0.6657
+  ##min(paidLendGoodToBadCnt1080*9，0)，向下取整，再加0.6657
+  ##max((850-bhGscore21)/550*100-51，0)，向下取整，再加0.4457
+  ##max((850-bhGscore21)/550*100-51，0)，向下取整，再加0.4457
+  ##max((850-bhGscore21)/550*100-30，0)，向下取整，再加0.4457
 
 if (baihang_alpha != nil) {
 
-    if(baihang_alpha.daysLatestApprvQuery != nil){
-        bha1 = floor(baihang_alpha.daysLatestApprvQuery * 9)+ 0.6657M;
-    }
-
-    if(baihang_alpha.queryCnt90 != nil){
-         bha2 = floor(baihang_alpha.queryCnt90 * 9)+ 0.6657M;
-    }
-
-    if(baihang_alpha.apprvQueryCnt270 != nil){
-         bha3 = floor(baihang_alpha.apprvQueryCnt270 * 9)+ 0.6657M;
-    }
-
     if(baihang_alpha.xdgsQueryCnt90 != nil){
-          bha4 = floor(baihang_alpha.xdgsQueryCnt90 * 9)+ 0.6657M;
+         bha1 = floor(baihang_alpha.xdgsQueryCnt90 * 9)+ 0.6657M;
     }
 
     if(baihang_alpha.jrgsQueryCnt270 != nil){
-          bha5 = floor(baihang_alpha.jrgsQueryCnt270 * 9)+ 0.6657M;
+         bha2 = floor(baihang_alpha.jrgsQueryCnt270 * 9)+ 0.6657M;
     }
 
     if(baihang_alpha.queryOrgCnt270 != nil){
-           bha6 = floor(baihang_alpha.queryOrgCnt270 * 9)+ 0.6657M;
+         bha3 = floor(baihang_alpha.queryOrgCnt270 * 9)+ 0.6657M;
     }
 
-    if(baihang_alpha.lendAcctCntHis != nil){
-           bha7 = floor(baihang_alpha.lendAcctCntHis * 9)+ 0.6657M;
+   if(baihang_alpha.lendAcctCntHis != nil){
+         bha4 = floor(baihang_alpha.lendAcctCntHis * 9)+ 0.6657M;
     }
-
 
     if(baihang_alpha.lendAcctCnt180 != nil){
-           bha8 = floor(baihang_alpha.lendAcctCnt180 * 9)+ 0.6657M;
+         bha5 = floor(baihang_alpha.lendAcctCnt180 * 20)+ 0.6657M;
     }
 
     if(baihang_alpha.lendOrgCnt180 != nil){
-           bha9 = floor(baihang_alpha.lendOrgCnt180 * 9)+ 0.6657M;
-    }
-
-    if(baihang_alpha.qtjgLendAcctCntHis != nil){
-           bha10 = floor(baihang_alpha.qtjgLendAcctCntHis * 9)+ 0.6657M;
+           bha6 = floor(baihang_alpha.lendOrgCnt180 * 20)+ 0.6657M;
     }
 
     if(baihang_alpha.lendAvgAmt90 != nil){
-           bha11 = floor(baihang_alpha.lendAvgAmt90 * 9)+ 0.6657M;
+           bha7 = floor(baihang_alpha.lendAvgAmt90 * 9)+ 0.6657M;
     }
+
 
     if(baihang_alpha.xdgsLendSumAmt1080 != nil){
-           bha12 = floor(baihang_alpha.xdgsLendSumAmt1080 * 9)+ 0.6657M;
+           bha8 = floor(baihang_alpha.xdgsLendSumAmt1080 * 9)+ 0.6657M;
     }
+
 
     if(baihang_alpha.jrgsLendSumAmt270 != nil){
-           bha13 = floor(baihang_alpha.jrgsLendSumAmt270 * 9)+ 0.6657M;
+           bha9 = floor(baihang_alpha.jrgsLendSumAmt270 * 9)+ 0.6657M;
     }
+
 
     if(baihang_alpha.revolvLendAcctCntHis != nil){
-           bha14 = floor(baihang_alpha.revolvLendAcctCntHis * 9)+ 0.6657M;
+           bha10 = floor(baihang_alpha.revolvLendAcctCntHis * 9)+ 0.6657M;
     }
 
-    if(baihang_alpha.noClosedLendAcctCnt != nil){
-            bha15 = floor(baihang_alpha.noClosedLendAcctCnt * 9)+ 0.6657M;
-    }
 
-    if(baihang_alpha.normLendSumAmt != nil){
-           bha16 = floor(baihang_alpha.normLendSumAmt * 9)+ 0.6657M;
-     }
-
-    if(baihang_alpha.normLendSumBal != nil){
-             bha17 = floor(baihang_alpha.normLendSumBal * 9)+ 0.6657M;
-     }
-
-     if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
-            bha18 = floor(baihang_alpha.paidLendGoodToBadCnt1080 * 9)+ 0.6657M;
-      }
 
     if(baihang_alpha.paidLendGoodToBadCnt1080 != nil){
-            bha19 = floor(baihang_alpha.daysLatestOverdue30Lend * 9)+ 0.6657M;
+           bha11 = floor(baihang_alpha.paidLendGoodToBadCnt1080 * 9)+ 0.6657M;
     }
 
 
-    if(baihang_alpha.bhGscore21 > 0){
-            bha19 = floor(baihang_alpha.daysLatestOverdue30Lend * 9)+ 0.6657M;
-    }
 
     if(baihang_alpha.bhGscore21 > 0){
-          bha20 = floor((850 - baihang_alpha.bhGscore21)/550M*100) + 0.4457M;
+          bha12 = floor((850 - baihang_alpha.bhGscore21)/550M*100) + 0.4457M;
     }
 
 
     if(baihang_alpha.bhGscore23 > 0){
-          bha21 = floor((850 - baihang_alpha.bhGscore23)/550M*100) + 0.4457M;
+          bha13 = floor((850 - baihang_alpha.bhGscore23)/550M*100) + 0.4457M;
     }
 
     if(baihang_alpha.bhGscore25 > 0){
-          bha22 = floor((850 - baihang_alpha.bhGscore25)/550M*100) + 0.4457M;
+          bha14 = floor((850 - baihang_alpha.bhGscore25)/550M*100) + 0.4457M;
     }
+
 
     if bha1 > 0.0{
        bha1 = 0.0 + 0.6657M;
@@ -205,11 +181,11 @@ if (baihang_alpha != nil) {
     if bha4 >0.0{
        bha4 = 0.0 + 0.6657M;
     }
-    if bha5 >0.0{
-       bha5 = 0.0 + 0.6657M;
+    if bha5 > 65.0{
+       bha5 = 65.0 + 0.6657M;
     }
-    if bha6 >0.0{
-       bha6 = 0.0 + 0.6657M;
+    if bha6 > 65.0{
+       bha6 = 65.0 + 0.6657M;
     }
     if bha7 >0.0{
        bha7 = 0.0 + 0.6657M;
@@ -226,47 +202,23 @@ if (baihang_alpha != nil) {
     if bha11 >0.0{
        bha11 = 0.0 + 0.6657M;
     }
-    if bha12 >0.0{
-       bha12 = 0.0 + 0.6657M;
-    }
-    if bha13 >0.0{
-       bha13 = 0.0 + 0.6657M;
-    }
-    if bha14 >0.0{
-       bha14 = 0.0 + 0.6657M;
-    }
-    if bha15 >0.0{
-       bha15 = 0.0 + 0.6657M;
-    }
-    if bha16 >0.0{
-       bha16 = 0.0 + 0.6657M;
-    }
-    if bha17 >0.0{
-       bha17 = 0.0 + 0.6657M;
-    }
-    if bha18 >0.0{
-       bha18 = 0.0 + 0.6657M;
-    }
-    if bha19 >0.0{
-       bha19 = 0.0 + 0.6657M;
+
+    if (bha12 > 51.0){
+        bha12 = subtract(bha12, 51.0M);
+    }else{
+        bha12 = 0.0 + 0.4457M;
     }
 
-    if (bha20 > 51.0){
-       bha20 = subtract(bha20, 51.0M);
+    if (bha13 > 51.0){
+       bha13 = subtract(bha13, 51.0M);
     }else{
-       bha20 = 0.0 + 0.4457M;
+       bha13 = 0.0 + 0.4457M;
     }
 
-    if (bha21 > 51.0){
-       bha21 = subtract(bha21, 51.0M);
+    if (bha14 > 30.0){
+       bha14 = subtract(bha14 , 30.0M);
     }else{
-       bha21 = 0.0 + 0.4457M;
-    }
-
-    if (bha22 > 30.0){
-       bha22 = subtract(bha22 , 30.0M);
-    }else{
-       bha22 = 0.0 + 0.4457M;
+       bha14 = 0.0 + 0.4457M;
     }
 }
 

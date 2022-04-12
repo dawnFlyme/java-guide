@@ -1,0 +1,1392 @@
+{
+  "conclusions": [
+    {
+      "conclusion": "-50",
+      "code": 1
+    },
+    {
+      "conclusion": "-25",
+      "code": 2
+    },
+    {
+      "conclusion": "标准",
+      "code": 3
+    },
+    {
+      "conclusion": "25",
+      "code": 4
+    },
+    {
+      "conclusion": "50",
+      "code": 5
+    },
+    {
+      "conclusion": "75",
+      "code": 6
+    },
+    {
+      "conclusion": "100",
+      "code": 7
+    },
+    {
+      "conclusion": "125",
+      "code": 8
+    },
+    {
+      "conclusion": "150",
+      "code": 9
+    },
+    {
+      "conclusion": "175",
+      "code": 10
+    },
+    {
+      "conclusion": "200",
+      "code": 11
+    },
+    {
+      "conclusion": "225",
+      "code": 12
+    },
+    {
+      "conclusion": "250",
+      "code": 13
+    },
+    {
+      "conclusion": "275",
+      "code": 14
+    },
+    {
+      "conclusion": "300",
+      "code": 15
+    },
+    {
+      "conclusion": "拒保",
+      "code": 16
+    }
+  ],
+  "providers": [
+    {
+      "enName": "SCOR",
+      "cnName": "法再"
+    },
+    {
+      "enName": "TX",
+      "cnName": "腾讯"
+    },
+    {
+      "enName": "YLZ",
+      "cnName": "易联众"
+    }
+  ],
+  "smokeFlag": [
+    {
+      "name": "吸烟",
+      "code": 1
+    },
+    {
+      "name": "非吸烟",
+      "code": 0
+    },
+    {
+      "name": "不吸烟",
+      "code": 0
+    }
+  ],
+  "sexFlag": [
+    {
+      "name": "男性",
+      "code": 1
+    },
+    {
+      "name": "女性",
+      "code": 0
+    },
+    {
+      "name": "男",
+      "code": 1
+    },
+    {
+      "name": "女",
+      "code": 0
+    }
+  ],
+  "units": [
+    {
+      "provider": "SCOR",
+      "org": "g/L",
+      "enUnit": "g/L",
+      "cnUnit": "克每升",
+      "enName": "gpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mmHg",
+      "enUnit": "mmHg",
+      "cnUnit": "毫米汞柱",
+      "enName": "mmHg"
+    },
+    {
+      "provider": "SCOR",
+      "org": "/hpf",
+      "enUnit": "/HPF",
+      "cnUnit": "每高倍镜视野",
+      "enName": "pHPF"
+    },
+    {
+      "provider": "SCOR",
+      "org": "/mL",
+      "enUnit": "/mL",
+      "cnUnit": "每毫升",
+      "enName": "pmL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg / 24小时",
+      "enUnit": "mg/24h",
+      "cnUnit": "毫克每24小时",
+      "enName": "mgp24h"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg/24小时",
+      "enUnit": "mg/24h",
+      "cnUnit": "毫克每24小时",
+      "enName": "mgp24h"
+    },
+    {
+      "provider": "SCOR",
+      "org": "g / 24小时",
+      "enUnit": "g/24h",
+      "cnUnit": "克每24小时",
+      "enName": "gp24h"
+    },
+    {
+      "provider": "SCOR",
+      "org": "g/24小时",
+      "enUnit": "g/24h",
+      "cnUnit": "克每24小时",
+      "enName": "gp24h"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg / L",
+      "enUnit": "mg/L",
+      "cnUnit": "毫克每升",
+      "enName": "mgpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg/L",
+      "enUnit": "mg/L",
+      "cnUnit": "毫克每升",
+      "enName": "mgpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg / dL",
+      "enUnit": "mg/dL",
+      "cnUnit": "毫克每分升",
+      "enName": "mgpdL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg/dL",
+      "enUnit": "mg/dL",
+      "cnUnit": "毫克每分升",
+      "enName": "mgpdL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg/g",
+      "enUnit": "mg/g",
+      "cnUnit": "毫克每克",
+      "enName": "mgpg"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mg/mmol",
+      "enUnit": "mg/mmol",
+      "cnUnit": "毫克每毫摩尔",
+      "enName": "mgpmmol"
+    },
+    {
+      "provider": "SCOR",
+      "org": "%",
+      "enUnit": "%",
+      "cnUnit": "百分比",
+      "enName": "percent"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mmol/mol",
+      "enUnit": "mmol/mol",
+      "cnUnit": "毫摩尔每摩尔",
+      "enName": "mmolpmol"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mmol/l",
+      "enUnit": "mmol/L",
+      "cnUnit": "毫摩尔每升",
+      "enName": "mmolpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "g/dl",
+      "enUnit": "g/dL",
+      "cnUnit": "克每分升",
+      "enName": "gpdL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "g/l",
+      "enUnit": "g/L",
+      "cnUnit": "克每升",
+      "enName": "gpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "g/100ml",
+      "enUnit": "g/100ml",
+      "cnUnit": "克每100毫升",
+      "enName": "gp100mL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "/mm³",
+      "enUnit": "/mm^3",
+      "cnUnit": "每立方毫米",
+      "enName": "mm3"
+    },
+    {
+      "provider": "SCOR",
+      "org": "10^9/L",
+      "enUnit": "10^9/L",
+      "cnUnit": "10亿个每升",
+      "enName": "x109pL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mm/hr",
+      "enUnit": "mm/h",
+      "cnUnit": "毫米每小时",
+      "enName": "mmph"
+    },
+    {
+      "provider": "SCOR",
+      "org": "μmol/L",
+      "enUnit": "μmol/L",
+      "cnUnit": "微摩尔每升",
+      "enName": "umolpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "ml/min",
+      "enUnit": "mL/min",
+      "cnUnit": "毫升每分钟",
+      "enName": "mLpmin"
+    },
+    {
+      "provider": "SCOR",
+      "org": "ng/ml",
+      "enUnit": "ng/mL",
+      "cnUnit": "纳克/毫升",
+      "enName": "ngpmL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mU/L",
+      "enUnit": "mU/L",
+      "cnUnit": "豪国际单位每升",
+      "enName": "mUpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "pmol/L",
+      "enUnit": "pmol/L",
+      "cnUnit": "皮摩尔每升",
+      "enName": "pmolpL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "mm",
+      "enUnit": "mm",
+      "cnUnit": "毫米",
+      "enName": "mm"
+    },
+    {
+      "provider": "TX",
+      "org": "g/L",
+      "enUnit": "g/L",
+      "cnUnit": "克每升",
+      "enName": "gpL"
+    },
+    {
+      "provider": "TX",
+      "org": "g/l",
+      "enUnit": "g/L",
+      "cnUnit": "克每升",
+      "enName": "gpL"
+    },
+    {
+      "provider": "TX",
+      "org": "mg/L",
+      "enUnit": "mg/L",
+      "cnUnit": "毫克每升",
+      "enName": "mgpL"
+    },
+    {
+      "provider": "TX",
+      "org": "mg/l",
+      "enUnit": "mg/L",
+      "cnUnit": "毫克每升",
+      "enName": "mgpL"
+    },
+    {
+      "provider": "TX",
+      "org": "g/dL",
+      "enUnit": "g/dL",
+      "cnUnit": "克每分升",
+      "enName": "gpdL"
+    },
+    {
+      "provider": "TX",
+      "org": "mg/dl",
+      "enUnit": "mg/dL",
+      "cnUnit": "毫克每分升",
+      "enName": "mgpdL"
+    },
+    {
+      "provider": "TX",
+      "org": "mg/dL",
+      "enUnit": "mg/dL",
+      "cnUnit": "毫克每分升",
+      "enName": "mgpdL"
+    },
+    {
+      "provider": "TX",
+      "org": "μmol/L",
+      "enUnit": "μmol/L",
+      "cnUnit": "微摩尔每升",
+      "enName": "umolpL"
+    },
+    {
+      "provider": "TX",
+      "org": "mmol/L",
+      "enUnit": "mmol/L",
+      "cnUnit": "毫摩尔每升",
+      "enName": "mmolpL"
+    },
+    {
+      "provider": "TX",
+      "org": "nmol/L",
+      "enUnit": "nmol/L",
+      "cnUnit": "纳摩尔每升",
+      "enName": "nmolpL"
+    },
+    {
+      "provider": "TX",
+      "org": "pmol/L",
+      "enUnit": "pmol/L",
+      "cnUnit": "皮摩尔每升",
+      "enName": "pmolpL"
+    },
+    {
+      "provider": "TX",
+      "org": "umol/L",
+      "enUnit": "μmol/L",
+      "cnUnit": "微摩尔每升",
+      "enName": "umolpL"
+    },
+    {
+      "provider": "TX",
+      "org": "ng/mL",
+      "enUnit": "ng/mL",
+      "cnUnit": "纳克每毫升",
+      "enName": "ngpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "ng/ml",
+      "enUnit": "ng/mL",
+      "cnUnit": "纳克每毫升",
+      "enName": "ngpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "mg/ml",
+      "enUnit": "mg/mL",
+      "cnUnit": "毫克每毫升",
+      "enName": "mgpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "ug/L",
+      "enUnit": "ug/L",
+      "cnUnit": "微克每升",
+      "enName": "ugpL"
+    },
+    {
+      "provider": "TX",
+      "org": "μg/L",
+      "enUnit": "ug/L",
+      "cnUnit": "微克每升",
+      "enName": "ugpL"
+    },
+    {
+      "provider": "TX",
+      "org": "%",
+      "enUnit": "%",
+      "cnUnit": "百分比",
+      "enName": "percent"
+    },
+    {
+      "provider": "TX",
+      "org": "pg",
+      "enUnit": "pg",
+      "cnUnit": "皮克",
+      "enName": "pg"
+    },
+    {
+      "provider": "TX",
+      "org": "Pg",
+      "enUnit": "pg",
+      "cnUnit": "皮克",
+      "enName": "pg"
+    },
+    {
+      "provider": "TX",
+      "org": "fl",
+      "enUnit": "fL",
+      "cnUnit": "飞升",
+      "enName": "fL"
+    },
+    {
+      "provider": "TX",
+      "org": "10^9/L",
+      "enUnit": "10^9/L",
+      "cnUnit": "10亿个每升",
+      "enName": "x109pL"
+    },
+    {
+      "provider": "TX",
+      "org": "10^12/L",
+      "enUnit": "10^12/L",
+      "cnUnit": "1万亿个每升",
+      "enName": "x1012pL"
+    },
+    {
+      "provider": "TX",
+      "org": "HP",
+      "enUnit": "/HPF",
+      "cnUnit": "每高倍镜视野",
+      "enName": "pHPF"
+    },
+    {
+      "provider": "TX",
+      "org": "/HP",
+      "enUnit": "/HPF",
+      "cnUnit": "每高倍镜视野",
+      "enName": "pHPF"
+    },
+    {
+      "provider": "TX",
+      "org": "S/CO",
+      "enUnit": "S/CO",
+      "cnUnit": "样本吸光度/临界值吸光度",
+      "enName": "SpCO"
+    },
+    {
+      "provider": "TX",
+      "org": "mIU/mL",
+      "enUnit": "mU/mL",
+      "cnUnit": "豪国际单位每毫升",
+      "enName": "mUpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "IU/mL",
+      "enUnit": "U/mL",
+      "cnUnit": "国际单位每毫升",
+      "enName": "UpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "IU/ml",
+      "enUnit": "U/mL",
+      "cnUnit": "国际单位每毫升",
+      "enName": "UpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "U/ml",
+      "enUnit": "U/mL",
+      "cnUnit": "国际单位每毫升",
+      "enName": "UpmL"
+    },
+    {
+      "provider": "TX",
+      "org": "U/L",
+      "enUnit": "U/L",
+      "cnUnit": "国际单位每升",
+      "enName": "UpL"
+    },
+    {
+      "provider": "TX",
+      "org": "kU/L",
+      "enUnit": "kU/L",
+      "cnUnit": "千国际单位每升",
+      "enName": "kUpL"
+    },
+    {
+      "provider": "TX",
+      "org": "mU/L",
+      "enUnit": "mU/L",
+      "cnUnit": "豪国际单位每升",
+      "enName": "mUpL"
+    },
+    {
+      "provider": "TX",
+      "org": "kg/㎡",
+      "enUnit": "kg/m^2",
+      "cnUnit": "千克每平方米",
+      "enName": "kgpm2"
+    },
+    {
+      "provider": "TX",
+      "org": "kg/m^2",
+      "enUnit": "kg/m^2",
+      "cnUnit": "千克每平方米",
+      "enName": "kgpm2"
+    },
+    {
+      "provider": "TX",
+      "org": "kg/m2",
+      "enUnit": "kg/m^2",
+      "cnUnit": "千克每平方米",
+      "enName": "kgpm2"
+    },
+    {
+      "provider": "TX",
+      "org": "mmHg",
+      "enUnit": "mmHg",
+      "cnUnit": "毫米汞柱",
+      "enName": "mmHg"
+    },
+    {
+      "provider": "TX",
+      "org": "mm",
+      "enUnit": "mm",
+      "cnUnit": "毫米",
+      "enName": "mm"
+    },
+    {
+      "provider": "TX",
+      "org": "℃",
+      "enUnit": "℃",
+      "cnUnit": "摄氏度",
+      "enName": "centigrade"
+    },
+    {
+      "provider": "TX",
+      "org": "cm",
+      "enUnit": "cm",
+      "cnUnit": "厘米",
+      "enName": "cm"
+    },
+    {
+      "provider": "TX",
+      "org": "kg",
+      "enUnit": "kg",
+      "cnUnit": "千克",
+      "enName": "kg"
+    },
+    {
+      "provider": "TX",
+      "org": "次/分钟",
+      "enUnit": "次/min",
+      "cnUnit": "次每分钟",
+      "enName": "Tpmin"
+    },
+    {
+      "provider": "TX",
+      "org": "109/L",
+      "enUnit": "10^9/L",
+      "cnUnit": "10亿个每升",
+      "enName": "x109pL"
+    },
+    {
+      "provider": "TX",
+      "org": "1012/L",
+      "enUnit": "10^12/L",
+      "cnUnit": "1万亿个每升",
+      "enName": "x1012pL"
+    },
+    {
+      "provider": "TX",
+      "org": "/ul",
+      "enUnit": "/µL",
+      "cnUnit": "每微升",
+      "enName": "puL"
+    },
+    {
+      "provider": "TX",
+      "org": "105/L",
+      "enUnit": "10^5/L",
+      "cnUnit": "10万个每升",
+      "enName": "x105pL"
+    },
+    {
+      "provider": "TX",
+      "org": "mS/cm",
+      "enUnit": "mS/cm",
+      "cnUnit": "毫西门子每厘米",
+      "enName": "mSpcm"
+    },
+    {
+      "provider": "TX",
+      "org": "PH",
+      "enUnit": "PH",
+      "cnUnit": "酸碱度",
+      "enName": "PH"
+    },
+    {
+      "provider": "TX",
+      "org": "ml",
+      "enUnit": "mL",
+      "cnUnit": "毫升",
+      "enName": "mL"
+    },
+    {
+      "provider": "TX",
+      "org": "KD",
+      "enUnit": "kD",
+      "cnUnit": "千道尔顿",
+      "enName": "kD"
+    },
+    {
+      "provider": "TX",
+      "org": "mm/h",
+      "enUnit": "mm/h",
+      "cnUnit": "毫升每小时",
+      "enName": "mmph"
+    },
+    {
+      "provider": "TX",
+      "org": "mPa.S",
+      "enUnit": "mPa·s",
+      "cnUnit": "毫帕·秒",
+      "enName": "mPaMs"
+    },
+    {
+      "provider": "TX",
+      "org": "ml/min",
+      "enUnit": "mL/min",
+      "cnUnit": "毫升每分钟",
+      "enName": "mLpmin"
+    },
+    {
+      "provider": "TX",
+      "org": "ml/s",
+      "enUnit": "mL/s",
+      "cnUnit": "毫升每秒",
+      "enName": "mLps"
+    },
+    {
+      "provider": "TX",
+      "org": "秒",
+      "enUnit": "sec",
+      "cnUnit": "秒",
+      "enName": "second"
+    },
+    {
+      "provider": "TX",
+      "org": "mV",
+      "enUnit": "mV",
+      "cnUnit": "毫伏",
+      "enName": "mV"
+    },
+    {
+      "provider": "TX",
+      "org": "ms",
+      "enUnit": "ms",
+      "cnUnit": "毫秒",
+      "enName": "ms"
+    },
+    {
+      "provider": "TX",
+      "org": "度",
+      "enUnit": "°",
+      "cnUnit": "度",
+      "enName": "dgree"
+    }
+  ],
+  "fields": [
+    {
+      "provider": "SCOR",
+      "org": "性别_Sex",
+      "enField": "sex",
+      "cnField": "性别",
+      "enName": "sex"
+    },
+    {
+      "provider": "TX",
+      "org": "性别",
+      "enField": "sex",
+      "cnField": "性别",
+      "enName": "sex"
+    },
+    {
+      "provider": "SCOR",
+      "org": "年龄_Age",
+      "enField": "age",
+      "cnField": "年龄",
+      "enName": "age"
+    },
+    {
+      "provider": "TX",
+      "org": "年龄",
+      "enField": "age",
+      "cnField": "年龄",
+      "enName": "age"
+    },
+    {
+      "provider": "SCOR",
+      "org": "是否吸烟_SM_Status",
+      "enField": "smokeFlag",
+      "cnField": "是否吸烟",
+      "enName": "smokeFlag"
+    },
+    {
+      "provider": "TX",
+      "org": "吸烟情况",
+      "enField": "smokeFlag",
+      "cnField": "是否吸烟",
+      "enName": "smokeFlag"
+    },
+    {
+      "provider": "TX",
+      "org": "吸烟年限",
+      "enField": "smokeYears",
+      "cnField": "吸烟几年",
+      "enName": "smokeYears"
+    },
+    {
+      "provider": "TX",
+      "org": "身高",
+      "enField": "height",
+      "cnField": "身高",
+      "enName": "height"
+    },
+    {
+      "provider": "TX",
+      "org": "体重",
+      "enField": "weight",
+      "cnField": "体重",
+      "enName": "weight"
+    },
+    {
+      "provider": "SCOR",
+      "org": "BMI",
+      "enField": "BMI",
+      "cnField": "肥胖指数",
+      "enName": "BMI"
+    },
+    {
+      "provider": "TX",
+      "org": "体重指数",
+      "enField": "BMI",
+      "cnField": "肥胖指数",
+      "enName": "BMI"
+    },
+    {
+      "provider": "SCOR",
+      "org": "总胆固醇_CT",
+      "enField": "TC",
+      "cnField": "总胆固醇",
+      "enName": "TC"
+    },
+    {
+      "provider": "TX",
+      "org": "总胆固醇",
+      "enField": "TC",
+      "cnField": "总胆固醇",
+      "enName": "TC"
+    },
+    {
+      "provider": "SCOR",
+      "org": "高密度脂蛋白_CT",
+      "enField": "HDL",
+      "cnField": "高密度脂蛋白胆固醇",
+      "enName": "HDL"
+    },
+    {
+      "provider": "TX",
+      "org": "高密度脂蛋白胆固醇",
+      "enField": "HDL",
+      "cnField": "高密度脂蛋白胆固醇",
+      "enName": "HDL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "总胆固醇/高密度脂蛋白_CT/HDL",
+      "enField": "TC/HDL",
+      "cnField": "总胆固醇高密度脂蛋白比",
+      "enName": "TCpHDL"
+    },
+    {
+      "provider": "TX",
+      "org": "总胆固醇/高密度胆固",
+      "enField": "TC/HDL",
+      "cnField": "总胆固醇高密度脂蛋白比",
+      "enName": "TCpHDL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "甘油三酯_TG",
+      "enField": "TG",
+      "cnField": "甘油三酯",
+      "enName": "TG"
+    },
+    {
+      "provider": "TX",
+      "org": "甘油三酯",
+      "enField": "TG",
+      "cnField": "甘油三酯",
+      "enName": "TG"
+    },
+    {
+      "provider": "SCOR",
+      "org": "脉压_P_P",
+      "enField": "P-P",
+      "cnField": "脉压",
+      "enName": "P_P"
+    },
+    {
+      "provider": "TX",
+      "org": "平均动脉压",
+      "enField": "P-P",
+      "cnField": "脉压",
+      "enName": "P_P"
+    },
+    {
+      "provider": "SCOR",
+      "org": "收缩压_S_BP",
+      "enField": "S-BP",
+      "cnField": "收缩压",
+      "enName": "S_BP"
+    },
+    {
+      "provider": "TX",
+      "org": "收缩压",
+      "enField": "S-BP",
+      "cnField": "收缩压",
+      "enName": "S_BP"
+    },
+    {
+      "provider": "SCOR",
+      "org": "舒张压_D_BP",
+      "enField": "D-BP",
+      "cnField": "舒张压",
+      "enName": "D_BP"
+    },
+    {
+      "provider": "TX",
+      "org": "舒张压",
+      "enField": "D-BP",
+      "cnField": "舒张压",
+      "enName": "D_BP"
+    },
+    {
+      "provider": "TX",
+      "org": "尿白细胞",
+      "enField": "LEU",
+      "cnField": "尿白细胞",
+      "enName": "LEU"
+    },
+    {
+      "provider": "SCOR",
+      "org": "尿白细胞计数_LEU",
+      "enField": "U-WBC",
+      "cnField": "尿白细胞计数",
+      "enName": "U_WBC"
+    },
+    {
+      "provider": "TX",
+      "org": "尿白细胞计数",
+      "enField": "U-WBC",
+      "cnField": "尿白细胞计数",
+      "enName": "U_WBC"
+    },
+    {
+      "provider": "SCOR",
+      "org": "尿红细胞计数_RBS",
+      "enField": "U-RBC",
+      "cnField": "尿红细胞计数",
+      "enName": "U_RBC"
+    },
+    {
+      "provider": "TX",
+      "org": "尿红细胞计数",
+      "enField": "U-RBC",
+      "cnField": "尿红细胞计数",
+      "enName": "U_RBC"
+    },
+    {
+      "provider": "SCOR",
+      "org": "尿蛋白定量",
+      "enField": "UPQ",
+      "cnField": "尿蛋白定量",
+      "enName": "UPQ"
+    },
+    {
+      "provider": "TX",
+      "org": "尿蛋白定量",
+      "enField": "UPQ",
+      "cnField": "尿蛋白定量",
+      "enName": "UPQ"
+    },
+    {
+      "provider": "SCOR",
+      "org": "尿微白蛋白/肌酐_ACR",
+      "enField": "UACR",
+      "cnField": "尿白蛋白肌酐比",
+      "enName": "UACR"
+    },
+    {
+      "provider": "TX",
+      "org": "尿微白蛋白/肌酐",
+      "enField": "UACR",
+      "cnField": "尿白蛋白肌酐比",
+      "enName": "UACR"
+    },
+    {
+      "provider": "SCOR",
+      "org": "糖化血红蛋白_HbA1c",
+      "enField": "HbA1c",
+      "cnField": "糖化血红蛋白A1c",
+      "enName": "HbA1c"
+    },
+    {
+      "provider": "TX",
+      "org": "糖化血红蛋白",
+      "enField": "HbA1c",
+      "cnField": "糖化血红蛋白A1c",
+      "enName": "HbA1c"
+    },
+    {
+      "provider": "SCOR",
+      "org": "糖化血红蛋白_IFCC",
+      "enField": "HbA1c",
+      "cnField": "糖化血红蛋白A1c",
+      "enName": "HbA1c"
+    },
+    {
+      "provider": "TX",
+      "org": "糖化血红蛋白AI",
+      "enField": "HbA1",
+      "cnField": "糖化血红蛋白A1",
+      "enName": "HbA1"
+    },
+    {
+      "provider": "TX",
+      "org": "糖化血红蛋白F",
+      "enField": "HbF",
+      "cnField": "糖化血红蛋白F",
+      "enName": "HbF"
+    },
+    {
+      "provider": "SCOR",
+      "org": "空腹血糖_FBS",
+      "enField": "FPG",
+      "cnField": "空腹血糖",
+      "enName": "FPG"
+    },
+    {
+      "provider": "TX",
+      "org": "空腹血糖",
+      "enField": "FPG",
+      "cnField": "空腹血糖",
+      "enName": "FPG"
+    },
+    {
+      "provider": "SCOR",
+      "org": "血红蛋白_HB",
+      "enField": "Hb",
+      "cnField": "血红蛋白",
+      "enName": "Hb"
+    },
+    {
+      "provider": "TX",
+      "org": "血红蛋白",
+      "enField": "Hb",
+      "cnField": "血红蛋白",
+      "enName": "Hb"
+    },
+    {
+      "provider": "SCOR",
+      "org": "单核细胞绝对值_MONO#",
+      "enField": "MONO#",
+      "cnField": "单核细胞绝对值",
+      "enName": "MONO"
+    },
+    {
+      "provider": "TX",
+      "org": "单核细胞绝对值(MO#)",
+      "enField": "MONO#",
+      "cnField": "单核细胞绝对值",
+      "enName": "MONO"
+    },
+    {
+      "provider": "TX",
+      "org": "单核细胞值",
+      "enField": "MONO#",
+      "cnField": "单核细胞绝对值",
+      "enName": "MONO"
+    },
+    {
+      "provider": "SCOR",
+      "org": "淋巴细胞绝对值_LY#",
+      "enField": "LYMPH#",
+      "cnField": "淋巴细胞绝对值",
+      "enName": "LYMPH"
+    },
+    {
+      "provider": "TX",
+      "org": "淋巴细胞绝对值(LY#)",
+      "enField": "LYMPH#",
+      "cnField": "淋巴细胞绝对值",
+      "enName": "LYMPH"
+    },
+    {
+      "provider": "TX",
+      "org": "淋巴细胞绝对值",
+      "enField": "LYMPH#",
+      "cnField": "淋巴细胞绝对值",
+      "enName": "LYMPH"
+    },
+    {
+      "provider": "SCOR",
+      "org": "中性粒细胞绝对值_NEUT#",
+      "enField": "GRAN",
+      "cnField": "中性粒细胞绝对值",
+      "enName": "GRAN"
+    },
+    {
+      "provider": "TX",
+      "org": "中性粒细胞绝对值(GR#)",
+      "enField": "GRAN",
+      "cnField": "中性粒细胞绝对值",
+      "enName": "GRAN"
+    },
+    {
+      "provider": "TX",
+      "org": "中性粒细胞绝对值",
+      "enField": "GRAN",
+      "cnField": "中性粒细胞绝对值",
+      "enName": "GRAN"
+    },
+    {
+      "provider": "SCOR",
+      "org": "血小板计数_PLT",
+      "enField": "PLT",
+      "cnField": "血小板计数",
+      "enName": "PLT"
+    },
+    {
+      "provider": "TX",
+      "org": "血小板计数",
+      "enField": "PLT",
+      "cnField": "血小板计数",
+      "enName": "PLT"
+    },
+    {
+      "provider": "SCOR",
+      "org": "白细胞计数_WBC",
+      "enField": "WBC",
+      "cnField": "白细胞计数",
+      "enName": "WBC"
+    },
+    {
+      "provider": "TX",
+      "org": "白细胞计数",
+      "enField": "WBC",
+      "cnField": "白细胞计数",
+      "enName": "WBC"
+    },
+    {
+      "provider": "SCOR",
+      "org": "嗜酸性粒细绝对值_EO#",
+      "enField": "EOS",
+      "cnField": "嗜酸性粒细绝对值",
+      "enName": "EOS"
+    },
+    {
+      "provider": "TX",
+      "org": "嗜酸性粒细绝对值",
+      "enField": "EOS",
+      "cnField": "嗜酸性粒细绝对值",
+      "enName": "EOS"
+    },
+    {
+      "provider": "SCOR",
+      "org": "血沉_ERS（红细胞沉降率）",
+      "enField": "ERS",
+      "cnField": "血沉",
+      "enName": "ERS"
+    },
+    {
+      "provider": "TX",
+      "org": "血沉",
+      "enField": "ERS",
+      "cnField": "血沉",
+      "enName": "ERS"
+    },
+    {
+      "provider": "SCOR",
+      "org": "C-反应蛋白_CRP",
+      "enField": "CRP",
+      "cnField": "C-反应蛋白",
+      "enName": "CRP"
+    },
+    {
+      "provider": "TX",
+      "org": "C-反应蛋白",
+      "enField": "CRP",
+      "cnField": "C-反应蛋白",
+      "enName": "CRP"
+    },
+    {
+      "provider": "SCOR",
+      "org": "肌酐_CREA",
+      "enField": "Scr",
+      "cnField": "血清肌酐",
+      "enName": "Scr"
+    },
+    {
+      "provider": "TX",
+      "org": "肌酐",
+      "enField": "Scr",
+      "cnField": "血清肌酐",
+      "enName": "Scr"
+    },
+    {
+      "provider": "SCOR",
+      "org": "一秒用力呼气容积_FEV1",
+      "enField": "FEV1",
+      "cnField": "一秒用力呼气容积",
+      "enName": "FEV1"
+    },
+    {
+      "provider": "SCOR",
+      "org": "肺一氧化碳弥散量_DLCO",
+      "enField": "DLCO",
+      "cnField": "肺一氧化碳弥散量",
+      "enName": "DLCO"
+    },
+    {
+      "provider": "SCOR",
+      "org": "FVC",
+      "enField": "FVC",
+      "cnField": "用力肺活量",
+      "enName": "FVC"
+    },
+    {
+      "provider": "SCOR",
+      "org": "FEV1/FVC",
+      "enField": "FEV1%",
+      "cnField": "一秒率",
+      "enName": "FEV1p"
+    },
+    {
+      "provider": "SCOR",
+      "org": "肾小球滤过率_GFR",
+      "enField": "GFR",
+      "cnField": "肾小球滤过率",
+      "enName": "GFR"
+    },
+    {
+      "provider": "TX",
+      "org": "肾小球滤过率",
+      "enField": "GFR",
+      "cnField": "肾小球滤过率",
+      "enName": "GFR"
+    },
+    {
+      "provider": "SCOR",
+      "org": "内生肌酐清除率_CCR",
+      "enField": "CCr",
+      "cnField": "内生肌酐清除率",
+      "enName": "CCr"
+    },
+    {
+      "provider": "TX",
+      "org": "内生肌酐清除率",
+      "enField": "CCr",
+      "cnField": "内生肌酐清除率",
+      "enName": "CCr"
+    },
+    {
+      "provider": "SCOR",
+      "org": "铁蛋白_SF",
+      "enField": "SF",
+      "cnField": "血清铁蛋白",
+      "enName": "SF"
+    },
+    {
+      "provider": "TX",
+      "org": "铁蛋白",
+      "enField": "SF",
+      "cnField": "血清铁蛋白",
+      "enName": "SF"
+    },
+    {
+      "provider": "SCOR",
+      "org": "平均红细胞体积_MCV",
+      "enField": "MCV",
+      "cnField": "平均红细胞体积",
+      "enName": "MCV"
+    },
+    {
+      "provider": "TX",
+      "org": "平均红细胞体积",
+      "enField": "MCV",
+      "cnField": "平均红细胞体积",
+      "enName": "MCV"
+    },
+    {
+      "provider": "SCOR",
+      "org": "谷草转氨酶_AST",
+      "enField": "AST",
+      "cnField": "谷草转氨酶",
+      "enName": "AST"
+    },
+    {
+      "provider": "TX",
+      "org": "谷草转氨酶",
+      "enField": "AST",
+      "cnField": "谷草转氨酶",
+      "enName": "AST"
+    },
+    {
+      "provider": "TX",
+      "org": "天门冬氨酸氨基转移酶",
+      "enField": "AST",
+      "cnField": "谷草转氨酶",
+      "enName": "AST"
+    },
+    {
+      "provider": "TX",
+      "org": "门冬氨酸氨基转移酶",
+      "enField": "AST",
+      "cnField": "谷草转氨酶",
+      "enName": "AST"
+    },
+    {
+      "provider": "SCOR",
+      "org": "谷丙转氨酶_ALT",
+      "enField": "ALT",
+      "cnField": "谷丙转氨酶",
+      "enName": "ALT"
+    },
+    {
+      "provider": "TX",
+      "org": "谷丙转氨酶",
+      "enField": "ALT",
+      "cnField": "谷丙转氨酶",
+      "enName": "ALT"
+    },
+    {
+      "provider": "TX",
+      "org": "丙氨酸氨基转移酶",
+      "enField": "ALT",
+      "cnField": "谷丙转氨酶",
+      "enName": "ALT"
+    },
+    {
+      "provider": "SCOR",
+      "org": "γ-谷氨酰转移酶_GGT",
+      "enField": "GGT",
+      "cnField": "γ-谷氨酰转移酶",
+      "enName": "GGT"
+    },
+    {
+      "provider": "TX",
+      "org": "γ-谷氨酰转移酶",
+      "enField": "GGT",
+      "cnField": "γ-谷氨酰转移酶",
+      "enName": "GGT"
+    },
+    {
+      "provider": "SCOR",
+      "org": "促甲状腺激素_TSH",
+      "enField": "TSH",
+      "cnField": "促甲状腺激素",
+      "enName": "TSH"
+    },
+    {
+      "provider": "TX",
+      "org": "促甲状腺激素",
+      "enField": "TSH",
+      "cnField": "促甲状腺激素",
+      "enName": "TSH"
+    },
+    {
+      "provider": "SCOR",
+      "org": "游离甲状腺素_FT4",
+      "enField": "FT4",
+      "cnField": "游离甲状腺素",
+      "enName": "FT4"
+    },
+    {
+      "provider": "TX",
+      "org": "游离甲状腺素",
+      "enField": "FT4",
+      "cnField": "游离甲状腺素",
+      "enName": "FT4"
+    },
+    {
+      "provider": "SCOR",
+      "org": "游离三碘甲状腺原氨酸_FT3",
+      "enField": "FT3",
+      "cnField": "游离三碘甲状腺原氨酸",
+      "enName": "FT3"
+    },
+    {
+      "provider": "TX",
+      "org": "游离三碘甲状原氨酸",
+      "enField": "FT3",
+      "cnField": "游离三碘甲状腺原氨酸",
+      "enName": "FT3"
+    },
+    {
+      "provider": "SCOR",
+      "org": "甲状腺风险程度",
+      "enField": "TRL",
+      "cnField": "甲状腺风险程度",
+      "enName": "TRL"
+    },
+    {
+      "provider": "SCOR",
+      "org": "结节的超声特征",
+      "enField": "UFN",
+      "cnField": "结节的超声特征",
+      "enName": "UFN"
+    },
+    {
+      "provider": "SCOR",
+      "org": "结节大小",
+      "enField": "NS",
+      "cnField": "结节大小",
+      "enName": "NS"
+    }
+  ]
+}
+
+
+
+
+
+
+

@@ -1,0 +1,91 @@
+let str = "12|3|38.55/12/3.4||";
+
+
+##获取三年icd数据分数已被floor
+fn getIcdScore(icdScore) {
+    let scoreSet = seq.set();
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|",-1);
+      if(icdArr != nil){
+        let  icdThree = icdArr[2];
+        if(icdThree != nil){
+           let icds = string.split(icdThree,"/",-1);
+           for x in icds {
+               if(x != nil && string.length(x) != 0){
+                  seq.add(scoreSet,floor(decimal(x)));
+               }
+           }
+        }
+      }
+    }
+    return scoreSet;
+}
+
+## 获取icd三年中最大分数值
+fn maxIcdScore(icds) {
+    return seq.max(icds) != nil ? seq.max(icds) : -1.0;
+}
+
+## type为1 icd三年数据中只有31或38开头
+## type为2 icd三年数据中有31或38开头，但还包含其他开头的
+## type为3 icd三年数据中没有31和38开头的，但有其他开头的
+fn icdSpecificJudge(icds,type){
+     let score1 = 31.0;
+     let score2 = 38.0;
+     let icdsLen  = count(icds);
+
+     if(icdsLen == 0){
+        return false;
+     }
+
+     ##含31 38开头的次数
+     let flagCount = 0;
+
+     if(include(icds, score1)){
+          flagCount = flagCount + 1;
+     }
+
+     if(include(icds, score2)){
+          flagCount = flagCount + 1;
+     }
+
+     if(type == 1){
+         return icdsLen == flagCount;
+     }
+
+     if(type == 2){
+        return icdsLen > flagCount;
+     }
+
+     if(type == 3){
+        return flagCount == 0;
+     }
+
+     return false;
+}
+
+
+##获取cost评分以及fre评分
+fn getCostOrFreScore(scoreStr) {
+    if(scoreStr!=nil){
+      let score = string.split(scoreStr,"/",-1);
+      let threeScore =  score[2];
+      if(threeScore != nil && string.length(threeScore) != 0){
+         return decimal(threeScore);
+      }
+    }
+    return -1;
+}
+
+
+
+let icds = getIcdScore(str);
+println("icds:"+ icds);
+println("maxIcdScore :"+ maxIcdScore(icds));
+println("icdSpecificJudge type 1 is:"+ icdSpecificJudge(icds,1));
+println("icdSpecificJudge type 2 is:"+ icdSpecificJudge(icds,2));
+println("icdSpecificJudge type 3 is:"+ icdSpecificJudge(icds,3));
+
+let str2 = "12/3/18.55/12/3.4";
+
+println("getCostOrFreScore is:"+ getCostOrFreScore(str2));

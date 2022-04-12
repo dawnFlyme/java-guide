@@ -55,7 +55,7 @@ public class TencentOrcApi {
             // 实例化一个请求对象,每个接口都会对应一个request对象
             UploadMedicalFileRequest req = new UploadMedicalFileRequest();
 
-            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\4.jpg"));
+            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\test_image2.pdf"));
 
             // 返回的resp是一个UploadMedicalFileResponse的实例，与请求对象对应
             UploadMedicalFileResponse resp = client.UploadMedicalFile(req);
@@ -89,8 +89,11 @@ public class TencentOrcApi {
             //{"FileKey":"100022943538/original_upload_dir/100022943538_e937ce83-53dc-47d3-90d2-8be3c7da415d.jpg","RequestId":"e937ce83-53dc-47d3-90d2-8be3c7da415d"}
 
 
+            //PDF
+            //{"FileKey":"100022943538/original_upload_dir/100022943538_5ab9f7b7-995e-4b1b-8851-314af02fc2de.pdf","RequestId":"5ab9f7b7-995e-4b1b-8851-314af02fc2de"}
+
             //2{"FileKey":"100022943538/original_upload_dir/100022943538_64786898-7da3-49a9-8eb0-812e76b91bdf.jpg","RequestId":"64786898-7da3-49a9-8eb0-812e76b91bdf"}
-            String fileKey1 = "100022943538/original_upload_dir/100022943538_e937ce83-53dc-47d3-90d2-8be3c7da415d.jpg";
+            String fileKey1 = "100022943538/original_upload_dir/100022943538_dfa81d04-7545-4a81-a04e-e6b147ca295f.pdf";
             String fileKey2 = "100022943538/original_upload_dir/100022943538_64786898-7da3-49a9-8eb0-812e76b91bdf.jpg";
 
             CreateStructureTaskRequest req = new CreateStructureTaskRequest();
@@ -100,7 +103,7 @@ public class TencentOrcApi {
 
             CreateStructureTaskInfo createStructureTaskInfo = new CreateStructureTaskInfo();
             createStructureTaskInfo.setTaskType("HealthReport");
-            createStructureTaskInfo.setFileList(new String[]{fileKey1, fileKey2});
+            createStructureTaskInfo.setFileList(new String[]{fileKey1});
 
 
             CreateStructureTaskInfo[] createStructureTaskInfos = new CreateStructureTaskInfo[]{createStructureTaskInfo};
@@ -127,7 +130,7 @@ public class TencentOrcApi {
             // 实例化一个请求对象,每个接口都会对应一个request对象
             DescribeStructureResultRequest req = new DescribeStructureResultRequest();
 
-            req.setMainTaskId("Mxdk6p2irrwg");
+            req.setMainTaskId("My4cuna0mlts");
 
             // 返回的resp是一个DescribeStructureResultResponse的实例，与请求对象对应
             DescribeStructureResultResponse resp = client.DescribeStructureResult(req);

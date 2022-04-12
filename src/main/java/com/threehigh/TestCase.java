@@ -14,8 +14,8 @@ public class TestCase {
         LocalDateTime now = LocalDateTime.now();
 
 
-        LocalDateTime finishTime = now.minusDays(30);
-//        LocalDateTime finishTime = now;
+//        LocalDateTime finishTime = now.minusDays(30);
+        LocalDateTime finishTime = now;
 
          challengeSet(finishTime);
 
@@ -24,15 +24,16 @@ public class TestCase {
 
     private static void challengeSet(LocalDateTime curr) {
         //成功失败
-        boolean challengeFlag  = true;
-        int challengeDays = 30;
+        boolean challengeFlag  = false;
+        int challengeDays = 7;
 
 
-        String userId = "7fbd9f8233ac4153b5af5bbd7e84a52f";
+        String userId = "9b834b249880453ebeff78ef177dae84";
 
         LocalDateTime  nowTime  = curr;
 
 
+        System.out.println("DELETE FROM yxz_app_service.user_onsite_message_detail where receiver_id  = '"+userId+"';\n");
         System.out.println("DELETE FROM yxz_3h_clock.t_yxz_challenge_record where user_id  = '"+userId+"';\n" +
                 "\n" +
                 "DELETE FROM yxz_3h_clock.t_yxz_day_punch_clock where user_id  = '"+userId+"';");
