@@ -19,12 +19,7 @@ fn getIcdScore(icdScore) {
       if(icdArr != nil){
         let  icdThree = icdArr[2];
         if(icdThree != nil){
-           let icds = string.split(icdThree,"/",-1);
-           for x in icds {
-               if(x != nil && string.length(x) != 0){
-                  seq.add(scoreSet,x);
-               }
-           }
+           return string.split(icdThree,"/",-1);
         }
       }
     }
@@ -38,14 +33,49 @@ fn maxIcdScore(icds) {
     return max > 80 ? max : -1 ;
 }
 
+###icd评分：
+   ##——1、三年数据向下整数后，如果这些存在于（99，98，97，96，95，92，91，90，89，88，87，86，85，84，83，81，79）时，取最大值（按整数取），再加x
+   ##——2、三年数据，如果有值存在于（31.224，31.291，35.042，36.143，51.004，51.013，75.005，76.001，80.004，86.001）时，取82，再加x
+   ##——3、最终取值为上述1和2取大
+fn  calcIcdFinalScore(icds){
+    let score1 = -1;
+    let score2 = -1;
+    let flag1 = false;
+    let intIcdSet = seq.set();
+    let scorelist1 = seq.set(99,98,97,96,95,92,91,90,89,88,87,86,85,84,83,81,79);
+    for x in icds {
+       if(x != nil && string.length(x) != 0){
+          let intscore = floor(decimal(x));
+          seq.add(intIcdSet,intscore);
+          if(include(scorelist1, intscore)){
+                flag1 = true;
+          }
+       }
+    }
+
+    if(flag1){
+        score1 =  seq.max(intIcdSet) != nil ? seq.max(intIcdSet) : -1.0;
+    }
+
+    let scorelist2 = seq.set('31.224','31.291','35.042','36.143','51.004','51.013','75.005','76.001','80.004','86.001');
+    for x in icds {
+       if(x != nil && string.length(x) != 0){
+          if(include(scorelist2, x)){
+               score2 = 82.0;
+               break;
+          }
+       }
+    }
+
+    return max(score1,score2);
+}
 
 
 
 
 
 
-
-###调整金豆V2分数  x=0.9996，y=0.8896，z=0.8996
+###调整金豆V2分数  x=0.9996
 let jd_icdx = -1.0;
 let jd_costy = -1.0;
 let jd_frez = -1.0;
@@ -55,17 +85,9 @@ let jd = 0.0;
 if (jindou_v2 != nil) {
    ##icd评分
    let icds =  getIcdScore(jindou_v2.icdScore); ;
-   jd_icdx = maxIcdScore(icds) + 0.9996M;
-
-   ###cost评分：
-   jd_costy = calcCostScore(icds,jindou_v2.costScore) + 0.8896M;
-
-   ###fre评分：
-   jd_frez = calcFreScore(icds,jindou_v2.frequencyScore) + 0.8996M;
+   jd_icdx = calcIcdFinalScore(icds) + 0.9996M;
 }
 println("jd_icdx = " + jd_icdx);
-println("jd_costy = " + jd_costy);
-println("jd_frez = " + jd_frez);
 
 ###调整易康分数 x=0.9998，y=0.8898，z=0.8998
 let yk_icdx = -1.0;
@@ -74,18 +96,10 @@ let yk_frez = -1.0;
 
 if (yikang_v2 != nil) {
     ##icd评分
-   let icds =  getIcdScore(jindou_v2.icdScore); ;
-   yk_icdx = maxIcdScore(icds) + 0.9998M;
-
-   ###cost评分：
-   yk_costy = calcCostScore(icds,jindou_v2.costScore) + 0.8898M;
-
-   ###fre评分：
-   yk_frez = calcFreScore(icds,jindou_v2.frequencyScore) + 0.8998M;
+   let icds =  getIcdScore(yikang_v2.icdScore); ;
+   yk_icdx = calcIcdFinalScore(icds) + 0.9998M;
 }
 println("yk_icdx = " + yk_icdx);
-println("yk_costy = " + yk_costy);
-println("yk_frez = " + yk_frez);
 
 
 ###调整百融-行为分数

@@ -202,14 +202,14 @@ let yk_frez = -1.0;
 
 if (yikang_v2 != nil) {
     ##icd评分
-   let icds =  getIcdScore(jindou_v2.icdScore); ;
+   let icds =  getIcdScore(yikang_v2.icdScore); ;
    yk_icdx = maxIcdScore(icds) + 0.9998M;
 
    ###cost评分：
-   yk_costy = calcCostScore(icds,jindou_v2.costScore) + 0.8898M;
+   yk_costy = calcCostScore(icds,yikang_v2.costScore) + 0.8898M;
 
    ###fre评分：
-   yk_frez = calcFreScore(icds,jindou_v2.frequencyScore) + 0.8998M;
+   yk_frez = calcFreScore(icds,yikang_v2.frequencyScore) + 0.8998M;
 }
 println("yk_icdx = " + yk_icdx);
 println("yk_costy = " + yk_costy);
