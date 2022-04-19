@@ -156,14 +156,14 @@ fn calcFreScore(icds,originalFreScore){
    ##获取fre三年数据
    let freScoreThree = getFreScore(originalCostScore,3);
 
-   ## 如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据>=4, 取值74，再加z
+   ## 如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据>=4, 取值79，再加z
    if(icdSpecificJudge(icds,2) || icdSpecificJudge(icds,3)){
      if(freScoreThree >= 4){
         return  79.0;
      }
    }
 
-   ##如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据=3, 且fre评分一年数据>=1，取值64
+   ##如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据=3, 且fre评分一年数据>=1，取值69
    let freScoreOne = getFreScore(originalCostScore,1)
    if(icdSpecificJudge(icds,2) || icdSpecificJudge(icds,3)){
         if(freScoreThree == 4 && freScoreOne >= 1){
