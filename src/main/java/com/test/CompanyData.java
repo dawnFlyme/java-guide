@@ -59,8 +59,16 @@ public class CompanyData {
         String beeTestAppKey = "XkQdgnoHvxyJrJPhMokHT4AAW4PAMbeC";
         Company companyTest1 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("L001001");
         Company companyTest2 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("OP002001");
+        Company companyTest3 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("L003001");
+        Company companyTest4 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("CI003001");
+        Company companyTest5 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("PA003001");
+        Company companyTest6 = new Company("test").setAppId(beeTestAppId).setAppKey(beeTestAppKey).setApiNo("M003001");
         companyMap.put("bee_test_" + companyTest1.getApiNo(), companyTest1);
         companyMap.put("bee_test_" + companyTest2.getApiNo(), companyTest2);
+        companyMap.put("bee_test_" + companyTest3.getApiNo(), companyTest3);
+        companyMap.put("bee_test_" + companyTest4.getApiNo(), companyTest4);
+        companyMap.put("bee_test_" + companyTest5.getApiNo(), companyTest5);
+        companyMap.put("bee_test_" + companyTest6.getApiNo(), companyTest6);
 
 
         String beeProdAppId = "IAd5113cf0";
@@ -102,13 +110,11 @@ public class CompanyData {
         companyMap.put("iyunbao_test_" + companyiyb1Test.getApiNo(), companyiyb1Test);
 
 
-
         //阳光
         String sunTestAppId = "IAyCEwTjcgjjzz1V";
         String sunTestAppKey = "r3ehbErK6ydAMWdq4LeB9qnPYgVrc6lZ";
         Company companysun1Test = new Company("test").setAppId(sunTestAppId).setAppKey(sunTestAppKey).setApiNo("L001002");//test
         companyMap.put("yangguang_test_" + companysun1Test.getApiNo(), companysun1Test);
-
 
 
         //人保
@@ -156,6 +162,27 @@ public class CompanyData {
         companyMap.put("taipingcai_test_" + taipingcaiTest.getApiNo(), taipingcaiTest);
         companyMap.put("taipingcai_prod_" + taipingcaiPro.getApiNo(), taipingcaiPro);
 
+
+        //乐橙
+        Company lechengTest = new Company("test").setAppId("IATkwcEoUtjLGLFe").setAppKey("4H2KSky1bgKb4oPyB7f3VvALidtOfUAd").setApiNo("CI002001");//test
+        Company lechengPro = new Company("prod").setAppId("IArhWlq6OOODLSDX").setAppKey("fFJOGz2LwJxKB2yOTPynePDCJ09UopHi").setApiNo("CI002001");//test
+        companyMap.put("lecheng_test_" + lechengTest.getApiNo(), lechengTest);
+        companyMap.put("lecheng_prod_" + lechengPro.getApiNo(), lechengPro);
+
+
+        //爱心
+        Company aixinTest = new Company("test").setAppId("IAZ3h8YFrsIJqqD5").setAppKey("3nDY5lbXN0zxF1FNCO2KTUwZsFkze4T7").setApiNo("L002001");//test
+        Company aixinPro = new Company("prod").setAppId("IALQR8LvduEChA6i").setAppKey("mDkNv8Z5jjVbRu3tpCgPk9o3qLE0dYUs").setApiNo("L002001");//test
+        companyMap.put("aixin_test_" + aixinTest.getApiNo(), aixinTest);
+        companyMap.put("aixin_prod_" + aixinPro.getApiNo(), aixinPro);
+
+        //恒安
+        Company haslTest = new Company("test").setAppId("IARJHLc2iQ9teyiV").setAppKey("AUj3aZmTjVrcGrZavISwQmpm6jb2FNxr").setApiNo("CI002001");//test
+        Company haslPro = new Company("prod").setAppId("IAePecRASPpob4la").setAppKey("An5IBZoqBPnwguHJgDRKGzl77xq8t5Wr").setApiNo("CI002001");//test
+        companyMap.put("hasl_test_" + haslTest.getApiNo(), haslTest);
+        companyMap.put("hasl_prod_" + haslPro.getApiNo(), haslPro);
+
+
     }
 
     public static Company buildCompany(String name, String env, String apiNo) {
@@ -166,7 +193,7 @@ public class CompanyData {
     }
 
 
-    public static String getUrl(Company company,String env) {
+    public static String getUrl(Company company, String env) {
         String UrlLocal = "-X POST http://localhost:9095/api/v1/risk/TKE/" + company.getApiNo() + "/appid/" + company.getAppId();
 
         String UrlTest = "-X POST https://test.bee-tech.cn/api2/v1/risk/TKE/" + company.getApiNo() + "/appid/" + company.getAppId();

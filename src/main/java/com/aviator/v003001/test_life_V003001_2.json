@@ -1,0 +1,415 @@
+{
+  "life001": {
+    "tongdun": {
+      "score1": 20
+    },
+    "lingtu": {
+      "outpatientIcdScore": "0|49.012/49.011/32.019|49.012/49.011/32.019|49.012/49.011/32.019|49.012/49.011/32.019",
+      "hospitalFrequencyScore": "0/4/4/4/4",
+      "outpatientHospitalScore": "932101.000004",
+      "hospitalHospitalScore": "932101.000004",
+      "outpatientCostScore": "0.00/41.00/41.00/41.00/41.00",
+      "hospitalCostScore": "0.00/62.00/62.00/62.00/62.00",
+      "hospitalIcdScore": "0|49.012/49.011|49.012/49.011|49.012/49.011|49.012/49.011",
+      "outpatientFrequencyScore": "0/6/6/6/6"
+    },
+    "jindou_v2": {
+      "icdScore": "1|2|2||",
+      "costScore": "1/2/2/5"
+    },
+    "yikang_v2": null,
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 0,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 1,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 6,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life002": {
+    "tongdun": {
+      "score1": 20
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/39.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|81.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "1",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 6,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life003": {
+    "tongdun": {
+      "score1": 20
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/89.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|81.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "1",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 6,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life004": {
+    "tongdun": {
+      "score1": 20
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/78.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|78.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 19,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life005": {
+    "tongdun": {
+      "score1": 20
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/78.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|78.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 1,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 37,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life006": {
+    "tongdun": {
+      "score1": 20
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/88.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|78.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 1,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 35,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life007": {
+    "tongdun": {
+      "score1": 100
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/78.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|78.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 1,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 30,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+  "life008": {
+    "tongdun": {
+      "score1": 100
+    },
+    "jindou_v2": {
+      "icdScore": "0.0|32.054|32.054/45.01/78.001|32.054/45.01/89.001|32.054/45.01/85.001"
+    },
+    "yikang_v2": {
+      "icdScore": "0.0|0.0|78.52|88.003/88.005|88.003/88.005"
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "0",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "noClosedLendAcctCnt": 9,
+      "apprvQueryCnt270": 4,
+      "lendAcctCntHis": 2,
+      "daysLatestApprvQuery": 10,
+      "lendOrgCnt180": 5,
+      "medexidLendGoodToBadCnt1080": 1,
+      "xdgsQueryCnt90": 1,
+      "lendAcctCnt180": 2,
+      "daysLatestOverdue30Lend": 1,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "qtjgLendAcctCntHis": 1,
+      "lendAvgAmt90": 5,
+      "normLendSumAmt": 3,
+      "queryOrgCnt270": 1,
+      "queryCnt90": 1,
+      "jrgsQueryCnt270": 3,
+      "normLendSumBal": 1,
+      "bhGscore23": 500,
+      "bhGscore21": 400,
+      "bhGscore25": 300
+    }
+  },
+ "life009": {
+   "tongdun": null,
+   "haina": {
+     "antifraud_01": "0",
+     "antifraud_02": "1",
+     "antifraud_03": "1",
+     "antifraud_04": "0",
+     "antifraud_05": "0",
+     "antifraud_06": "0",
+     "antifraud_07": "0",
+     "antifraud_08": "1",
+     "antifraud_09": "0",
+     "antifraud_10": "0",
+     "device_index": "274"
+   },
+   "jindou_v2": {
+     "icdScore": "||||",
+     "hospitalScore": "",
+     "frequencyScore": "0/0/0/0/0",
+     "costScore": "0.0/0.0/0.0/0.0/0.0"
+   },
+   "baihang_alpha": null,
+   "yikang_v2": {}
+ }
+}
+
+
+
+

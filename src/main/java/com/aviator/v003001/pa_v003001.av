@@ -77,27 +77,26 @@ fn  calcIcdFinalScore(icds){
 
 ###调整金豆V2分数  x=0.9996
 let jd_icdx = -1.0;
-let jd_costy = -1.0;
-let jd_frez = -1.0;
 
 ###调整金豆v2数据 取ICD评分
 let jd = 0.0;
-if (jindou_v2 != nil) {
+if (jindou_v2 != nil && jindou_v2.icdScore != nil) {
    ##icd评分
    let icds =  getIcdScore(jindou_v2.icdScore); ;
-   jd_icdx = calcIcdFinalScore(icds) + 0.9996M;
+   jd_icdx = calcIcdFinalScore(icds);
+   jd_icdx = jd_icdx > 0 ?  (jd_icdx + 0.9996M) : -1.0;
+
 }
 println("jd_icdx = " + jd_icdx);
 
 ###调整易康分数 x=0.9998，y=0.8898，z=0.8998
 let yk_icdx = -1.0;
-let yk_costy = -1.0;
-let yk_frez = -1.0;
 
-if (yikang_v2 != nil) {
-    ##icd评分
-   let icds =  getIcdScore(yikang_v2.icdScore); ;
-   yk_icdx = calcIcdFinalScore(icds) + 0.9998M;
+if (yikang_v2 != nil && yikang_v2.icdScore != nil) {
+   ##icd评分
+   let icds =  getIcdScore(yikang_v2.icdScore);
+   yk_icdx = calcIcdFinalScore(icds);
+   yk_icdx = yk_icdx > 0 ?  (yk_icdx + 0.9998M) : -1.0;
 }
 println("yk_icdx = " + yk_icdx);
 

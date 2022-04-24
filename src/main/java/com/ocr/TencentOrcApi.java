@@ -1,5 +1,9 @@
 package com.ocr;
 
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import com.tencentcloudapi.cii.v20210408.CiiClient;
 import com.tencentcloudapi.cii.v20210408.models.CreateStructureTaskInfo;
 import com.tencentcloudapi.cii.v20210408.models.CreateStructureTaskRequest;
@@ -12,9 +16,11 @@ import com.tencentcloudapi.common.Credential;
 import com.tencentcloudapi.common.exception.TencentCloudSDKException;
 import com.tencentcloudapi.common.profile.ClientProfile;
 import com.tencentcloudapi.common.profile.HttpProfile;
+import com.util.JacksonUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.nio.charset.StandardCharsets;
 
 public class TencentOrcApi {
 
@@ -42,10 +48,7 @@ public class TencentOrcApi {
 
 
 //        uploadDataFile();
-
-
 //        createStructureTask();
-//
         queryStructureTaskResult();
     }
 
@@ -55,7 +58,7 @@ public class TencentOrcApi {
             // 实例化一个请求对象,每个接口都会对应一个request对象
             UploadMedicalFileRequest req = new UploadMedicalFileRequest();
 
-            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\test_image2.pdf"));
+            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\202204142.jpg"));
 
             // 返回的resp是一个UploadMedicalFileResponse的实例，与请求对象对应
             UploadMedicalFileResponse resp = client.UploadMedicalFile(req);
@@ -93,8 +96,8 @@ public class TencentOrcApi {
             //{"FileKey":"100022943538/original_upload_dir/100022943538_5ab9f7b7-995e-4b1b-8851-314af02fc2de.pdf","RequestId":"5ab9f7b7-995e-4b1b-8851-314af02fc2de"}
 
             //2{"FileKey":"100022943538/original_upload_dir/100022943538_64786898-7da3-49a9-8eb0-812e76b91bdf.jpg","RequestId":"64786898-7da3-49a9-8eb0-812e76b91bdf"}
-            String fileKey1 = "100022943538/original_upload_dir/100022943538_dfa81d04-7545-4a81-a04e-e6b147ca295f.pdf";
-            String fileKey2 = "100022943538/original_upload_dir/100022943538_64786898-7da3-49a9-8eb0-812e76b91bdf.jpg";
+            String fileKey1 = "100022943538/original_upload_dir/100022943538_44f74b8a-426c-45a7-a9de-c3819d4f2463.jpg";
+            String fileKey2 = "100022943538/original_upload_dir/100022943538_5129fd5f-b80a-4cc6-ac54-d8f8613dfe86.jpg";
 
             CreateStructureTaskRequest req = new CreateStructureTaskRequest();
 
@@ -103,7 +106,7 @@ public class TencentOrcApi {
 
             CreateStructureTaskInfo createStructureTaskInfo = new CreateStructureTaskInfo();
             createStructureTaskInfo.setTaskType("HealthReport");
-            createStructureTaskInfo.setFileList(new String[]{fileKey1});
+            createStructureTaskInfo.setFileList(new String[]{fileKey1,fileKey2});
 
 
             CreateStructureTaskInfo[] createStructureTaskInfos = new CreateStructureTaskInfo[]{createStructureTaskInfo};
@@ -130,14 +133,27 @@ public class TencentOrcApi {
             // 实例化一个请求对象,每个接口都会对应一个request对象
             DescribeStructureResultRequest req = new DescribeStructureResultRequest();
 
-            req.setMainTaskId("My4cuna0mlts");
+            req.setMainTaskId("Myrknvm2sni8");
 
             // 返回的resp是一个DescribeStructureResultResponse的实例，与请求对象对应
             DescribeStructureResultResponse resp = client.DescribeStructureResult(req);
             // 输出json格式的字符串回包
 
             String s = DescribeStructureResultResponse.toJsonString(resp);
-            System.out.println(s);
+
+            JSONObject jsonObject = JSONUtil.parseObj(s);
+
+            JSONArray results = jsonObject.getJSONArray("Results");
+
+
+            JSONObject resultsJSONObject = results.getJSONObject(0);
+
+            String structureResult = resultsJSONObject.getStr("StructureResult");
+
+            System.out.println(structureResult);
+
+            FileUtil.writeString(new JSONObject(structureResult,true).toStringPretty(),
+                    new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\doc5_59224.json"),StandardCharsets.UTF_8);
 
         } catch (TencentCloudSDKException e) {
             System.out.println(e.toString());
