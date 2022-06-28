@@ -15,7 +15,7 @@ println(" start medex_v003001 ... ");
 
 ###调整亿保分数
 let yb = -1.0;
-if (yibao != nil) {
+if (yibao != nil && yibao.score1 != nil) {
     yb = floor(yibao.score1/10) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
@@ -79,7 +79,7 @@ fn icdSpecificJudge(icds,type){
      }
 
      if(type == 2){
-        return icdsLen > flagCount;
+        return (icdsLen > flagCount) && (flagCount > 0);
      }
 
      if(type == 3){
@@ -164,7 +164,7 @@ fn calcFreScore(icds,originalFreScore){
    ##如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据=3, 且fre评分一年数据>=1，取值74
    let freScoreOne = getFreScore(originalFreScore,1);
    if(icdSpecificJudge(icds,2) || icdSpecificJudge(icds,3)){
-        if(freScoreThree == 4 && freScoreOne >= 1){
+        if(freScoreThree == 3 && freScoreOne >= 1){
            return  74.0;
         }
    }
@@ -268,7 +268,7 @@ let lt_frez = -1.0;
 if (lingtu != nil) {
     ##icd评分
    if(lingtu.hospitalIcdScore != nil){
-      let icds =  getIcdScore(lingtu.hospitalIcdScore); ;
+      let icds =  getIcdScore(lingtu.hospitalIcdScore);
       lt_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9993M) : -1.0;
 
       ###cost评分：
@@ -295,18 +295,18 @@ let ly_costy = -1.0;
 let ly_frez = -1.0;
 if (leyue != nil) {
     ##icd评分
-   if(leyue.icdScore != nil){
-       let icds =  getIcdScore(leyue.icdScore); ;
+   if(leyue.hospitalIcdScore != nil){
+       let icds =  getIcdScore(leyue.hospitalIcdScore);
        ly_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9991M) : -1.0;
 
        ###cost评分：
-       if(leyue.costScore != nil){
-         ly_costy = calcCostScore(icds,leyue.costScore) + 0.8891M;
+       if(leyue.hospitalCostScore != nil){
+         ly_costy = calcCostScore(icds,leyue.hospitalCostScore);
          ly_costy = ly_costy > 0 ?  (ly_costy + 0.8891M) : -1.0;
        }
        ###fre评分：
-       if(leyue.frequencyScore != nil){
-         ly_frez = calcFreScore(icds,leyue.frequencyScore);
+       if(leyue.hospitalFrequencyScore != nil){
+         ly_frez = calcFreScore(icds,leyue.hospitalFrequencyScore);
          ly_frez = ly_frez > 0 ?  (ly_frez + 0.8991M) : -1.0;
        }
    }
@@ -323,8 +323,8 @@ let qy_costy = -1.0;
 let qy_frez = -1.0;
 if (quyi != nil) {
     ##icd评分
-   if(leyue.hospitalIcdScore != nil){
-      let icds =  getIcdScore(quyi.hospitalIcdScore); ;
+   if(quyi.hospitalIcdScore != nil){
+      let icds =  getIcdScore(quyi.hospitalIcdScore);
       qy_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9992M) : -1.0;
 
       ###cost评分：
@@ -336,7 +336,7 @@ if (quyi != nil) {
       ###fre评分：
       if(quyi.hospitalFrequencyScore != nil){
          qy_frez = calcFreScore(icds,quyi.hospitalFrequencyScore);
-         qy_frez = qy_frez > 0 ?  (qy_frez + 0.8892M) : -1.0;
+         qy_frez = qy_frez > 0 ?  (qy_frez + 0.8992M) : -1.0;
       }
    }
 }
@@ -369,7 +369,7 @@ if (bairong_v2 != nil) {
     }
 
     if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
-          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 22);
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 22) + 0.6659M;
     }
 
     if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){

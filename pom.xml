@@ -130,17 +130,17 @@
       </dependency>
 
 
-      <dependency>
-          <groupId>bouncycastle</groupId>
-          <artifactId>bouncycastle-jce-jdk13</artifactId>
-          <version>112</version>
-      </dependency>
-
 
       <dependency>
           <groupId>com.tencentcloudapi</groupId>
           <artifactId>tencentcloud-sdk-java</artifactId>
           <version>3.1.474</version>
+          <exclusions>
+              <exclusion>
+                  <artifactId>okio</artifactId>
+                  <groupId>com.squareup.okio</groupId>
+              </exclusion>
+          </exclusions>
       </dependency>
 
 
@@ -162,6 +162,49 @@
           <artifactId>jnanoid</artifactId>
           <version>2.0.0</version>
       </dependency>
+
+
+      <dependency>
+          <groupId>com.itextpdf</groupId>
+          <artifactId>itextpdf</artifactId>
+          <version>5.5.13.3</version>
+      </dependency>
+
+      <dependency>
+          <groupId>com.itextpdf</groupId>
+          <artifactId>itext-asian</artifactId>
+          <version>5.2.0</version>
+      </dependency>
+
+      <dependency>
+          <groupId>io.minio</groupId>
+          <artifactId>minio</artifactId>
+          <version>8.4.1</version>
+      </dependency>
+
+
+<!--      <dependency>-->
+<!--          <groupId>org.bouncycastle</groupId>-->
+<!--          <artifactId>bcprov-jdk15to18</artifactId>-->
+<!--          <version>1.69</version>-->
+<!--      </dependency>-->
+
+
+      <dependency>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcprov-jdk15on</artifactId>
+          <version>1.70</version>
+      </dependency>
+
+
+
+
+
+<!--      <dependency>-->
+<!--          <groupId>org.bouncycastle</groupId>-->
+<!--          <artifactId>bcpkix-jdk15on</artifactId>-->
+<!--          <version>1.60</version>-->
+<!--      </dependency>-->
 
   </dependencies>
 

@@ -17,10 +17,13 @@ import com.tencentcloudapi.common.exception.TencentCloudSDKException;
 import com.tencentcloudapi.common.profile.ClientProfile;
 import com.tencentcloudapi.common.profile.HttpProfile;
 import com.util.JacksonUtil;
+import org.apache.commons.compress.utils.Lists;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TencentOrcApi {
 
@@ -58,7 +61,8 @@ public class TencentOrcApi {
             // 实例化一个请求对象,每个接口都会对应一个request对象
             UploadMedicalFileRequest req = new UploadMedicalFileRequest();
 
-            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\202204142.jpg"));
+//            req.setFile(file2Byte("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\202204142.jpg"));
+            req.setFileURL("https://test-yxz.bee-tech.cn/static-oss/oss/region/za/object/location/ocr/jpg/20220428/0dde92a37b6d4a3d9ec0132be52d6276.jpg?md5=D0EYCVyVWnATYLEtFO7MkA&expires=1966489495");
 
             // 返回的resp是一个UploadMedicalFileResponse的实例，与请求对象对应
             UploadMedicalFileResponse resp = client.UploadMedicalFile(req);
@@ -106,7 +110,7 @@ public class TencentOrcApi {
 
             CreateStructureTaskInfo createStructureTaskInfo = new CreateStructureTaskInfo();
             createStructureTaskInfo.setTaskType("HealthReport");
-            createStructureTaskInfo.setFileList(new String[]{fileKey1,fileKey2});
+            createStructureTaskInfo.setFileList(new String[]{fileKey1, fileKey2});
 
 
             CreateStructureTaskInfo[] createStructureTaskInfos = new CreateStructureTaskInfo[]{createStructureTaskInfo};
@@ -127,34 +131,48 @@ public class TencentOrcApi {
         try {
 
 
+
+            List<String> list = new ArrayList<>();
+
+
+
+            list.add("M117e3kct8b9c");
+            list.add("M117dz9wxzi80");
+
+
+
             //{"MainTaskId":"Mxccixbzyuww","RequestId":"b5720785-adb7-498e-a5b1-50b21f22279a"}
 
 
-            // 实例化一个请求对象,每个接口都会对应一个request对象
-            DescribeStructureResultRequest req = new DescribeStructureResultRequest();
-
-            req.setMainTaskId("Myrknvm2sni8");
-
-            // 返回的resp是一个DescribeStructureResultResponse的实例，与请求对象对应
-            DescribeStructureResultResponse resp = client.DescribeStructureResult(req);
-            // 输出json格式的字符串回包
-
-            String s = DescribeStructureResultResponse.toJsonString(resp);
-
-            JSONObject jsonObject = JSONUtil.parseObj(s);
-
-            JSONArray results = jsonObject.getJSONArray("Results");
+            for (String taskId : list) {
 
 
-            JSONObject resultsJSONObject = results.getJSONObject(0);
+                // 实例化一个请求对象,每个接口都会对应一个request对象
+                DescribeStructureResultRequest req = new DescribeStructureResultRequest();
 
-            String structureResult = resultsJSONObject.getStr("StructureResult");
+                req.setMainTaskId(taskId);
 
-            System.out.println(structureResult);
+                // 返回的resp是一个DescribeStructureResultResponse的实例，与请求对象对应
+                DescribeStructureResultResponse resp = client.DescribeStructureResult(req);
+                // 输出json格式的字符串回包
 
-            FileUtil.writeString(new JSONObject(structureResult,true).toStringPretty(),
-                    new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\doc5_59224.json"),StandardCharsets.UTF_8);
+                String s = DescribeStructureResultResponse.toJsonString(resp);
 
+                JSONObject jsonObject = JSONUtil.parseObj(s);
+
+                JSONArray results = jsonObject.getJSONArray("Results");
+
+
+                JSONObject resultsJSONObject = results.getJSONObject(0);
+
+                String structureResult = resultsJSONObject.getStr("StructureResult");
+
+//            System.out.println(jsonObject);
+
+                FileUtil.writeString(new JSONObject(structureResult, true).toStringPretty(),
+                        new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\"+taskId+".json"), StandardCharsets.UTF_8);
+
+            }
         } catch (TencentCloudSDKException e) {
             System.out.println(e.toString());
         }

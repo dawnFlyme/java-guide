@@ -1,4 +1,4 @@
-package com.aes;
+package com.encrypt;
 
 import org.apache.commons.codec.binary.Base64;
 

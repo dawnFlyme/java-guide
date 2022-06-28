@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 public class UrlTest {
     public static void main(String[] args) {
-        String Url = "https://mpcoss.ygibao.com/mpc-doc-manage/fileApi/authAgreementDownload?orderNo=O1499331739132604416";
+        String Url = "https://mpcoss.ygibao.com/mpc-doc-manage/fileApi/authAgreementDownload?orderNo=HZBXJJ202206250167534344";
 //        String Url = "http://localhost:8180/guozhi/login.jsp?preappid=guozhi&preownerid=1234";
 
         System.out.println("参数orderNo的值是：" + getUrl(Url, "orderNo"));
@@ -25,11 +25,6 @@ public class UrlTest {
 
 
         System.out.println(finalUrl);
-
-
-        String srt = "||||";
-
-        System.out.println(srt.split("//|").length);
 
     }
 

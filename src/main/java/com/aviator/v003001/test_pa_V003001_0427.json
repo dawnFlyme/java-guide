@@ -1,0 +1,282 @@
+{
+  "pa001": {
+    "jindou_v2": {
+      "icdScore": "||80.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "pa002": {
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "1",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "pa003": {
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "1",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "96.6659"
+    }
+  },
+  "pa004": {
+    "jindou_v2": {
+      "icdScore": "||83.001/35.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "1",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "pa005": {
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/32.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "1",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "4",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "pa006": {
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/32.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "yikang_v2": null,
+    "tongdun": {
+      "socre1": 60
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "1",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 4,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 300
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "3",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  }
+}
+
+
+
+

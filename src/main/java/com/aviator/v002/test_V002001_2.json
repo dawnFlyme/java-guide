@@ -1,5 +1,5 @@
 {
-  "pa005": {
+  "ci005": {
     "tongdun": {
       "score1": 20
     },
@@ -9,9 +9,6 @@
     },
     "yibao": {
       "score1": 79.16
-    },
-    "yikang":  {
-      "score2": 79.16
     },
     "baihang_alpha": {
       "noClosedLendAcctCnt": 2,
@@ -38,7 +35,7 @@
       "bhGscore25": 300
     },
     "bairong_v2": {
-      "bfscoreintegrated": "0"
+      "bfscoreintegrated": "97.5"
     }
   }
 }

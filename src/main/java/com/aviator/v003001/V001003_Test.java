@@ -25,9 +25,9 @@ public class V001003_Test {
         Map<String, String> avFile = new HashMap<>();
 
         avFile.put("life", "life_v003001.av");
-//        avFile.put("ci","xys_ci_v002001.av");
-//        avFile.put("op","op_v002001.av");
-//        avFile.put("medex","xys_medex_v002001.av");
+//        avFile.put("ci","ci_v003001.av");
+//        avFile.put("pa","pa_v003001.av");
+//        avFile.put("medex","medex_v003001.av");
 
 
         String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v003001\\";
@@ -36,7 +36,7 @@ public class V001003_Test {
         AviatorInit.Init();
 
 
-        JSONObject json = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v003001\\test_life_V003001_2.json"), Charset.defaultCharset());
+        JSONObject json = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v003001\\test_life_V003001_0427.json"), Charset.defaultCharset());
 
 
         Set<String> keySet = json.keySet().stream().sorted().collect(Collectors.toCollection(LinkedHashSet::new));

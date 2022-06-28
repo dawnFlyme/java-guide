@@ -1,4 +1,4 @@
-package com.aes;
+package com.encrypt;
 
 import com.demo.UrlTest;
 import org.apache.commons.codec.digest.DigestUtils;

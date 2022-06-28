@@ -1,4 +1,4 @@
-package com.aes;
+package com.encrypt;
 
 import cn.hutool.core.codec.Base64Decoder;
 
@@ -6,7 +6,6 @@ import javax.xml.bind.DatatypeConverter;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
-import java.util.Base64;
 import java.util.Random;
 
 public class AesTest {

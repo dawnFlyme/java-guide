@@ -1,6 +1,8 @@
-package com.aes;
+package com.encrypt;
 
+import lombok.Data;
 import org.apache.commons.codec.binary.Base64;
+import org.apache.commons.codec.binary.Hex;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
@@ -37,6 +39,16 @@ public class AesUtils {
     }
 
 
+    public static String encryptHex(String content, String encryptKey) throws Exception {
+        SecretKeySpec keySpec = new SecretKeySpec(encryptKey.getBytes(StandardCharsets.UTF_8), KEY_ALGORITHM);
+        Cipher cipher = Cipher.getInstance(ALGORITHM_ECB);
+        cipher.init(Cipher.ENCRYPT_MODE, keySpec);
+        byte[] b = cipher.doFinal(content.getBytes(StandardCharsets.UTF_8));
+        // 采用HEX进行转码,避免出现中文乱码
+        return Hex.encodeHexString(b);
+    }
+
+
     /**
      * 加密
      *
@@ -64,6 +76,15 @@ public class AesUtils {
         return decrypt(ALGORITHM_ECB, encryptStr, decryptKey);
     }
 
+    public static String decryptHex(String encryptStr, String decryptKey) throws Exception {
+        Cipher cipher = Cipher.getInstance(ALGORITHM_ECB);
+        SecretKeySpec keySpec = new SecretKeySpec(decryptKey.getBytes(StandardCharsets.UTF_8), KEY_ALGORITHM);
+        cipher.init(Cipher.DECRYPT_MODE, keySpec);
+
+        byte[] encryptBytes = Hex.decodeHex(encryptStr);
+        byte[] decryptBytes = cipher.doFinal(encryptBytes);
+        return new String(decryptBytes, StandardCharsets.UTF_8);
+    }
 
     /**
      * 解密
@@ -109,13 +130,56 @@ public class AesUtils {
         // name=p6ekFAVyYrmW7RycipVP6A==,queryDate=2022-03-24,
         // secretKey=aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo,additionalProperties={}]'
 
+        //16位
         String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-        String content = "123";
+//        String aesKey = "mxdO5iSOedyhSBKJ";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "a24RE6K_6TbUvJRe";
+        String content = "https://ilis-uat.aegonthtf.com/images/httpsinterface.do?contno=f6c8527de64d84c4291865650e2af302d7eb3d4daafd26a8d423a6c34b3ca613&type=N271#";
+
+
 
         String encryptContent = encrypt(content, aesKey);
         System.out.println(encryptContent);
 
-        String decryptContent = decrypt("GLgBIfupWWPhWQZVG8lxDQxDIBk2WVqNsdwMXUujBeg=", aesKey);
-        System.out.println(decryptContent);
+        String decryptContent1 = decrypt("l2KIW7WaOjUG7qE1+UUk3A==", aesKey);
+        System.out.println(decryptContent1);
+
+
+//        List<AesModel> aesModels = ExcelUtil.getReader(new File("C:\\Users\\Administrator\\Desktop\\aes.xlsx"),1).readAll(AesModel.class);
+//
+//
+//        aesModels.forEach(aes -> {
+//            try {
+//                System.out.println(decrypt(aes.getIdAes(), aesKey));;
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        });
+//
+//        aesModels.forEach(aes -> {
+//            try {
+//                System.out.println(decrypt(aes.getNameAes(), aesKey));;
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        });
+//
+//        aesModels.forEach(aes -> {
+//            try {
+//                System.out.println(decrypt(aes.getPhoneAes(), aesKey));;
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        });
+
+    }
+
+
+    @Data
+    public static class AesModel{
+         private String idAes;
+         private String nameAes;
+         private String phoneAes;
     }
 }

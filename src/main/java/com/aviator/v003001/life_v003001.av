@@ -17,7 +17,7 @@ println(" start life_v003001 ... ");
 
 ###调整亿保分数
 let yb = -1.0;
-if (yibao != nil) {
+if (yibao != nil && yibao.score1 != nil) {
     yb = floor(yibao.score1/14) + 0.7797M;
     if (yb > 99.7797) {
         yb = 0.0 + 99.7797M;
@@ -81,7 +81,7 @@ fn icdSpecificJudge(icds,type){
      }
 
      if(type == 2){
-        return icdsLen > flagCount;
+        return (icdsLen > flagCount) && (flagCount > 0);
      }
 
      if(type == 3){
@@ -149,13 +149,13 @@ fn calcCostScore(icds,originalCostScore){
 
 ##计算fre评分
 fn calcFreScore(icds,originalFreScore){
+
    ## 如果icd三年数据中只有31或38开头的，fre评分=38
    if(icdSpecificJudge(icds,1)){
       return  38.0;
    }
    ##获取fre三年数据
    let freScoreThree = getFreScore(originalFreScore,3);
-
    ## 如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据>=4, 取值74，再加z
    if(icdSpecificJudge(icds,2) || icdSpecificJudge(icds,3)){
      if(freScoreThree >= 4){
@@ -166,7 +166,7 @@ fn calcFreScore(icds,originalFreScore){
    ##如果icd三年数据中有31或38开头的，但还包含其他开头的；或icd三年数据中没有31和38开头，但有其他开头的，fre三年数据=3, 且fre评分一年数据>=1，取值64
    let freScoreOne = getFreScore(originalFreScore,1);
    if(icdSpecificJudge(icds,2) || icdSpecificJudge(icds,3)){
-        if(freScoreThree == 4 && freScoreOne >= 1){
+        if(freScoreThree == 3 && freScoreOne >= 1){
            return  64.0;
         }
    }
@@ -270,7 +270,7 @@ let lt_frez = -1.0;
 if (lingtu != nil) {
     ##icd评分
    if(lingtu.hospitalIcdScore != nil){
-      let icds =  getIcdScore(lingtu.hospitalIcdScore); ;
+      let icds =  getIcdScore(lingtu.hospitalIcdScore);
       lt_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9993M) : -1.0;
 
       ###cost评分：
@@ -297,18 +297,18 @@ let ly_costy = -1.0;
 let ly_frez = -1.0;
 if (leyue != nil) {
     ##icd评分
-   if(leyue.icdScore != nil){
-       let icds =  getIcdScore(leyue.icdScore); ;
+   if(leyue.hospitalIcdScore != nil){
+       let icds =  getIcdScore(leyue.hospitalIcdScore);
        ly_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9991M) : -1.0;
 
        ###cost评分：
-       if(leyue.costScore != nil){
-         ly_costy = calcCostScore(icds,leyue.costScore) + 0.8891M;
+       if(leyue.hospitalCostScore != nil){
+         ly_costy = calcCostScore(icds,leyue.hospitalCostScore);
          ly_costy = ly_costy > 0 ?  (ly_costy + 0.8891M) : -1.0;
        }
        ###fre评分：
-       if(leyue.frequencyScore != nil){
-         ly_frez = calcFreScore(icds,leyue.frequencyScore);
+       if(leyue.hospitalFrequencyScore != nil){
+         ly_frez = calcFreScore(icds,leyue.hospitalFrequencyScore);
          ly_frez = ly_frez > 0 ?  (ly_frez + 0.8991M) : -1.0;
        }
    }
@@ -325,8 +325,8 @@ let qy_costy = -1.0;
 let qy_frez = -1.0;
 if (quyi != nil) {
     ##icd评分
-   if(leyue.hospitalIcdScore != nil){
-      let icds =  getIcdScore(quyi.hospitalIcdScore); ;
+   if(quyi.hospitalIcdScore != nil){
+      let icds =  getIcdScore(quyi.hospitalIcdScore);
       qy_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9992M) : -1.0;
 
       ###cost评分：
@@ -338,7 +338,7 @@ if (quyi != nil) {
       ###fre评分：
       if(quyi.hospitalFrequencyScore != nil){
          qy_frez = calcFreScore(icds,quyi.hospitalFrequencyScore);
-         qy_frez = qy_frez > 0 ?  (qy_frez + 0.8892M) : -1.0;
+         qy_frez = qy_frez > 0 ?  (qy_frez + 0.8992M) : -1.0;
       }
    }
 }
@@ -356,10 +356,10 @@ let br5 = -1.0;
 
 if (bairong_v2 != nil) {
     ##max(bfscoreintegrated-0,0)，向下取整，再加0.6659
-    ##min(bftl_id_m6_nbank_passnum*11,70)，向下取整，再加0.6659
-    ##min(bftl_id_m6_nbank_passorg*21,70)，向下取整，再加0.6659
-    ##min(bftl_cell_m6_nbank_passnum*11,70)，向下取整，再加0.6659
-    ##min(bftl_cell_m6_nbank_passorg*21,70)，向下取整，再加0.6659
+    ##min(bftl_id_m6_nbank_passnum*4,65)，向下取整，再加0.6659
+    ##min(bftl_id_m6_nbank_passorg*8,65)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passnum*4,65)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passorg*8,65)，向下取整，再加0.6659
     if(bairong_v2.bfscoreintegrated != nil){
            let br1_original = floor(decimal(bairong_v2.bfscoreintegrated)) + 0.6659M;
            br1 = br1_original - 0.0;
@@ -367,36 +367,36 @@ if (bairong_v2 != nil) {
 
     ##min(bftl_id_m6_nbank_passnum*10,65)，向下取整，再加0.6659
     if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
-          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 11) + 0.6659M;
+          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 4) + 0.6659M;
     }
 
     if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
-          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 21);
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 8) + 0.6659M;
     }
 
     if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
-           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*11) + 0.6659M;
+           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*4) + 0.6659M;
     }
 
 
     if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
-           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*21) + 0.6659M;
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*8) + 0.6659M;
     }
 
     if br1 < 96.0 {
        br1 = 0.0 + 0.6659M;
     }
-    if br2 > 70.0 {
-       br2 = 70.0 + 0.6659M;
+    if br2 > 65.0 {
+       br2 = 65.0 + 0.6659M;
     }
-    if br3 > 70.0 {
-       br3 = 70.0 + 0.6659M;
+    if br3 > 65.0 {
+       br3 = 65.0 + 0.6659M;
     }
-    if br4 > 70.0 {
-       br4 = 70.0 + 0.6659M;
+    if br4 > 65.0 {
+       br4 = 65.0 + 0.6659M;
     }
-    if br5 > 70.0 {
-       br5 = 70.0 + 0.6659M;
+    if br5 > 65.0 {
+       br5 = 65.0 + 0.6659M;
     }
 }
 println("br1 = " + br1);
@@ -425,8 +425,8 @@ let bha14 = -1.0;
   ##min(jrgsQueryCnt270 *9，0)，向下取整，再加0.6657
   ##min(queryOrgCnt270 *9，0)，向下取整，再加0.6657
   ##min(lendAcctCntHis*9，0)，向下取整，再加0.6657
-  ##min(lendAcctCnt180 *21，70)，向下取整，再加0.6657
-  ##min(lendOrgCnt180 *21，70)，向下取整，再加0.6657
+  ##min(lendAcctCnt180 *9，65)，向下取整，再加0.6657
+  ##min(lendOrgCnt180 *9，65)，向下取整，再加0.6657
   ##min(lendAvgAmt90*9，0)，向下取整，再加0.6657
   ##min(xdgsLendSumAmt1080 *9，0)，向下取整，再加0.6657
   ##min(jrgsLendSumAmt270 *9，0)，向下取整，再加0.6657
@@ -455,11 +455,11 @@ if (baihang_alpha != nil) {
     }
 
     if(baihang_alpha.lendAcctCnt180 != nil){
-         bha5 = floor(baihang_alpha.lendAcctCnt180 * 21)+ 0.6657M;
+         bha5 = floor(baihang_alpha.lendAcctCnt180 * 9)+ 0.6657M;
     }
 
     if(baihang_alpha.lendOrgCnt180 != nil){
-           bha6 = floor(baihang_alpha.lendOrgCnt180 * 21)+ 0.6657M;
+           bha6 = floor(baihang_alpha.lendOrgCnt180 * 9)+ 0.6657M;
     }
 
     if(baihang_alpha.lendAvgAmt90 != nil){
@@ -515,11 +515,11 @@ if (baihang_alpha != nil) {
     if bha4 >0.0{
        bha4 = 0.0 + 0.6657M;
     }
-    if bha5 > 70.0{
-       bha5 = 70.0 + 0.6657M;
+    if bha5 > 65.0{
+       bha5 = 65.0 + 0.6657M;
     }
-    if bha6 > 70.0{
-       bha6 = 70.0 + 0.6657M;
+    if bha6 > 65.0{
+       bha6 = 65.0 + 0.6657M;
     }
     if bha7 >0.0{
        bha7 = 0.0 + 0.6657M;
@@ -558,18 +558,18 @@ if (baihang_alpha != nil) {
 
 
 ###调整同盾分数
-  ##min(i_cnt_partner_v3_Loan_Bank_180day*10,75)，向下取整，再加0.6658
-  ##min(i_cnt_partner_v3_Loan_Bank_365day*10,75)，向下取整，再加0.6658
-  ##min(i_cnt_partner_v3_Loan_Imbank_180day*10,75)，向下取整，再加0.6658
-  ##min(i_cnt_partner_v3_Loan_Imbank_365day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_Bank_180day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_Bank_365day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_Imbank_180day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_Imbank_365day*10,75)，向下取整，再加0.6658
-  ##min(i_cnt_partner_v3_Loan_all_180day*10,75)，向下取整，再加0.6658
-  ##min(i_cnt_partner_v3_Loan_all_365day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_all_180day*10,75)，向下取整，再加0.6658
-  ##min(m_cnt_partner_v3_Loan_all_365day*10,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_Bank_180day*1,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_Bank_365day*1,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_Imbank_180day*1,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_Imbank_365day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_Bank_180day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_Bank_365day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_Imbank_180day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_Imbank_365day*1,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_all_180day*1,75)，向下取整，再加0.6658
+  ##min(i_cnt_partner_v3_Loan_all_365day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_all_180day*1,75)，向下取整，再加0.6658
+  ##min(m_cnt_partner_v3_Loan_all_365day*1,75)，向下取整，再加0.6658
 let td1 = -1.0;
 let td2 = -1.0;
 let td3 = -1.0;
@@ -585,52 +585,52 @@ let td12 = -1.0;
 
 if (tongdun_v2 != nil) {
      if(tongdun_v2.i_cnt_partner_v3_Loan_Bank_180day != nil){
-        td1 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_Bank_180day)*10) + 0.6658M;
+        td1 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_Bank_180day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.i_cnt_partner_v3_Loan_Bank_365day != nil){
-         td2 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_Bank_365day)*10) + 0.6658M;
+         td2 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_Bank_365day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.i_cnt_partner_v3_Loan_Imbank_180day != nil){
-         td3 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_Imbank_180day)*10) + 0.6658M;
+         td3 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_Imbank_180day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.i_cnt_partner_v3_Loan_Imbank_365day != nil){
-         td4 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_Imbank_365day)*10) + 0.6658M;
+         td4 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_Imbank_365day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.m_cnt_partner_v3_Loan_Bank_180day != nil){
-         td5 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_Bank_180day)*10) + 0.6658M;
+         td5 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_Bank_180day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.m_cnt_partner_v3_Loan_Bank_365day != nil){
-         td6 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_Bank_365day)*10) + 0.6658M;
+         td6 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_Bank_365day)*1) + 0.6658M;
      }
 
 
      if(tongdun_v2.m_cnt_partner_v3_Loan_Imbank_180day != nil){
-         td7 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_Imbank_180day)*10) + 0.6658M;
+         td7 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_Imbank_180day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.m_cnt_partner_v3_Loan_Imbank_365day != nil){
-         td8 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_Imbank_365day)*10) + 0.6658M;
+         td8 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_Imbank_365day)*1) + 0.6658M;
      }
 
     if(tongdun_v2.i_cnt_partner_v3_Loan_all_180day != nil){
-         td9 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_all_180day)*10) + 0.6658M;
+         td9 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_all_180day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.i_cnt_partner_v3_Loan_all_365day != nil){
-         td10 = floor(decimal(bairong_v2.i_cnt_partner_v3_Loan_all_365day)*10) + 0.6658M;
+         td10 = floor(decimal(tongdun_v2.i_cnt_partner_v3_Loan_all_365day)*1) + 0.6658M;
      }
 
      if(tongdun_v2.m_cnt_partner_v3_Loan_all_180day != nil){
-         td11 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_all_180day)*10) + 0.6658M;
+         td11 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_all_180day)*1) + 0.6658M;
      }
 
     if(tongdun_v2.m_cnt_partner_v3_Loan_all_365day != nil){
-         td12 = floor(decimal(bairong_v2.m_cnt_partner_v3_Loan_all_365day)*10) + 0.6658M;
+         td12 = floor(decimal(tongdun_v2.m_cnt_partner_v3_Loan_all_365day)*1) + 0.6658M;
      }
 
     if td1 > 75.0{

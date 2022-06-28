@@ -1,5 +1,7 @@
 package com.aviator.expression;
 
+import com.aviator.V003002.icdconvert.ClaimConvertFunction;
+import com.aviator.V003002.icdconvert.HospitalConvertFunction;
 import com.googlecode.aviator.AviatorEvaluator;
 
 public class AviatorInit {
@@ -23,6 +25,9 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new PlusFunction());
         AviatorEvaluator.addFunction(new MultiplyFunction());
         AviatorEvaluator.addFunction(new SubtractFunction());
+        AviatorEvaluator.addFunction(new IcdConvertFunction());
+        AviatorEvaluator.addFunction(new ClaimConvertFunction());
+        AviatorEvaluator.addFunction(new HospitalConvertFunction());
 //        AviatorEvaluator.addFunction(new PlusFunction());
 //        AviatorEvaluator.addFunction(new MapFunction());
     }

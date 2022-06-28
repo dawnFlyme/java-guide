@@ -1,0 +1,913 @@
+{
+  "life001": {
+    "lingtu": null,
+    "leyue": {
+      "outpatientIcdScore": "0|0|0|0|0",
+      "hospitalFrequencyScore": "0/1/1/1/1",
+      "outpatientHospitalScore": "",
+      "hospitalHospitalScore": "k7Ll920uD5x",
+      "outpatientCostScore": "0/0/0/0/0",
+      "hospitalCostScore": "0/61/61/61/61",
+      "hospitalIcdScore": "0|56.002/29|56.002/29|56.002/29|56.002/29",
+      "outpatientFrequencyScore": "0/0/0/0/0"
+    },
+    "quyi": null,
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "0",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0",
+      "device_index": "348"
+    },
+    "jindou_v2": null,
+    "haisheng_v2": null,
+    "baihang_alpha": {
+      "daysLatestApprvQuery": -1,
+      "queryCnt90": -1,
+      "apprvQueryCnt270": -1,
+      "xdgsQueryCnt90": -1,
+      "jrgsQueryCnt270": -1,
+      "queryOrgCnt270": -1,
+      "lendAcctCntHis": -1,
+      "lendAcctCnt180": -1,
+      "lendOrgCnt180": -1,
+      "qtjgLendAcctCntHis": -1,
+      "lendAvgAmt90": -1.0,
+      "xdgsLendSumAmt1080": -1.0,
+      "jrgsLendSumAmt270": -1.0,
+      "revolvLendAcctCntHis": -1,
+      "noClosedLendAcctCnt": -1,
+      "normLendSumAmt": -1.0,
+      "normLendSumBal": -1.0,
+      "paidLendGoodToBadCnt1080": -1,
+      "daysLatestOverdue30Lend": -1,
+      "bhGscore21": -1,
+      "bhGscore23": -1,
+      "bhGscore25": -1,
+      "apprvQueryCnt360": "-1",
+      "paidLendStatusCnt180": "-1",
+      "normLendBalAmtRatio": "-1",
+      "lendMinTerm270": "-1",
+      "apprvQueryRatio360": "-1",
+      "lendMinTerm90": "-1",
+      "daysLatestOverdueLend": "-1",
+      "paidLendSumRealPayAmt90": "-1",
+      "queryOrgCnt540": "-1",
+      "paidLendStatusCnt540": "-1",
+      "paidLendGoodToBadRatio1080": "-1",
+      "paidLendSumTargetPayAmt90": "-1",
+      "paidLendStatusCnt90": "-1",
+      "lendMaxTerm90": "-1",
+      "realRate10Cnt90": "-1",
+      "paidLendStatusCnt1080": "-1",
+      "paidLendMaxTargetPayAmt180": "-1",
+      "queryOrgTypeCnt720": "-1",
+      "paidLendAcctCnt90": "-1",
+      "paidLendSumBal90": "-1",
+      "idProvince": "-1",
+      "paidLendMaxBal90": "-1",
+      "jrgsQueryCnt540": "-1",
+      "queryCnt360": "-1",
+      "lendMinTerm30": "-1",
+      "lendAcctCnt180RatioNoClosed": "-1",
+      "gender": "-1",
+      "custSegment": "-1",
+      "xdgsQueryCnt540": "-1",
+      "noClosedLendMinRestTerm360": "-1",
+      "lendAvgTerm1080": "-1",
+      "queryOrgCnt360": "-1",
+      "realRate10CntRatio180": "-1",
+      "paidLendSumRatioMaxBal90": "-1",
+      "queryOrgCnt90": "-1",
+      "jrgsLendAcctCnt720": "-1",
+      "daysOldestOverdueOpenLend": "-1",
+      "paidLendDlq1AcctCnt90": "-1",
+      "paidLendRealPayCnt270": "-1",
+      "paidLendDlq1AccRatio90": "-1",
+      "paidLendStatusCnt270": "-1",
+      "daysOldestApprvQuery": "-1",
+      "paidLendRealRatioTargetAmt90": "-1",
+      "realRate10Cnt180": "-1",
+      "paidLendRealRatioStatus270": "-1",
+      "noClosedlendMaxRestTerm": "-1",
+      "lendAvgTerm90": "-1",
+      "paidLendDlq1SumBal90": "-1",
+      "realRate10CntRatio90": "-1",
+      "noClosedLendMaxRestTerm30": "-1",
+      "age": "-1"
+    },
+    "yibao": null,
+    "tongdun_v2": {
+      "m_cnt_partner_v3_Loan_all_365day": 0.0,
+      "i_cnt_partner_v3_Loan_Bank_180day": -999.0,
+      "i_cnt_partner_v3_Loan_Imbank_180day": -999.0,
+      "i_cnt_partner_v3_Loan_all_180day": -999.0,
+      "i_cnt_partner_v3_Loan_Imbank_365day": -999.0,
+      "i_cnt_partner_v3_Loan_Bank_365day": -999.0,
+      "i_cnt_partner_v3_Loan_Consumfin_180day": -999.0,
+      "i_cnt_partner_v3_Loan_all_365day": -999.0,
+      "m_cnt_partner_v3_Loan_GeConsum_365day": 0.0,
+      "i_cnt_partner_v3_Loan_Consumfin_365day": -999.0,
+      "i_cnt_partner_v3_Loan_GeConsum_180day": -999.0,
+      "m_cnt_partner_v3_Loan_Bank_365day": 0.0,
+      "m_cnt_partner_p3_cashloan_v3_Loan_all_180day": 0.0,
+      "i_cnt_partner_p3_cashloan_v3_Loan_all_365day": -999.0,
+      "m_cnt_partner_v3_Loan_LoanAssistPlat_180day": 0.0,
+      "i_cnt_partner_v3_Loan_LoanAssistPlat_180day": -999.0,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 0.0,
+      "m_cnt_partner_v3_Loan_LoanAssistPlat_365day": 0.0,
+      "i_cnt_partner_v3_Loan_GeConsum_365day": -999.0,
+      "m_cnt_partner_v3_Loan_Consumfin_180day": 0.0,
+      "m_cnt_partner_v3_Loan_Bank_180day": 0.0,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 0.0,
+      "m_cnt_partner_p3_cashloan_v3_Loan_all_365day": 0.0,
+      "m_cnt_partner_v3_Loan_GeConsum_180day": 0.0,
+      "i_cnt_partner_p3_cashloan_v3_Loan_all_180day": -999.0,
+      "m_cnt_partner_v3_Loan_Consumfin_365day": 0.0,
+      "m_cnt_partner_v3_Loan_all_180day": 0.0,
+      "i_cnt_partner_v3_Loan_LoanAssistPlat_365day": -999.0
+    },
+    "bairong_v2": {
+      "bfscoreintegrated": "0"
+    },
+    "yikang_v2": null
+  },
+  "life002": {
+    "yibao": {
+      "score1": 709.16
+    },
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/70.0/42.0/42.0",
+      "frequencyScore": "0/0/3/1/1"
+    },
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": null,
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life003": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/75.0/42.0/42.0",
+      "frequencyScore": "1/0/3/1/1"
+    },
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": null,
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life004": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/4/1/1"
+    },
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": null,
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life005": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": {
+      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
+      "costScore": "0.0/0.0/71.0/42.0/42.0",
+      "frequencyScore": "0/0/1/1/1"
+    },
+    "lingtu": null,
+    "leyue": null,
+    "quyi": null,
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life006": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": {
+      "hospitalIcdScore": "||43.001/88.001/21.002|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/1/1/1"
+    },
+    "leyue": null,
+    "quyi": null,
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "96.6659"
+    }
+  },
+  "life007": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||38.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/4/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life008": {
+    "yibao": {
+      "score1": 799.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||38.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/4/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life009": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||48.001/32.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/2/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 2,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life010": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||48.001/32.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/2/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 4,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 500
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life011": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||48.001/32.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/2/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 5,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 5,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 6,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 3,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 300
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life012": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||48.001/32.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/2/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 7,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 8,
+      "m_cnt_partner_v3_Loan_Bank_365day": 10,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "0",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 2,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 3,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 300
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  },
+  "life013": {
+    "yibao": {
+      "score1": 699.16
+    },
+    "jindou_v2": null,
+    "yikang_v2": null,
+    "lingtu": null,
+    "leyue": null,
+    "quyi": {
+      "hospitalIcdScore": "||48.001/32.001|53.001|53.001",
+      "hospitalCostScore": "0.0/0.0/71.0/42.0/42.0",
+      "hospitalFrequencyScore": "0/0/2/1/1"
+    },
+    "haisheng": null,
+    "tongdun": {
+      "i_cnt_partner_v3_Loan_all_180day": 1,
+      "i_cnt_partner_v3_Loan_all_365day": 1,
+      "m_cnt_partner_v3_Loan_all_180day": 1,
+      "m_cnt_partner_v3_Loan_all_365day": 1,
+      "i_cnt_partner_v3_Loan_Bank_180day": 2,
+      "i_cnt_partner_v3_Loan_Bank_365day": 1,
+      "m_cnt_partner_v3_Loan_Bank_180day": 5,
+      "m_cnt_partner_v3_Loan_Bank_365day": 0,
+      "i_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "i_cnt_partner_v3_Loan_Imbank_365day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_180day": 1,
+      "m_cnt_partner_v3_Loan_Imbank_365day": 1
+    },
+    "haina": {
+      "antifraud_01": "0",
+      "antifraud_02": "8",
+      "antifraud_03": "0",
+      "antifraud_04": "1",
+      "antifraud_05": "0",
+      "antifraud_06": "0",
+      "antifraud_07": "0",
+      "antifraud_08": "0",
+      "antifraud_09": "0",
+      "antifraud_10": "0"
+    },
+    "baihang_alpha": {
+      "xdgsQueryCnt90": 1,
+      "jrgsQueryCnt270": 4,
+      "queryOrgCnt270": 2,
+      "lendAcctCntHis": 2,
+      "lendAcctCnt180": 3,
+      "lendOrgCnt180": 2,
+      "lendAvgAmt90": 2,
+      "xdgsLendSumAmt1080": 2,
+      "jrgsLendSumAmt270": 1,
+      "revolvLendAcctCntHis": 1,
+      "paidLendGoodToBadCnt1080": 0,
+      "bhGscore23": 300,
+      "bhGscore21": 300,
+      "bhGscore25": 300
+    },
+    "bairong_v2": {
+      "bftl_id_m6_nbank_passnum": "1",
+      "bftl_id_m6_nbank_passorg": "2",
+      "bftl_cell_m6_nbank_passnum": "1",
+      "bftl_cell_m6_nbank_passorg": "1",
+      "bfscoreintegrated": "95.6659"
+    }
+  }
+}
+
+
+
+

@@ -42,7 +42,7 @@ fn  calcIcdFinalScore(icds){
     let score2 = -1;
     let flag1 = false;
     let intIcdSet = seq.set();
-    let scorelist1 = seq.set(99,98,97,96,95,92,91,90,89,88,87,86,85,84,83,81,79);
+    let scorelist1 = seq.set(99.0,98.0,97.0,96.0,95.0,92.0,91.0,90.0,89.0,88.0,87.0,86.0,85.0,84.0,83.0,81.0,79.0);
     for x in icds {
        if(x != nil && string.length(x) != 0){
           let intscore = floor(decimal(x));
@@ -82,7 +82,7 @@ let jd_icdx = -1.0;
 let jd = 0.0;
 if (jindou_v2 != nil && jindou_v2.icdScore != nil) {
    ##icd评分
-   let icds =  getIcdScore(jindou_v2.icdScore); ;
+   let icds =  getIcdScore(jindou_v2.icdScore);
    jd_icdx = calcIcdFinalScore(icds);
    jd_icdx = jd_icdx > 0 ?  (jd_icdx + 0.9996M) : -1.0;
 
@@ -110,10 +110,10 @@ let br5 = -1.0;
 
 if (bairong_v2 != nil) {
     ##max(bfscoreintegrated-0,0)，向下取整，再加0.6659
-    ##min(bftl_id_m6_nbank_passnum*13,78)，向下取整，再加0.6659
-    ##min(bftl_id_m6_nbank_passorg*23,78)，向下取整，再加0.6659
-    ##min(bftl_cell_m6_nbank_passnum*13,78)，向下取整，再加0.6659
-    ##min(bftl_cell_m6_nbank_passorg*23,78)，向下取整，再加0.6659
+    ##min(bftl_id_m6_nbank_passnum*5,78)，向下取整，再加0.6659
+    ##min(bftl_id_m6_nbank_passorg*10,78)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passnum*5,78)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passorg*10,78)，向下取整，再加0.6659
 
     if(bairong_v2.bfscoreintegrated != nil){
            let br1_original = floor(decimal(bairong_v2.bfscoreintegrated)) + 0.6659M;
@@ -122,20 +122,20 @@ if (bairong_v2 != nil) {
 
     ##min(bftl_id_m6_nbank_passnum*10,65)，向下取整，再加0.6659
     if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
-          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 13) + 0.6659M;
+          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 5) + 0.6659M;
     }
 
     if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
-          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 23);
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 10) + 0.6659M;
     }
 
     if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
-           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*13) + 0.6659M;
+           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*5) + 0.6659M;
     }
 
 
     if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
-           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*23) + 0.6659M;
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*10) + 0.6659M;
     }
 
     if br1 < 96.0 {
@@ -180,8 +180,8 @@ let bha14 = -1.0;
   ##min(jrgsQueryCnt270 *9，0)，向下取整，再加0.6657
   ##min(queryOrgCnt270 *9，0)，向下取整，再加0.6657
   ##min(lendAcctCntHis*9，0)，向下取整，再加0.6657
-  ##min(lendAcctCnt180 *23，78)，向下取整，再加0.6657
-  ##min(lendOrgCnt180 *23，78)，向下取整，再加0.6657
+  ##min(lendAcctCnt180 *12，78)，向下取整，再加0.6657
+  ##min(lendOrgCnt180 *12，78)，向下取整，再加0.6657
   ##min(lendAvgAmt90*9，0)，向下取整，再加0.6657
   ##min(xdgsLendSumAmt1080 *9，0)，向下取整，再加0.6657
   ##min(jrgsLendSumAmt270 *9，0)，向下取整，再加0.6657
@@ -210,11 +210,11 @@ if (baihang_alpha != nil) {
     }
 
     if(baihang_alpha.lendAcctCnt180 != nil){
-         bha5 = floor(baihang_alpha.lendAcctCnt180 * 23)+ 0.6657M;
+         bha5 = floor(baihang_alpha.lendAcctCnt180 * 12)+ 0.6657M;
     }
 
     if(baihang_alpha.lendOrgCnt180 != nil){
-           bha6 = floor(baihang_alpha.lendOrgCnt180 * 23)+ 0.6657M;
+           bha6 = floor(baihang_alpha.lendOrgCnt180 * 12)+ 0.6657M;
     }
 
     if(baihang_alpha.lendAvgAmt90 != nil){
@@ -314,7 +314,7 @@ if (baihang_alpha != nil) {
 
 ###调整同盾V1分数
 let td = -1.0;
-if (tongdun != nil) {
+if (tongdun != nil && tongdun.score1 != nil) {
     td = floor(tongdun.score1 - 30) + 0.4458M ;
     if (td < 0.0) {
        td = 0.0 + 0.4458M;
@@ -341,7 +341,7 @@ let hn10 = -1.0;
 ##max(antifraud_02*10, 0)，向下取整，再加0.4455
 ##max(antifraud_03*10, 0)，向下取整，再加0.4455
 ##max(antifraud_04*10, 0)，向下取整，再加0.4455
-##max(antifraud_05*70, 0)，向下取整，再加0.4455
+##max(antifraud_05*10, 0)，向下取整，再加0.4455
 ##max(antifraud_06*10, 0)，向下取整，再加0.4455
 ##max(antifraud_07*10, 0)，向下取整，再加0.4455
 ##max(antifraud_08*10, 0)，向下取整，再加0.4455
@@ -377,7 +377,7 @@ if(haina != nil){
       }
 
       if(haina.antifraud_05 != nil){
-         hn5 = floor(decimal(haina.antifraud_05)*70) + 0.4455M;
+         hn5 = floor(decimal(haina.antifraud_05)*10) + 0.4455M;
          if(hn5 <= 0.0){
             hn5 = 0.0 + 0.4455M;
          }

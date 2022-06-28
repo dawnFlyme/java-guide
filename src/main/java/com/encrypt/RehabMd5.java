@@ -1,12 +1,8 @@
-package com.aes;
+package com.encrypt;
 
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import com.demo.UrlTest;
-import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.lang3.StringUtils;
-
-import java.util.Locale;
 
 public class RehabMd5 {
     public static void main(String[] args) {

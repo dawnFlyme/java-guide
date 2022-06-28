@@ -11,9 +11,9 @@ public class NanoIdTest {
         String id = NanoIdUtils.randomNanoId(); // "ku-qLNv1wDmIS5_EcT3j7"
 
 
-
-
-        System.out.println(UUID.randomUUID().toString());
+        for (int i = 0; i < 10; i++) {
+            System.out.println(NanoIdUtils.randomNanoId(NanoIdUtils.DEFAULT_NUMBER_GENERATOR,NanoIdUtils.DEFAULT_ALPHABET,16));
+        }
 
     }
 

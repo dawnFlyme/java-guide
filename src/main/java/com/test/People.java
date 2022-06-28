@@ -17,7 +17,7 @@ public class People {
     private String phoneMd5 = "3321e36178307fedc6caf77186efbf06";
     private String timestamp = "20250101";
     private String insureProvince = "51";
-    private String insureCity = "51";
+    private String insureCity;
     private String sex = "1";
     private String birthday = "2000/01/01";
     private String queryTime;

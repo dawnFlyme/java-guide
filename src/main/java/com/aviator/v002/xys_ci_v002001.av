@@ -50,13 +50,13 @@ if (yikang != nil) {
     yk2_original = yikang.score2;
     yk2 = floor(yk2_original) + 0.9998M;
     if (yk2 < 80.0) {
-        yk2 = 0.0 + 0.8898M;
+        yk2 = 0.0 + 0.9998M;
     }
 }
 println("yk1 = " + yk1);
 println("yk2 = " + yk2);
 
-###调整百融-行为分数
+###调整百融-行为分数 max(if(bfscoreintegrated=96.5 or 97.5,0,bfscoreintegrated),0)
 let br1 = -1.0;
 let br2 = -1.0;
 let br3 = -1.0;
@@ -67,7 +67,13 @@ let br7 = -1.0;
 
 if (bairong_v2 != nil) {
     if(bairong_v2.bfscoreintegrated != nil){
-           let br1_original = floor(decimal(bairong_v2.bfscoreintegrated)) + 0.6659M;
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+           if(brScore == 96.5 || brScore ==  97.5){
+               println("brScore:"+brScore);
+               brScore = 0;
+           }
+
+           let br1_original = floor(brScore) + 0.6659M;
            br1 = br1_original - 0.0;
     }
 
@@ -92,7 +98,7 @@ if (bairong_v2 != nil) {
            br6 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)) + 0.6659M;
     }
 
-    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+    if(bairong_v2.bftl_cell_m6_nbank_passlendamt != nil){
            br7 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passlendamt)) + 0.6659M;
     }
 

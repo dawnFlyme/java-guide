@@ -1,13 +1,14 @@
 package com.test;
 
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.crypto.digest.MD5;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import com.aes.AesCBCUtils;
-import com.aes.AesUtils;
+import com.encrypt.AesUtils;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ import java.util.List;
 
 public class Test {
     public static void main(String[] args) {
+
         try {
             generatedigest();
         } catch (Exception e) {
@@ -30,8 +32,8 @@ public class Test {
         JSONArray params = new JSONArray();
 
 
-
-
+//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+//        String aesKey = "a24RE6K_6TbUvJRe";
         String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         String iv = "lN3M+mN5iFg4yAg=";
 
@@ -44,8 +46,8 @@ public class Test {
 
 //        peopleList.add(People.builder().setName("熊影").setIdCard("522422199503216845")
 //                .setIdCard(MD5.create().digestHex("522422199503216845")).setNameMd5(MD5.create().digestHex("熊影")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("34").setSex("0"));
-//
-//
+
+
 //        peopleList.add(People.builder().setName("王河南").setIdCard("440303199003072631")
 //                .setIdMd5(MD5.create().digestHex("440303199003072631")).setNameMd5(MD5.create().digestHex("王河南")).setPhoneMd5("5b7020562a2da1ae28a0e3c7c7a8d44e").setBirthday("1991/01/01").setInsureProvince("41").setSex("0"));
 //
@@ -63,33 +65,32 @@ public class Test {
 //        peopleList.add(People.builder().setIdMd5("1b0b0dbf7650414b7117fcaadce9ddad").setNameMd5("36c942351ec9cc3ad124e288a5c9cf0b").setPhoneMd5("36c942351ec9cc3ad124e288a5c9cf0b").setBirthday("1992/08/25").setInsureProvince("41").setSex("0"));
 //
 
-        
+
         peopleList.add(People.builder().name("张晓飞").idCard("413026199503180933").phone("15201243425")
                 .idMd5(MD5.create().digestHex("413026199503180933")).nameMd5(MD5.create().digestHex("张晓飞")).phoneMd5(MD5.create().digestHex("15201243425"))
                 .birthday("1995/03/18").insureProvince("41").sex("1").build());
 
 
-        peopleList.add(People.builder().name("周媛媛").idCard("211224198103052603").phone("15201243425")
-                .idMd5(MD5.create().digestHex("211224198103052603")).nameMd5(MD5.create().digestHex("周媛媛")).phoneMd5(MD5.create().digestHex("15201243425"))
-                .birthday("1995/03/18").insureProvince("21").insureCity("2101").sex("1").build());
+        peopleList.add(People.builder().name("杜兰柯").idCard("412822198706103471").phone("15201348597")
+                .idMd5(MD5.create().digestHex("412822198706103471")).nameMd5(MD5.create().digestHex("杜兰柯")).phoneMd5(MD5.create().digestHex("15201348597"))
+                .birthday("1987/06/10").insureProvince("41").sex("1").build());
 
 
-        peopleList.add(People.builder().name("陈和绸").idCard("35900119750819304X").phone("15201243425")
-                .idMd5(MD5.create().digestHex("35900119750819304X")).nameMd5(MD5.create().digestHex("陈和绸")).phoneMd5(MD5.create().digestHex("15201243425"))
-                .birthday("1995/03/18").insureProvince("35").sex("1").build());
-
-
-
-
-        Company company =CompanyData.buildCompany("bee", "test","L003001");
+//        Company company =CompanyData.buildCompany("lecheng", "test","PA003001");
+//        Company company =CompanyData.buildCompany("hengqin", "prod","CI003001");
+//        Company company =CompanyData.buildCompany("xinmei", "test","L003001");
+//        Company company =CompanyData.buildCompany("tongfang", "prod","L003001");
+//        Company company =CompanyData.buildCompany("changcheng", "test","PA003002");
+//        Company company =CompanyData.buildCompany("guangfa", "test","PA002001");
 //        Company company =CompanyData.buildCompany("aixin", "prod","L002001");
-//        Company company =CompanyData.buildCompany("hasl", "prod","CI002001");
+        Company company =CompanyData.buildCompany("guolian", "prod","L002001");
 
 
-        String Url =  CompanyData.getUrl(company,"dev");
+        String Url =  CompanyData.getUrl(company,"prod");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
-//            jsonObject.putOpt("authorAgreementFile", file);
+
+//            jsonObject.putOpt("idMd5", "f8506153e5b377ed223e5b262c751c4e");
             jsonObject.putOpt("idMd5", people.getIdMd5());
             jsonObject.putOpt("phoneMd5", people.getPhoneMd5());
             jsonObject.putOpt("nameMd5", people.getNameMd5());
@@ -98,6 +99,8 @@ public class Test {
             try {
                 jsonObject.putOpt("idAes", AesUtils.encrypt(people.getIdCard(),aesKey));
                 jsonObject.putOpt("nameAes", AesUtils.encrypt(people.getName(),aesKey));
+                jsonObject.putOpt("phoneAes", AesUtils.encrypt(people.getPhone(),aesKey));
+//                jsonObject.putOpt("aesVersion", "v1");
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -114,7 +117,7 @@ public class Test {
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
             jsonObject.putOpt("insureCity", people.getInsureCity());
             jsonObject.putOpt("queryTime", people.getQueryTime());
-            jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
+//            jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
 
             StringBuilder stringBuilder = new StringBuilder();
             Object[] arr = jsonObject.keySet().toArray();
