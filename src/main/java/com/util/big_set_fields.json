@@ -1,0 +1,2200 @@
+[
+  {
+    "firstCategory": "健康告知书",
+    "secondCategory": "健康告知书",
+    "indicator": "病史",
+    "normDictKey": "",
+    "xClass": ""
+  },
+  {
+    "firstCategory": "健康告知书",
+    "secondCategory": "健康告知书",
+    "indicator": "家族史",
+    "normDictKey": "",
+    "xClass": ""
+  },
+  {
+    "firstCategory": "健康告知书",
+    "secondCategory": "健康告知书",
+    "indicator": "过去体检有哪些异常",
+    "normDictKey": "",
+    "xClass": ""
+  },
+  {
+    "firstCategory": "功能项目",
+    "secondCategory": "功能项目",
+    "indicator": "体检日期",
+    "normDictKey": "",
+    "xClass": ""
+  },
+  {
+    "firstCategory": "基本信息",
+    "secondCategory": "基本信息",
+    "indicator": "性别",
+    "normDictKey": "gender",
+    "xClass": "PolicyInfo"
+  },
+  {
+    "firstCategory": "基本信息",
+    "secondCategory": "基本信息",
+    "indicator": "年龄",
+    "normDictKey": "age",
+    "xClass": "PolicyInfo"
+  },
+  {
+    "firstCategory": "基本信息",
+    "secondCategory": "基本信息",
+    "indicator": "职业",
+    "normDictKey": "",
+    "xClass": "PolicyInfo"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "肺功能检查",
+    "indicator": "肺功能",
+    "normDictKey": "lung_function",
+    "xClass": "LungFunction"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "骨密度检查",
+    "indicator": "骨密度",
+    "normDictKey": "bone_density",
+    "xClass": "BoneDensity"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "心室率",
+    "normDictKey": "HeartRate",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "心电图",
+    "normDictKey": "EKG_index",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "P-R间期",
+    "normDictKey": "P_R_interval",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "QRS时间",
+    "normDictKey": "QRS_duration",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "Q-T间期",
+    "normDictKey": "Q_T_interval",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "QTC间期",
+    "normDictKey": "QTC_interval",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "P电轴",
+    "normDictKey": "P_axis",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "QRS电轴",
+    "normDictKey": "QRS_axis",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "T电轴",
+    "normDictKey": "T_axis",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "SV1",
+    "normDictKey": "SV1",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "RV5",
+    "normDictKey": "RV5",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "其他医技检查",
+    "secondCategory": "心电图",
+    "indicator": "心电图结论",
+    "normDictKey": "EKG_conclusion",
+    "xClass": "EKG"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "总胆固醇",
+    "normDictKey": "totalchl",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "甘油三酯",
+    "normDictKey": "trigly",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "低密度脂蛋白胆固醇",
+    "normDictKey": "ldl",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "高密度脂蛋白胆固醇",
+    "normDictKey": "hdl",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "载脂蛋白A1",
+    "normDictKey": "ApoA1",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "载脂蛋白B",
+    "normDictKey": "ApoB",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "ApoA1/apoB",
+    "normDictKey": "ApoA1ApoBRatio",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血脂",
+    "indicator": "脂蛋白(a)",
+    "normDictKey": "Lpa",
+    "xClass": "BloodLipid"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血粘度1",
+    "normDictKey": "WBV1",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血粘度5",
+    "normDictKey": "WBV5",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血粘度50",
+    "normDictKey": "WBV50",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血粘度高切(全切变率150)",
+    "normDictKey": "HWBV150",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "血浆粘度",
+    "normDictKey": "PV",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "血沉",
+    "normDictKey": "ESR",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "压积",
+    "normDictKey": "HCT",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血高切相对指数",
+    "normDictKey": "HSWBRI",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血低切相对指数",
+    "normDictKey": "LSWBRI",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "血沉方程K值",
+    "normDictKey": "Kvalue_ESR",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "红细胞聚集指数",
+    "normDictKey": "EAI",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血低切还原粘度",
+    "normDictKey": "WBRVLS",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "全血高切还原粘度",
+    "normDictKey": "WBRVHS",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "红细胞刚性指数",
+    "normDictKey": "RBC_rigindex ",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血粘度检测",
+    "indicator": "红细胞变形指数",
+    "normDictKey": "RBC_defindex",
+    "xClass": "BloodViscosity"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血糖",
+    "indicator": "空腹血糖",
+    "normDictKey": "fastglucose",
+    "xClass": "BloodSugar"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血糖",
+    "indicator": "糖化血红蛋白",
+    "normDictKey": "hba1c",
+    "xClass": "BloodSugar"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血糖",
+    "indicator": "胰岛素",
+    "normDictKey": "insulin",
+    "xClass": "BloodSugar"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血糖",
+    "indicator": "C-肽",
+    "normDictKey": "cpeptied",
+    "xClass": "BloodSugar"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "甲型肝炎病毒抗体-IgM",
+    "normDictKey": "Anti_HAV_IgM",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "乙肝病毒表面抗原",
+    "normDictKey": "HBsAg",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "乙肝病毒表面抗体",
+    "normDictKey": "HBsAb",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "乙肝病毒e抗原",
+    "normDictKey": "HBeAg",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "乙肝病毒e抗体",
+    "normDictKey": "HBeAb",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "乙肝病毒核心抗体",
+    "normDictKey": "HBcAb",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "丙型肝炎病毒抗体",
+    "normDictKey": "Anti_HCV",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "丙肝标志物",
+    "normDictKey": "HCV",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "艾滋病抗体",
+    "normDictKey": "Anti_HIV",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "梅毒螺旋体抗体初筛",
+    "normDictKey": "Anti_TP",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "梅毒非特异性血清学试验TRUST",
+    "normDictKey": "Anti_TP_TRUST",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "梅毒标志物TP(初筛)",
+    "normDictKey": "TP",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "EB病毒抗-VCAIgA",
+    "normDictKey": "VCA_IgA",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "胃蛋白酶原I",
+    "normDictKey": "Pepsinogen_I",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "胃蛋白酶原I、II比值（PGR）",
+    "normDictKey": "PGR",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "特殊病原体及抗体检测",
+    "indicator": "胃蛋白酶原II(T-12)",
+    "normDictKey": "Pepsinogen_II",
+    "xClass": "AntibodySpecial"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肾功能",
+    "indicator": "尿素氮",
+    "normDictKey": "Urea",
+    "xClass": "RenalFunctioin"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肾功能",
+    "indicator": "肌酐",
+    "normDictKey": "Cr",
+    "xClass": "RenalFunctioin"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肾功能",
+    "indicator": "尿酸",
+    "normDictKey": "UA",
+    "xClass": "RenalFunctioin"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿比重",
+    "normDictKey": "SG",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿酸碱度",
+    "normDictKey": "U_PH",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿白细胞",
+    "normDictKey": "U_WBC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿镜检白细胞",
+    "normDictKey": "U_MirWBC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿白细胞计数",
+    "normDictKey": "U_CntWBC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿镜检红细胞",
+    "normDictKey": "U_MirRBC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿隐血",
+    "normDictKey": "ERY",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿蛋白质定性",
+    "normDictKey": "PRO",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿糖定性",
+    "normDictKey": "GLU",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿酮体定性",
+    "normDictKey": "KET",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿胆原",
+    "normDictKey": "UBG",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿胆红素",
+    "normDictKey": "BIL",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "尿亚硝酸盐",
+    "normDictKey": "NIT",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "结晶",
+    "normDictKey": "crystaluria",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "磷状上皮细胞",
+    "normDictKey": "SCC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "镜检细颗粒管型(JJGX)",
+    "normDictKey": "JJGX",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "镜检粗颗粒管型(JJGC)",
+    "normDictKey": "JJGC",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "尿常规",
+    "indicator": "管型",
+    "normDictKey": "cylinderuria",
+    "xClass": "UrineRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "三碘甲状腺原氨酸",
+    "normDictKey": "T3",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "总三碘甲状腺原氨酸",
+    "normDictKey": "T3",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "游离三碘甲状原氨酸",
+    "normDictKey": "FT3",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "甲状腺素",
+    "normDictKey": "T4",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "总甲状腺素",
+    "normDictKey": "T4",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "游离甲状腺素",
+    "normDictKey": "FT4",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "甲状腺功能检测",
+    "indicator": "促甲状腺激素",
+    "normDictKey": "TSH",
+    "xClass": "ThyroidLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "丙氨酸氨基转移酶",
+    "normDictKey": "ALAT",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "天门冬氨酸氨基转移酶",
+    "normDictKey": "ASAT",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "γ-谷氨酰转移酶",
+    "normDictKey": "GGT",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "碱性磷酸酶",
+    "normDictKey": "ALP",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "胆碱酯酶",
+    "normDictKey": "CHE",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "总胆红素",
+    "normDictKey": "TBIL",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "直接胆红素",
+    "normDictKey": "DBIL",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "间接胆红素",
+    "normDictKey": "IBIL",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "总蛋白",
+    "normDictKey": "TP",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "白蛋白",
+    "normDictKey": "ALB",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "球蛋白",
+    "normDictKey": "GLB",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "血清白/球比值",
+    "normDictKey": "SWSRatio",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "腺苷脱氨酶测定",
+    "normDictKey": "ADA",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "乳酸脱氢酶",
+    "normDictKey": "LDH",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "羟丁酸脱氢酶",
+    "normDictKey": "HBDH",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "磷酸肌酸激酶同工酶",
+    "normDictKey": "CKMB",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肝功能",
+    "indicator": "磷酸肌酸激酶",
+    "normDictKey": "CK",
+    "xClass": "LiverLab"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "动脉粥样硬化指数",
+    "indicator": "动脉粥样硬化指数",
+    "normDictKey": "atherogenic_index",
+    "xClass": "Atherogenic"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "便常规",
+    "indicator": "粪便颜色形状",
+    "normDictKey": "stoolcolorform",
+    "xClass": "StoolRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "便常规",
+    "indicator": "镜检白细胞",
+    "normDictKey": "stoolMirWBC",
+    "xClass": "StoolRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "便常规",
+    "indicator": "虫卵",
+    "normDictKey": "stoolegg",
+    "xClass": "StoolRoutine"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "白细胞计数",
+    "normDictKey": "WBC",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "红细胞计数",
+    "normDictKey": "RBC",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "血红蛋白",
+    "normDictKey": "HGB",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "红细胞压积",
+    "normDictKey": "HCT",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "平均红细胞体积",
+    "normDictKey": "MCV",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "平均红细胞血红蛋白含量",
+    "normDictKey": "MCH",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "平均红细胞血红蛋白浓度",
+    "normDictKey": "MCHC",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "红细胞分布宽度-变异系数",
+    "normDictKey": "RDW_CV",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "红细胞分布宽度-标准差",
+    "normDictKey": "RDW_SD",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "血小板计数",
+    "normDictKey": "PLT",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "平均血小板体积",
+    "normDictKey": "MPV",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "血小板分布宽度",
+    "normDictKey": "PWD",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "血小板压积",
+    "normDictKey": "PCT",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "淋巴细胞百分比",
+    "normDictKey": "LYM",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "淋巴细胞绝对值",
+    "normDictKey": "LYM_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "中性粒细胞百分比",
+    "normDictKey": "GRA",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "中性粒细胞绝对值",
+    "normDictKey": "GRA_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "嗜酸性粒细胞比例",
+    "normDictKey": "EO",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "嗜酸性粒细绝对值",
+    "normDictKey": "EO_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "嗜碱性粒细胞数目",
+    "normDictKey": "BASO_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "嗜碱性粒细胞比率",
+    "normDictKey": "BASO",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "单核细胞值",
+    "normDictKey": "MONO_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "单核细胞比率",
+    "normDictKey": "MONO",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "中间细胞绝对值",
+    "normDictKey": "MXD_n",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "中间细胞百分比",
+    "normDictKey": "MXD",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "大血小板细胞比率",
+    "normDictKey": "P_LCR",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "血常规",
+    "indicator": "ABO血型",
+    "normDictKey": "abo_blood_group",
+    "xClass": "BloodNormal"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "甲胎蛋白",
+    "normDictKey": "AFP",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "癌胚抗原",
+    "normDictKey": "CEA",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "总前列腺特异性抗原",
+    "normDictKey": "T_PSA",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "游离前列腺特异性抗原",
+    "normDictKey": "F_PSA",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "F-PSA/T-PSA",
+    "normDictKey": "FdivT_PSA",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原19-9",
+    "normDictKey": "CA19_9",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原242",
+    "normDictKey": "CA242",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "神经元特异性烯醇化酶",
+    "normDictKey": "NSE",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "细胞角蛋白",
+    "normDictKey": "CK",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原724",
+    "normDictKey": "CA72_4",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原15-3",
+    "normDictKey": "CA15_3",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原125",
+    "normDictKey": "CA125",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "糖类抗原50",
+    "normDictKey": "CA50",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "肿瘤特异性生长因子",
+    "normDictKey": "TSGF",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "实验室检查",
+    "secondCategory": "肿瘤标志物",
+    "indicator": "铁蛋白",
+    "normDictKey": "Ferritin",
+    "xClass": "CancerTag"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "身高",
+    "normDictKey": "height",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "体重",
+    "normDictKey": "weight",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "体重指数",
+    "normDictKey": "bmi",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "腰围",
+    "normDictKey": "waist",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "臀围",
+    "normDictKey": "hip",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "腰臀比",
+    "normDictKey": "waisthipratio",
+    "xClass": "Build"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "收缩压",
+    "normDictKey": "sbp",
+    "xClass": "BloodPressure"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "舒张压",
+    "normDictKey": "dbp",
+    "xClass": "BloodPressure"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "一般检查",
+    "indicator": "面容与表情",
+    "normDictKey": "",
+    "xClass": ""
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "裸眼视力（左眼）",
+    "normDictKey": "nakedvision_l",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "裸眼视力（右眼）",
+    "normDictKey": "nakedvision_r",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "矫正视力（左眼）",
+    "normDictKey": "correctedvision_l",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "矫正视力（右眼）",
+    "normDictKey": "correctedvision_r",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "辨色力",
+    "normDictKey": "colorvision",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "外眼",
+    "normDictKey": "extraocular ",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "瞳孔",
+    "normDictKey": "pupil",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "裂隙灯检查",
+    "normDictKey": "slit_lamp",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "眼底镜检查",
+    "normDictKey": "funduscopy",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "左眼眼压",
+    "normDictKey": "IOP_l",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "右眼眼压",
+    "normDictKey": "IOP_r",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "眼球",
+    "normDictKey": "eyeball",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "眼睑",
+    "normDictKey": "eyelid",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "泪器",
+    "normDictKey": "lacrimal_apparatus",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "晶状体",
+    "normDictKey": "lentil",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "结膜",
+    "normDictKey": "conjunctiva",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "角膜",
+    "normDictKey": "conea",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "虹膜",
+    "normDictKey": "iris",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "巩膜",
+    "normDictKey": "sclera",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "杯盘比",
+    "normDictKey": "cup_disc",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "前房",
+    "normDictKey": "anterior_chamber",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "玻璃体",
+    "normDictKey": "vitreum",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "眼科",
+    "indicator": "其他眼病",
+    "normDictKey": "eyeOTS",
+    "xClass": "Ophthalmology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "皮肤粘膜",
+    "normDictKey": "mcls",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "浅表淋巴结",
+    "normDictKey": "sup_lym_node",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "皮疹",
+    "normDictKey": "rash",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "体表肿瘤与肿块",
+    "normDictKey": "mass",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "水肿",
+    "normDictKey": "dropsy",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "疤痕部位",
+    "normDictKey": "scar",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "溃疡部位",
+    "normDictKey": "ulcer",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "糜烂部位",
+    "normDictKey": "erosion",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "甲状腺",
+    "normDictKey": "thyroid",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "脊柱",
+    "normDictKey": "spine",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "四肢与关节",
+    "normDictKey": "limb_joints",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "四肢",
+    "normDictKey": "limb",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "疝",
+    "normDictKey": "hernia",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "肛诊",
+    "normDictKey": "rectal",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "外生殖器（男性）",
+    "normDictKey": "genital",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "泌尿生殖系统",
+    "normDictKey": "urogenital",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "前列腺",
+    "normDictKey": "prostate",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "乳腺",
+    "normDictKey": "mammae",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "乳房（左）",
+    "normDictKey": "l_breast",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "乳房（右）",
+    "normDictKey": "r_breast",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "外周血管",
+    "normDictKey": "per_vascular",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "外科其它",
+    "normDictKey": "other_surgery",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "外科",
+    "indicator": "既往史及手术史",
+    "normDictKey": "surgery_hist",
+    "xClass": "Surgical"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "病史",
+    "normDictKey": "medical_hist",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "家族史",
+    "normDictKey": "family_hist",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肺部其他",
+    "normDictKey": "lungOTS",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心脏其他",
+    "normDictKey": "heartOTS",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "发育及营养状况",
+    "normDictKey": "nutr_growth",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心率",
+    "normDictKey": "heartrate",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心律",
+    "normDictKey": "heartrhythm",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心音",
+    "normDictKey": "heartsounds",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心脏杂音",
+    "normDictKey": "heartmurmur",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "心界",
+    "normDictKey": "heartlimit",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "胸廓",
+    "normDictKey": "chestcage",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肺部检查",
+    "normDictKey": "pfts",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "呼吸系统",
+    "normDictKey": "breathsys",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肺啰音",
+    "normDictKey": "lungrales",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肺部听诊",
+    "normDictKey": "lungauscultating",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肝胆触诊",
+    "normDictKey": "liverpalpation",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肝大小",
+    "normDictKey": "liversize",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肝脏质地",
+    "normDictKey": "liverfabric",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肝脏压痛",
+    "normDictKey": "livertenderness",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "胆囊",
+    "normDictKey": "gall",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "脾脏触诊",
+    "normDictKey": "spleenpaipation",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "脾大小",
+    "normDictKey": "spleensize",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "脾脏质地",
+    "normDictKey": "spleenfabric",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "脾脏压痛",
+    "normDictKey": "spleentenderness",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "肾脏叩诊",
+    "normDictKey": "kidneypercussion",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "腹壁",
+    "normDictKey": "abdomen",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "腹部",
+    "normDictKey": "belly",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "神经反射：膝反射",
+    "normDictKey": "kneejerk",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "病理反射",
+    "normDictKey": "pathologicreflex",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "内科",
+    "indicator": "内科其它",
+    "normDictKey": "medicalOTS",
+    "xClass": "Physician"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "唇",
+    "normDictKey": "lip",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙齿",
+    "normDictKey": "tooth",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙列",
+    "normDictKey": "dentition",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙周",
+    "normDictKey": "periodontal",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙缺失",
+    "normDictKey": "missingteeth",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙龈",
+    "normDictKey": "gums",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "龋齿",
+    "normDictKey": "caries",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "舌",
+    "normDictKey": "tongue",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "腭",
+    "normDictKey": "palate",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "口腔腺体",
+    "normDictKey": "oralglands",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "口腔粘膜",
+    "normDictKey": "oralmucosa",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "腮腺",
+    "normDictKey": "parotidgland",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "颞下颌关节",
+    "normDictKey": "temporomandibularjoint",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "口腔科其它",
+    "normDictKey": "dentalother",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "颌面部",
+    "normDictKey": "maxillofacial",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "口腔科",
+    "indicator": "牙齿松动",
+    "normDictKey": "looseteeth",
+    "xClass": "Stomatology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "宫颈TCT",
+    "indicator": "宫颈TCT",
+    "normDictKey": "TCT",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "宫颈TCT",
+    "indicator": "DNA倍体分析",
+    "normDictKey": "DNA_ploidy_analysis",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "手术史",
+    "normDictKey": "OP_hist",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "孕产史",
+    "normDictKey": "birth_hist",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "月经史",
+    "normDictKey": "menstrual_hist",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "外阴",
+    "normDictKey": "vulvar",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "阴道",
+    "normDictKey": "vaginal",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "宫颈",
+    "normDictKey": "cervical",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "子宫",
+    "normDictKey": "womb",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "附件",
+    "normDictKey": "annex",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "阴道分泌物外观",
+    "normDictKey": "vag_fluid",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "线索细胞（白带）",
+    "normDictKey": "clue_cell",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "杂菌（白带）",
+    "normDictKey": "germs",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "阴道杆菌（白带）",
+    "normDictKey": "leu_vag",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "白细胞（白带）",
+    "normDictKey": "leu_WBC",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "红细胞（白带）",
+    "normDictKey": "leu_RBC",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "上皮细胞（白带）",
+    "normDictKey": "leu_epi_cell",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "过氧化氢（白带）",
+    "normDictKey": "H2O2",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "β-葡萄糖醛酸酶（白带）",
+    "normDictKey": "leu_b_glu",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "唾液酸苷酶（白带）",
+    "normDictKey": "leu_neu",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "妇科",
+    "indicator": "乙酰氨基葡萄糖苷酶（白带）",
+    "normDictKey": "leu_a_glu",
+    "xClass": "Gynecology"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "外耳",
+    "normDictKey": "outerear",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "外耳道",
+    "normDictKey": "extaudiocanal",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "耳廓",
+    "normDictKey": "pinna",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼓膜",
+    "normDictKey": "eardrum",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "听力",
+    "normDictKey": "listening",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "耳部",
+    "normDictKey": "ear",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻腔",
+    "normDictKey": "nasalcavity",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻中隔",
+    "normDictKey": "nasalseptum",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻外形",
+    "normDictKey": "noseshape",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻甲",
+    "normDictKey": "turbinate",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻窦部",
+    "normDictKey": "sinuses",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻部",
+    "normDictKey": "nose",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "咽",
+    "normDictKey": "pharynx",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "扁桃体",
+    "normDictKey": "tonsils",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "鼻咽部",
+    "normDictKey": "nasopharynx",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "耳鼻喉科",
+    "normDictKey": "ENT",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "物理检查",
+    "secondCategory": "耳鼻喉科",
+    "indicator": "耳鼻咽喉科其它",
+    "normDictKey": "other",
+    "xClass": "ENT"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "肝脏彩超",
+    "normDictKey": "liverconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "胆囊彩超",
+    "normDictKey": "gallbladderconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "胰腺彩超",
+    "normDictKey": "pancreaticconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "脾脏彩超",
+    "normDictKey": "spleenconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "双肾彩超",
+    "normDictKey": "kidneyconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "前列腺彩超",
+    "normDictKey": "prostateconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "子宫彩超",
+    "normDictKey": "uterineconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "附件彩超",
+    "normDictKey": "attachmentconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "乳腺彩超",
+    "normDictKey": "breastconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "甲状腺彩超",
+    "normDictKey": "thyroidconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "颈动脉彩超",
+    "normDictKey": "carotidconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "心脏彩超",
+    "normDictKey": "echocardiographyconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "盆腔彩超",
+    "normDictKey": "pelvicconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "膀胱彩超",
+    "normDictKey": "bladderconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "输尿管彩超",
+    "normDictKey": "ureterconclusion",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "超声检查",
+    "indicator": "经颅多普勒",
+    "normDictKey": "transcranialdoppler",
+    "xClass": "Ultrasonography"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "MRI",
+    "indicator": "MRI",
+    "normDictKey": "MRI",
+    "xClass": "MRI"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "放射线检查",
+    "indicator": "胸部",
+    "normDictKey": "chestconclusion",
+    "xClass": "Radiology"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "放射线检查",
+    "indicator": "颈椎",
+    "normDictKey": "cervicalconclusion",
+    "xClass": "Radiology"
+  },
+  {
+    "firstCategory": "影像学检查",
+    "secondCategory": "放射线检查",
+    "indicator": "腰椎",
+    "normDictKey": "lumbarconclusion",
+    "xClass": "Radiology"
+  }
+]

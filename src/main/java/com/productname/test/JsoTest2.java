@@ -1,18 +1,15 @@
-package com.test;
+package com.productname.test;
 
-import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.lang.Console;
-import cn.hutool.http.HttpRequest;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import org.apache.commons.codec.digest.DigestUtils;
 
-import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
-public class Test2 {
+public class JsoTest2 {
     public static void main(String[] args) {
         try {
             generatedigest();
@@ -24,34 +21,46 @@ public class Test2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("lecheng", "prod", "PA003001");
+        Company company = CompanyData.buildCompany("changcheng", "test", "L003002");
 
 
-        String Url = CompanyData.getUrl(company, "prod");
-
-        JSONObject jsonObject = new JSONObject(true);
+        String Url = CompanyData.getUrl(company, "real_test");
 
 
-        String str = "idMd5=fb3b0f099931a4ea2e95d4b7f81c6721;nameMd5=a7ca68f3e78b3addbf910b7f89706220;phoneMd5=d5873dc3acf7390c0f6eaed26fc5a286;birthday=1978/08/20;sex=0;insureProvince=13;insureCity=1302;productName=平安橙护卫成人意外险2号（尊享版）（互联网专属）;productCode=MP18050562;digest=8C8804375C1FA0797985D7D7154CF688;timestamp=1656142230834;authorAgreementUrl=https://static.51tsbx.com/data/insurance/pingan/ocr/2022/06/25/20220625153015272.jpeg;";
+        String str = "{\n" +
+                "  \"payYearsLimit\": \"1\",\n" +
+                "  \"authorAgreementUrl\": \"https://xxxxx/xxx.pdf\",\n" +
+                "  \"productName\": \"长城爱永随终身寿险\",\n" +
+                "  \"phoneMd5\": \"bb3e7eff7e6352b2ccff3d364616124b\",\n" +
+                "  \"nameMd5\": \"adefbddf78b99e16a2679f02c2e2378e\",\n" +
+                "  \"sex\": \"0\",\n" +
+                "  \"occupationName\": \"企业经理\",\n" +
+                "  \"insureCity\": \"1100\",\n" +
+                "  \"securityYearsLimit\": \"9\",\n" +
+                "  \"nameAes\": \"0BBO5WgyCqNSQ1WK09/E+Q==\",\n" +
+                "  \"timestamp\": \"1658737866488\",\n" +
+                "  \"digest\": \"19EF976ECFEFAD26A3D929120833909A\",\n" +
+                "  \"channel\": \"1\",\n" +
+                "  \"insureProvince\": \"1100\",\n" +
+                "  \"reqSerialNo\": \"100219857288\",\n" +
+                "  \"birthday\": \"1993-10-10\",\n" +
+                "  \"productCode\": \"00005\",\n" +
+                "  \"idAes\": \"7mSwUZNePMeqsu2ecX5Ow4gQKQXrFwC6UzpL6YP27v8=\",\n" +
+                "  \"phoneAes\": \"KxCj3pYZ3O4ENKqa7gZHKw==\",\n" +
+                "  \"idMd5\": \"1da326c562d59f0264c1f68e5eee1076\",\n" +
+                "  \"socialIdentity\": \"0\",\n" +
+                "  \"channelName\": \"个险业务\",\n" +
+                "  \"insurePolicy\": \"\",\n" +
+                "  \"effectiveTime\": \"\",\n" +
+                "  \"occupationGrade\": \"1\"\n" +
+                "}";
 
 
-        String[] split = str.split(";");
-
-        for (String s : split) {
-
-            String[] split1 = s.split("=");
-
-            jsonObject.putOpt(split1[0], split1[1]);
-
-        }
+        final JSONObject jsonObject = JSONUtil.parseObj(str);
 
 
         jsonObject.remove("digest");
 
-
-        jsonObject.putOpt("phoneAes", "6yhcaWt3aoOgXLgYz94JQw==");
-        jsonObject.putOpt("nameAes", "xzg+/2DnOC+iC3edn88p9Q==");
-        jsonObject.putOpt("idAes", "Fn6kF8hoVa42/qMpsiRrSCA+wW9DpT8LjIHBj1sHLDo=");
 
 
 
@@ -59,7 +68,7 @@ public class Test2 {
         Object[] arr = jsonObject.keySet().toArray();
         Arrays.sort(arr);
         for (Object key : arr) {
-            if (jsonObject.get(key) != null && !"timestamp".equals(key) && !"authorAgreementFile".equals(key)) {
+            if (StrUtil.isNotBlank((String) jsonObject.get(key)) && !"timestamp".equals(key) && !"authorAgreementFile".equals(key)) {
                 stringBuilder.append(jsonObject.get(key)).append("_");
             }
         }

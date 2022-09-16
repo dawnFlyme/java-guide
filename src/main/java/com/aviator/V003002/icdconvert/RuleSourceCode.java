@@ -5,7 +5,8 @@ public enum RuleSourceCode {
     LIFE("life", "寿险规则"),
     PA("pa", "意外险规则"),
     CI("ci", "重疾险规则"),
-    MEDEX("medex", "医疗险规则");
+    MEDEX("medex", "医疗险规则"),
+    CANCER("ca", "防癌险规则");
 
 
     private String code;

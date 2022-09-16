@@ -131,13 +131,10 @@ public class TencentOrcApi {
         try {
 
 
-
             List<String> list = new ArrayList<>();
 
 
-
-            list.add("M117e3kct8b9c");
-            list.add("M117dz9wxzi80");
+            list.add("M12mkfc3frgn4");
 
 
 
@@ -169,9 +166,15 @@ public class TencentOrcApi {
 
 //            System.out.println(jsonObject);
 
-                FileUtil.writeString(new JSONObject(structureResult, true).toStringPretty(),
-                        new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\"+taskId+".json"), StandardCharsets.UTF_8);
 
+
+                try {
+                    FileUtil.writeString(new JSONObject(structureResult, true).toStringPretty(),
+                            new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\" + taskId + ".json"), StandardCharsets.UTF_8);
+
+                }catch (Exception e){
+                    System.out.println(structureResult);
+                }
             }
         } catch (TencentCloudSDKException e) {
             System.out.println(e.toString());

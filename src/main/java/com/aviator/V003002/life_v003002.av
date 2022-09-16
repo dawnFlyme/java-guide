@@ -13,7 +13,7 @@
 ##11、海纳-反欺诈
 ############################################################################
 
-println(" start life_v003002 ... ");
+println(" start changcheng_life_v003002 ... ");
 
 ###调整亿保分数
 let yb = -1.0;
@@ -25,6 +25,8 @@ if (yibao != nil && yibao.score1 != nil) {
 }
 println(" yb = " + yb);
 
+### 转换后的icd参与计算
+let icdConverts = seq.set();
 
 ##获取三年icd数据分数已被floor
 fn getIcdScore(icdScore) {
@@ -38,7 +40,8 @@ fn getIcdScore(icdScore) {
            for x in icds {
                if(x != nil && string.length(x) != 0){
                 let convertScore = icdConvert('life',x);
-                seq.add(scoreSet,floor(decimal(convertScore)));
+                seq.add(icdConverts,floor(decimal(convertScore)));
+                seq.add(scoreSet,floor(decimal(x)));
                }
            }
         }
@@ -186,7 +189,7 @@ if (jindou_v2 != nil) {
    ##icd评分
    if(jindou_v2.icdScore != nil){
      let icds =  getIcdScore(jindou_v2.icdScore);
-     jd_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9996M) : -1.0;
+     jd_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9996M) : -1.0;
 
      ###cost评分：
      if(jindou_v2.costScore != nil){
@@ -214,7 +217,7 @@ if (yikang_v2 != nil) {
    ##icd评分
    if(yikang_v2.icdScore != nil){
      let icds =  getIcdScore(yikang_v2.icdScore);
-     yk_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9998M) : -1.0;
+     yk_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9998M) : -1.0;
 
      ###cost评分：
      if(yikang_v2.costScore != nil){
@@ -243,7 +246,7 @@ if (haisheng_v2 != nil) {
     ##icd评分
    if(haisheng_v2.icdScore != nil){
     let icds =  getIcdScore(haisheng_v2.icdScore);
-    hs_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9995M) : -1.0;
+    hs_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9995M) : -1.0;
 
     ###cost评分：
      if(haisheng_v2.costScore != nil){
@@ -272,7 +275,7 @@ if (lingtu != nil) {
     ##icd评分
    if(lingtu.hospitalIcdScore != nil){
       let icds =  getIcdScore(lingtu.hospitalIcdScore);
-      lt_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9993M) : -1.0;
+      lt_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9993M) : -1.0;
 
       ###cost评分：
       if(lingtu.hospitalCostScore != nil){
@@ -300,7 +303,7 @@ if (leyue != nil) {
     ##icd评分
    if(leyue.hospitalIcdScore != nil){
        let icds =  getIcdScore(leyue.hospitalIcdScore);
-       ly_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9991M) : -1.0;
+       ly_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9991M) : -1.0;
 
        ###cost评分：
        if(leyue.hospitalCostScore != nil){
@@ -328,7 +331,7 @@ if (quyi != nil) {
     ##icd评分
    if(quyi.hospitalIcdScore != nil){
       let icds =  getIcdScore(quyi.hospitalIcdScore);
-      qy_icdx = maxIcdScore(icds) > 0 ? (maxIcdScore(icds) + 0.9992M) : -1.0;
+      qy_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9992M) : -1.0;
 
       ###cost评分：
       if(quyi.hospitalCostScore != nil){
@@ -356,18 +359,26 @@ let br4 = -1.0;
 let br5 = -1.0;
 
 if (bairong_v2 != nil) {
-    ##max(bfscoreintegrated-0,0)，向下取整，再加0.6659
+    ##bfscoreintegrated：当bftl_id_m6_nbank_passnum或者bftl_cell_m6_nbank_passnum>=3时，且96.9和97.9时，取bfscoreintegrated的值，其他情况取值为0，再加0.6659；
     ##min(bftl_id_m6_nbank_passnum*3,80)，向下取整，再加0.6659
     ##min(bftl_id_m6_nbank_passorg*4,80)，向下取整，再加0.6659
     ##min(bftl_cell_m6_nbank_passnum*3,80)，向下取整，再加0.6659
     ##min(bftl_cell_m6_nbank_passorg*4,80)，向下取整，再加0.6659
     if(bairong_v2.bfscoreintegrated != nil){
-           let brScore = decimal(bairong_v2.bfscoreintegrated);
-           if(brScore == 96.5 || brScore ==  97.5){
-               brScore = 0;
-           }
-           let br1_original = floor(brScore) + 0.6659M;
-           br1 = br1_original - 0.0;
+         let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+         let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+         let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+
+         if(id_nbank_passnum >= 3.0 || cell_nbank_passnum >= 3.0){
+             if(brScore != 96.9 && brScore != 97.9){
+                brScore = 0;
+             }
+         }else{
+            brScore = 0;
+         }
+         let br1_original = floor(brScore) + 0.6659M;
+         br1 = br1_original - 0.0;
     }
 
     ##min(bftl_id_m6_nbank_passnum*10,65)，向下取整，再加0.6659
@@ -717,7 +728,7 @@ if(haina != nil){
       }
 
       if(haina.antifraud_03 != nil){
-         hn3 = floor(decimal(haina.antifraud_03)*80) + 0.4455M;
+         hn3 = floor(decimal(haina.antifraud_03)*10) + 0.4455M;
          if(hn3 <= 0.0){
             hn3 = 0.0 + 0.4455M;
          }

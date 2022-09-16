@@ -1,18 +1,43 @@
 package com.date;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
+import java.time.temporal.TemporalAccessor;
 import java.util.ArrayList;
 import java.util.List;
 
 public class DateStr {
     public static void main(String[] args) {
 
-        String limitDate = "2022-03-17";
+        //status=0;serialNo=20220905102142464-EJB3lw-QGTNW-3254;reqSerialNo=100293426088;timestamp=1662344504;error=null;
 
-        List<String> dataDate = new ArrayList<>();
-        for (int i = 0; i < 7; i++) {
-            dataDate.add(DateTimeUtil.convertStrToDate(limitDate).plusDays(-i).toString());
-        }
 
-        System.out.println(dataDate);
+        String serialNo = "20220905102142464";
+        long timestamp = 1662344504L;
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS");
+        final LocalDateTime startTime = parseLocalDateTimeFromString(serialNo);
+
+
+        LocalDateTime endTime = Instant.ofEpochMilli(timestamp *1000).atZone(ZoneId.systemDefault()).toLocalDateTime();
+
+        System.out.println("startTime:"+startTime.format(formatter));
+        System.out.println("endTime:"+endTime.format(formatter));
+    }
+
+
+    public static LocalDateTime parseLocalDateTimeFromString(String text) {
+        DateTimeFormatter formatter = new DateTimeFormatterBuilder()
+                // 解析date+time
+                .appendPattern("yyyyMMddHHmmss")
+                // 解析毫秒数
+                .appendValue(ChronoField.MILLI_OF_SECOND, 3)
+                .toFormatter();
+        final TemporalAccessor temporal = formatter.parse(text);
+        return LocalDateTime.from(temporal);
     }
 }

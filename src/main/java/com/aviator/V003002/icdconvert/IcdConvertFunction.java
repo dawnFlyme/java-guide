@@ -24,15 +24,15 @@ public class IcdConvertFunction extends AbstractFunction {
         String ruleCode = FunctionUtils.getStringValue(arg1, env);
         String icdScore = FunctionUtils.getStringValue(arg2, env);
 
-        if (StringUtils.isBlank(icdScore)) {
-            return new AviatorString(null);
-        }
+        logger.info("icdConvert call ruleCode is {} , icdScore is {}", ruleCode, icdScore);
 
 
         icdScore = icdScore.replaceAll("0+$", "");
 
 
-        logger.info("icdConvert call ruleCode is {} , icdScore is {}", ruleCode, icdScore);
+        if (StringUtils.isBlank(icdScore)) {
+            return new AviatorString("-1");
+        }
 
         return new AviatorString(IcdConvertUtils.getMappingScore(ruleCode, icdScore));
     }

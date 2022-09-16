@@ -1,4 +1,4 @@
-package com.test;
+package com.productname.test;
 
 import org.apache.commons.lang.RandomStringUtils;
 

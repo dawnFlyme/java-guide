@@ -32,8 +32,15 @@ public class ClaimConvertFunction extends AbstractFunction {
 
         logger.info("claimConvert call ruleCode is {} , score is {}", ruleCode, score);
 
+        //cost score 存在小数点的情况
+        if (ClaimConvertEnum.COST.getCode().equals(ruleCode)) {
+            score = Double.valueOf(score).intValue() + "";
+        } else if (ClaimConvertEnum.ICD.getCode().equals(ruleCode)) {
+            score = score.replaceAll("0+$", "");
+        }
 
-        return new AviatorString(score);
+
+        return new AviatorString(ClaimUtils.getMappingValue(ruleCode, score));
     }
 
 

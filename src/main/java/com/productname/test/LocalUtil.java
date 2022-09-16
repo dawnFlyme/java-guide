@@ -1,4 +1,4 @@
-package com.test;
+package com.productname.test;
 
 import java.net.InetAddress;
 import java.net.NetworkInterface;

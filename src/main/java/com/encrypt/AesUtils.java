@@ -131,18 +131,18 @@ public class AesUtils {
         // secretKey=aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo,additionalProperties={}]'
 
         //16位
-        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-//        String aesKey = "mxdO5iSOedyhSBKJ";
-//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-//        String aesKey = "a24RE6K_6TbUvJRe";
-        String content = "https://ilis-uat.aegonthtf.com/images/httpsinterface.do?contno=f6c8527de64d84c4291865650e2af302d7eb3d4daafd26a8d423a6c34b3ca613&type=N271#";
-
+//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";8b048f4e5c67864bbbe5affa4308639f
+//                String aesKey = "fq4Swlq_sTkvmZYJ";
+        String aesKey = "a24RE6K_6TbUvJRe";
+//        String content = "https://ilis-uat.aegonthtf.com/images/httpsinterface.do?contno=f6c8527de64d84c4291865650e2af302d7eb3d4daafd26a8d423a6c34b3ca613&type=N271#";
+        String content = "15024383669";
 
 
         String encryptContent = encrypt(content, aesKey);
         System.out.println(encryptContent);
 
-        String decryptContent1 = decrypt("l2KIW7WaOjUG7qE1+UUk3A==", aesKey);
+        String decryptContent1 = decrypt("wc2imUo3CGOO3QV9/MOFQgbq3V+Tkw0gprLa8Fx8LT4=", aesKey);
         System.out.println(decryptContent1);
 
 
@@ -177,9 +177,9 @@ public class AesUtils {
 
 
     @Data
-    public static class AesModel{
-         private String idAes;
-         private String nameAes;
-         private String phoneAes;
+    public static class AesModel {
+        private String idAes;
+        private String nameAes;
+        private String phoneAes;
     }
 }

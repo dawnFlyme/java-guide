@@ -92,7 +92,10 @@ public class Sm4Util {
 
     public static void main(String[] args) {
 
-        String key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
+//        String key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
+
+        //prod
+        String key = "DC29886F96FFA3DF2786F18166958EF5";
 
         @Language("JSON") String cipher = "{\n" +
                 "  \"birthday\": \"1970/01/03\",\n" +
@@ -129,7 +132,7 @@ public class Sm4Util {
             System.out.println(json);
 
 
-            System.out.println(decryptECB(key,"b66ccfaf35fb2c10958d5e617e70682d28f9c30a2168d9fc72f707a14996becadd508400c00a7fa65a73063dba804a037d9c6dfc4b08e35ef4585ae207f8e282f265b8235114469145511c436eea5197f42ad2624ca6a291b932dd6317137757e6484affd62b4c51799d01c9130d7582155d01c5c93e6d9296da334272dbb29cfcf2a3118838288321cb9ace7b14ef0a4ec6711d9fe1c22cc83364a23adeefcf"));
+            System.out.println(decryptECB(key,"9412cb0958496115ed1f4e98f3f9b2eedd45909f12e5631029c37769f36d113c907b102a191dd0607cd5a22c97f91c8942716c5cd93238d27e1321751850ed66c943118160afa0741c3ef800895aded1818aff8e1c67686c837b4ea0c3192d3e4863237787f365e976ae86b019360118b57aa0f49df4fa87d542b09e111c794a3ea46d0579db24b231df480275a68e7cb5937043f32c6dbca01bd65a91eceabe"));
         } catch (Exception exception) {
             exception.printStackTrace();
         }

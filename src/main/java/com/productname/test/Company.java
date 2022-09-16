@@ -1,4 +1,4 @@
-package com.test;
+package com.productname.test;
 
 public class Company {
    private String appId;

@@ -1,4 +1,4 @@
-package com.test;
+package com.productname.test;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,7 +15,8 @@ public class CompanyData {
         String gfTestAppKey = "z3T1EzHGa9JKNzamAfSpqfnIbrxcfLuq";
 
         Company company1Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("L001002"); // test
-        Company company2Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("CI001002"); // test
+        Company company2Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("CI003001"); // test
+        Company company6Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("CI001002"); // test
         Company company3Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("MULTIPLE_LC"); // test
         Company company4Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("MULTIPLE_CM"); // test
         Company company5Test = new Company("test").setAppId(gfTestAppId).setAppKey(gfTestAppKey).setApiNo("L001001"); // test
@@ -25,17 +26,22 @@ public class CompanyData {
         companyMap.put("guofu_test_" + company3Test.getApiNo(), company3Test);
         companyMap.put("guofu_test_" + company4Test.getApiNo(), company4Test);
         companyMap.put("guofu_test_" + company5Test.getApiNo(), company5Test);
+        companyMap.put("guofu_test_" + company6Test.getApiNo(), company6Test);
 
         String gfProdAppId = "IABPOC5eNDI3ShDf";
         String gfProdAppKey = "ks9WcaAETrR8F1bLYYJvO6ud35sNUUbe";
         Company company1Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("L001002"); // prod
         Company company2Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("CI001002"); // prod
+        Company company5Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("CI003001"); // prod
+        Company company6Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("L003001"); // prod
         Company company3Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("MULTIPLE_LC"); // prod
         Company company4Prod = new Company("prod").setAppId(gfProdAppId).setAppKey(gfProdAppKey).setApiNo("MULTIPLE_CM"); // prod
         companyMap.put("guofu_prod_" + company1Prod.getApiNo(), company1Prod);
         companyMap.put("guofu_prod_" + company2Prod.getApiNo(), company2Prod);
         companyMap.put("guofu_prod_" + company3Prod.getApiNo(), company3Prod);
         companyMap.put("guofu_prod_" + company4Prod.getApiNo(), company4Prod);
+        companyMap.put("guofu_prod_" + company5Prod.getApiNo(), company5Prod);
+        companyMap.put("guofu_prod_" + company6Prod.getApiNo(), company6Prod);
 
 
         //恒安标准
@@ -152,8 +158,10 @@ public class CompanyData {
 
         String piccProAppId = "IAcmiZPcgGELJPcD";
         String piccProAppKey = "noRHLobfZB3MgDburG7YMUqJWUwICMSO";
-        Company companypicc1Pro = new Company("prod").setAppId(piccProAppId).setAppKey(piccProAppKey).setApiNo("CI001002");//test
+        Company companypicc1Pro = new Company("prod").setAppId(piccProAppId).setAppKey(piccProAppKey).setApiNo("CI001002");
+        Company companypicc1Pro1 = new Company("prod").setAppId(piccProAppId).setAppKey(piccProAppKey).setApiNo("CI002001");
         companyMap.put("picc_prod_" + companypicc1Pro.getApiNo(), companypicc1Pro);
+        companyMap.put("picc_prod_" + companypicc1Pro1.getApiNo(), companypicc1Pro1);
 
 
         String xysTestAppId = "IAU7wX73gjENadwT";
@@ -207,9 +215,13 @@ public class CompanyData {
 
         //恒安
         Company haslTest = new Company("test").setAppId("IARJHLc2iQ9teyiV").setAppKey("AUj3aZmTjVrcGrZavISwQmpm6jb2FNxr").setApiNo("CI002001");//test
+        Company haslTest1 = new Company("test").setAppId("IARJHLc2iQ9teyiV").setAppKey("AUj3aZmTjVrcGrZavISwQmpm6jb2FNxr").setApiNo("CA003001");//test
         Company haslPro = new Company("prod").setAppId("IAePecRASPpob4la").setAppKey("An5IBZoqBPnwguHJgDRKGzl77xq8t5Wr").setApiNo("CI002001");//test
+        Company haslPro1 = new Company("prod").setAppId("IAePecRASPpob4la").setAppKey("An5IBZoqBPnwguHJgDRKGzl77xq8t5Wr").setApiNo("CA003001");//test
         companyMap.put("hasl_test_" + haslTest.getApiNo(), haslTest);
+        companyMap.put("hasl_test_" + haslTest1.getApiNo(), haslTest1);
         companyMap.put("hasl_prod_" + haslPro.getApiNo(), haslPro);
+        companyMap.put("hasl_prod_" + haslPro1.getApiNo(), haslPro1);
 
 
         Company shuidiTest = new Company("test").setAppId("IAQMOI9GEIf4P1BB").setAppKey("XkCNVEHm7hlfAftNpHPuOFulv9ex10Rf").setApiNo("PA002001");//test
@@ -270,10 +282,13 @@ public class CompanyData {
         companyMap.put("guangfa_prod_" + guangfaProd.getApiNo(), guangfaProd);
 
 
-
         //国寿
         Company chinaLifeTest = new Company("test").setAppId("IAFrV1sUi8jqSuuz").setAppKey("84Mi8qQMsXV98USntwlzKcPmqelN6pqo").setApiNo("CI003001");//test
         companyMap.put("chinalife_test_" + chinaLifeTest.getApiNo(), chinaLifeTest);
+
+
+        Company chinaLifeProd = new Company("prod").setAppId("IAD0VlPemmGjn7Q5").setAppKey("ulkrglqGDfobhVRJTMjX7IGaoPSq8sev").setApiNo("CI003001");//test
+        companyMap.put("chinalife_prod_" + chinaLifeProd.getApiNo(), chinaLifeProd);
 
 
 
@@ -301,6 +316,109 @@ public class CompanyData {
         companyMap.put("guolian_prod_" + guoliancompanyProd2.getApiNo(), guoliancompanyProd2);
         companyMap.put("guolian_prod_" + guoliancompanyProd3.getApiNo(), guoliancompanyProd3);
         companyMap.put("guolian_prod_" + guoliancompanyProd4.getApiNo(), guoliancompanyProd4);
+
+
+        String bohaiTestAppId = "IAwDj4dscXvuaNzZ";
+        String bohaiTestAppKey = "sgEJXNYVT9jQWrUtdII3fVszAmQZXEon";
+
+        Company bohaicompanyTest0 = new Company("test").setAppId(bohaiTestAppId).setAppKey(bohaiTestAppKey).setApiNo("L003001");
+        Company bohaicompanyTest1 = new Company("test").setAppId(bohaiTestAppId).setAppKey(bohaiTestAppKey).setApiNo("M003001");
+        Company bohaicompanyTest3 = new Company("test").setAppId(bohaiTestAppId).setAppKey(bohaiTestAppKey).setApiNo("CI003001");
+        Company bohaicompanyTest4 = new Company("test").setAppId(bohaiTestAppId).setAppKey(bohaiTestAppKey).setApiNo("CL001001");
+        Company bohaicompanyTest5 = new Company("test").setAppId(bohaiTestAppId).setAppKey(bohaiTestAppKey).setApiNo("PA003001");
+
+
+        companyMap.put("bohai_test_" + bohaicompanyTest0.getApiNo(), bohaicompanyTest0);
+        companyMap.put("bohai_test_" + bohaicompanyTest1.getApiNo(), bohaicompanyTest1);
+        companyMap.put("bohai_test_" + bohaicompanyTest3.getApiNo(), bohaicompanyTest3);
+        companyMap.put("bohai_test_" + bohaicompanyTest4.getApiNo(), bohaicompanyTest4);
+        companyMap.put("bohai_test_" + bohaicompanyTest5.getApiNo(), bohaicompanyTest5);
+
+
+        String bohaiProdAppId = "IAOuoqRwbVuPmsvd";
+        String bohaiProdAppKey = "5wxdvKas3vBlFsTacxL3AQisCvD6Thii";
+
+        Company bohaicompanyProd0 = new Company("prod").setAppId(bohaiProdAppId).setAppKey(bohaiProdAppKey).setApiNo("L003001");
+        Company bohaicompanyProd1 = new Company("prod").setAppId(bohaiProdAppId).setAppKey(bohaiProdAppKey).setApiNo("M003001");
+        Company bohaicompanyProd3 = new Company("prod").setAppId(bohaiProdAppId).setAppKey(bohaiProdAppKey).setApiNo("CI003001");
+        Company bohaicompanyProd4 = new Company("prod").setAppId(bohaiProdAppId).setAppKey(bohaiProdAppKey).setApiNo("CL001001");
+        Company bohaicompanyProd5 = new Company("prod").setAppId(bohaiProdAppId).setAppKey(bohaiProdAppKey).setApiNo("PA003001");
+
+
+        companyMap.put("bohai_prod_" + bohaicompanyProd0.getApiNo(), bohaicompanyProd0);
+        companyMap.put("bohai_prod_" + bohaicompanyProd1.getApiNo(), bohaicompanyProd1);
+        companyMap.put("bohai_prod_" + bohaicompanyProd3.getApiNo(), bohaicompanyProd3);
+        companyMap.put("bohai_prod_" + bohaicompanyProd4.getApiNo(), bohaicompanyProd4);
+        companyMap.put("bohai_prod_" + bohaicompanyProd5.getApiNo(), bohaicompanyProd5);
+
+
+
+
+
+        String taikangTestAppId  = "IAiD7PZaAsogFjm0";
+        String taikangTestAppKey  = "rP0XB6rY4lZnvH1hxCRMUUpooalpuP99";
+
+
+        String taikangProdAppId = "IA7NqIIzSpwBifJa";
+        String  taikangProdAppKey= "1Zon47PpwRMMx7wpueAAi5v4CnVubTUm";
+
+        Company taikangCompanyTest1 = new Company("test").setAppId(taikangTestAppId).setAppKey(taikangTestAppKey).setApiNo("CL002001");
+        companyMap.put("taikang_test_" + taikangCompanyTest1.getApiNo(), taikangCompanyTest1);
+
+
+
+        Company taikangCompanyProd1 = new Company("prod").setAppId(taikangProdAppId).setAppKey(taikangProdAppKey).setApiNo("CL002001");
+        companyMap.put("taikang_prod_" + taikangCompanyProd1.getApiNo(), taikangCompanyProd1);
+
+
+
+
+        String allianzTestAppId = "IA2lQrqOem9YTAW2";
+        String allianzTestAppKey = "s1nzYAiqTh2mjdn9AliiCggxUxDYVvw2";
+
+        Company allianzCompanyTest1 = new Company("test").setAppId(allianzTestAppId).setAppKey(allianzTestAppKey).setApiNo("CI003001D");
+        companyMap.put("allianz_test_" + allianzCompanyTest1.getApiNo(), allianzCompanyTest1);
+
+
+        String allianzProdAppId = "IA6JNHlIiyC4nNaD";
+        String allianzProdAppKey = "idkHRbOtXdGRnDTtyPDIqvZou0mu5Hor";
+
+        Company allianzCompanyProd1 = new Company("prod").setAppId(allianzProdAppId).setAppKey(allianzProdAppKey).setApiNo("CI003001D");
+        companyMap.put("allianz_prod_" + allianzCompanyProd1.getApiNo(), allianzCompanyProd1);
+
+
+
+        String zhongyingTestAppId = "IAv79wxMlZeRb4Gv";
+        String zhongyingTestAppKey = "DjWYU9kJvuoIphdfpQISwgciFIdKeSDx";
+
+        Company zhongyingCompanyTest1 = new Company("test").setAppId(zhongyingTestAppId).setAppKey(zhongyingTestAppKey).setApiNo("CA003001");
+        companyMap.put("zhongying_test_" + zhongyingCompanyTest1.getApiNo(), zhongyingCompanyTest1);
+
+
+        String zhongyingProdAppId = "IAF4uFY5dEVcSXPZ";
+        String zhongyingProdAppKey = "D6NwvLMnBT9hfp4yGoE6LV3UlS0OPhPg";
+
+        Company zhongyingCompanyProd1 = new Company("prod").setAppId(zhongyingProdAppId).setAppKey(zhongyingProdAppKey).setApiNo("CA003001");
+        companyMap.put("zhongying_prod_" + zhongyingCompanyProd1.getApiNo(), zhongyingCompanyProd1);
+
+
+
+
+        String junlongTestAppId = "IAF5tzKjteL2SakW";
+        String junlongTestAppKey = "LaCEn7D7TorGmnvgNrWkpfNihYkNVH9b";
+
+        Company junlongCompanyTest1 = new Company("test").setAppId(junlongTestAppId).setAppKey(junlongTestAppKey).setApiNo("CA003002");
+        companyMap.put("junlong_test_" + junlongCompanyTest1.getApiNo(), junlongCompanyTest1);
+
+
+        String junlongProdAppId = "IAAH7aqqStXlWP8s";
+        String junlongProdAppKey = "MYBAiXdCtw21sV63vqs4jUDTbNhRiwVm";
+
+        Company junlongCompanyProd1 = new Company("prod").setAppId(junlongProdAppId).setAppKey(junlongProdAppKey).setApiNo("CA003002");
+        companyMap.put("junlong_prod_" + junlongCompanyProd1.getApiNo(), junlongCompanyProd1);
+
+
+
 
 
     }

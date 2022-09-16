@@ -1,0 +1,460 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##1、金豆v2
+##2、四川-数联易康v2
+##3、重庆-海盛v2
+##4、零图（8个地区）
+##5、乐约健康（3个地区）
+##6、趣医（3个地区）
+##7、百融云创-行为风险评分
+##8、百行-alpha
+##9、百行-反欺诈
+############################################################################
+
+println(" start taikang_claim_v001002 ... ");
+
+
+##诊断名称：ICD过去5年的结果
+fn getIcdScore(icdScore) {
+    let scoreSet = seq.set();
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|",-1);
+      if(icdArr != nil){
+        let  icdFive = icdArr[4];
+        if(icdFive != nil){
+           let icds = string.split(icdFive,"/",-1);
+           for x in icds {
+               if(x != nil && string.length(x) != 0){
+                let convertScore = claimConvert('icd',x);
+                if(convertScore != nil){
+                    seq.add(scoreSet,convertScore);
+                }
+              }
+           }
+        }
+      }
+    }
+    return scoreSet;
+}
+
+##医疗费用：费用过去5年的结果
+fn getCostScore(scoreStr) {
+    let costSet = seq.set();
+    if(scoreStr!=nil){
+      let scores = string.split(scoreStr,"/",-1);
+      for x in scores {
+          if(x != nil && string.length(x) != 0){
+           let convertScore = claimConvert('cost',x);
+           if(convertScore != nil && convertScore != '0'){
+               seq.add(costSet,convertScore);
+           }
+         }
+      }
+    }
+    return costSet;
+}
+
+
+##就诊医院：医院过去5年的结果
+fn getHospitalScore(scoreStr) {
+    let hospitalSet = seq.set();
+    if(scoreStr!=nil){
+      let scores = string.split(scoreStr,"/",-1);
+      for x in scores {
+          if(x != nil && string.length(x) != 0){
+           let convertScore = hospitalConvert(x);
+           if(convertScore != nil){
+               seq.add(hospitalSet,convertScore);
+           }
+         }
+      }
+    }
+    return hospitalSet;
+}
+
+
+
+###调整金豆V2分数
+let jd_icdx = seq.set();
+let jd_costy = nil;
+let jd_frez = nil;
+let jd_hospital = seq.set();
+
+###调整金豆v2数据
+if (jindou_v2 != nil) {
+   ##icd评分
+   if(jindou_v2.icdScore != nil){
+     jd_icdx =  getIcdScore(jindou_v2.icdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(jindou_v2.frequencyScore != nil){
+      jd_frez = jindou_v2.frequencyScore;
+   }
+
+   ###cost评分：
+   if(jindou_v2.costScore != nil){
+      jd_costy = getCostScore(jindou_v2.costScore);
+   }
+
+   ###hospital评分：
+   if(jindou_v2.hospitalScore != nil){
+      jd_hospital = getHospitalScore(jindou_v2.hospitalScore);
+   }
+}
+println("jd_icdx = " + jd_icdx);
+println("jd_frez = " + jd_frez);
+println("jd_costy = " + jd_costy);
+println("jd_hospital = " + jd_hospital);
+
+
+
+###调整易康V2分数
+let yk_icdx = seq.set();
+let yk_costy = '';
+let yk_frez = nil;
+let yk_hospital = seq.set();
+
+if (yikang_v2 != nil) {
+   ##icd评分
+   if(yikang_v2.icdScore != nil){
+     yk_icdx =  getIcdScore(yikang_v2.icdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(yikang_v2.frequencyScore != nil){
+      yk_frez = yikang_v2.frequencyScore;
+   }
+
+   ###cost评分：
+   if(yikang_v2.costScore != nil){
+      yk_costy = getCostScore(yikang_v2.costScore);
+   }
+
+   ###hospital评分：
+   if(yikang_v2.hospitalScore != nil){
+      yk_hospital = getHospitalScore(yikang_v2.hospitalScore);
+   }
+}
+println("yk_icdx = " +  yk_icdx);
+println("yk_frez = " +  yk_frez);
+println("yk_costy = " + yk_costy);
+println("yk_hospital="+ yk_hospital);
+
+
+
+###调整海盛分数
+let hs_icdx = seq.set();
+let hs_costy = nil;
+let hs_frez = nil;
+let hs_hospital = seq.set();
+
+if (haisheng_v2 != nil) {
+   ##icd评分
+   if(haisheng_v2.icdScore != nil){
+     hs_icdx =  getIcdScore(haisheng_v2.icdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(haisheng_v2.frequencyScore != nil){
+      hs_frez = haisheng_v2.frequencyScore;
+   }
+
+   ###cost评分：
+   if(haisheng_v2.costScore != nil){
+      hs_costy = getCostScore(haisheng_v2.costScore);
+   }
+
+   ###hospital评分：
+   if(haisheng_v2.hospitalScore != nil){
+      hs_hospital = getHospitalScore(haisheng_v2.hospitalScore);
+   }
+}
+println("hs_icdx = " +  hs_icdx);
+println("hs_frez = " +  hs_frez);
+println("hs_costy = " + hs_costy);
+println("hs_hospital="+ hs_hospital);
+
+
+
+
+###调整零图分数
+let lt_icdx = seq.set();
+let lt_costy = nil;
+let lt_frez = nil;
+let lt_hospital = seq.set();
+
+if (lingtu != nil) {
+   ##icd评分
+   if(lingtu.hospitalIcdScore != nil){
+     lt_icdx =  getIcdScore(lingtu.hospitalIcdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(lingtu.hospitalFrequencyScore != nil){
+      lt_frez = lingtu.hospitalFrequencyScore;
+   }
+
+   ###cost评分：
+   if(lingtu.hospitalCostScore != nil){
+      lt_costy = getCostScore(lingtu.hospitalCostScore);
+   }
+
+   ###hospital评分：
+   if(lingtu.hospitalHospitalScore != nil){
+      lt_hospital = getHospitalScore(lingtu.hospitalHospitalScore);
+   }
+}
+println("lt_icdx = " +  lt_icdx);
+println("lt_frez = " +  lt_frez);
+println("lt_costy = " + lt_costy);
+println("lt_hospital="+ lt_hospital);
+
+
+
+
+###调整乐约分数
+let ly_icdx = seq.set();
+let ly_costy = nil;
+let ly_frez = nil;
+let ly_hospital = seq.set();
+
+if (leyue != nil) {
+   ##icd评分
+   if(leyue.hospitalIcdScore != nil){
+     ly_icdx =  getIcdScore(leyue.hospitalIcdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(leyue.hospitalFrequencyScore != nil){
+      ly_frez = leyue.hospitalFrequencyScore;
+   }
+
+   ###cost评分：
+   if(leyue.hospitalCostScore != nil){
+      ly_costy = getCostScore(leyue.hospitalCostScore);
+   }
+
+   ###hospital评分：
+   if(leyue.hospitalHospitalScore != nil){
+      ly_hospital = getHospitalScore(leyue.hospitalHospitalScore);
+   }
+}
+println("ly_icdx = " +  ly_icdx);
+println("ly_frez = " +  ly_frez);
+println("ly_costy = " + ly_costy);
+println("ly_hospital="+ ly_hospital);
+
+
+
+###调整趣医分数
+let qy_icdx = seq.set();
+let qy_costy = nil;
+let qy_frez = nil;
+let qy_hospital = seq.set();
+
+if (quyi != nil) {
+   ##icd评分
+   if(quyi.hospitalIcdScore != nil){
+     qy_icdx =  getIcdScore(quyi.hospitalIcdScore);
+   }
+
+   ###fre评分：就诊频率：频率过去5年的结果
+   if(quyi.hospitalFrequencyScore != nil){
+      qy_frez = quyi.hospitalFrequencyScore;
+   }
+
+   ###cost评分：
+   if(quyi.hospitalCostScore != nil){
+      qy_costy = getCostScore(quyi.hospitalCostScore);
+   }
+
+   ###hospital评分：
+   if(quyi.hospitalHospitalScore != nil){
+      qy_hospital = getHospitalScore(quyi.hospitalHospitalScore);
+   }
+}
+println("qy_icdx = " +  qy_icdx);
+println("qy_frez = " +  qy_frez);
+println("qy_costy = " + qy_costy);
+println("qy_hospital="+ qy_hospital);
+
+
+
+let out = seq.map();
+
+###处理医疗数据
+
+##icd疾病数据 以“/”隔开输出（若多个数据源有结果，合并去重后列出）
+
+let tmpIcdSet= seq.set();
+if(!is_empty(yk_icdx)){
+   tmpIcdSet = yk_icdx;
+}elsif(!is_empty(hs_icdx)){
+   tmpIcdSet = hs_icdx;
+}elsif(!is_empty(lt_icdx)){
+   tmpIcdSet = lt_icdx;
+}elsif(!is_empty(ly_icdx)){
+   tmpIcdSet = ly_icdx;
+}elsif(!is_empty(qy_icdx)){
+   tmpIcdSet = qy_icdx;
+}
+
+let icdSet = concat(jd_icdx,tmpIcdSet);
+let healthIcdName =  string.join(icdSet,"/");
+
+println("healthIcdName="+ healthIcdName);
+
+seq.add(out, 'healthIcdName', healthIcdName);
+
+
+### 就诊频率：频率过去5年的结果，直接将数据源结果展示（若多个数据源有结果，输出金豆结果）；
+let healthFrequency = '';
+if(jd_frez != nil && !string.endsWith(jd_frez,'0')){
+    healthFrequency = jd_frez;
+}else{
+    if(yk_frez != nil && !string.endsWith(yk_frez,'0')){
+       healthFrequency = yk_frez;
+    }elsif(hs_frez != nil && !string.endsWith(hs_frez,'0')){
+       healthFrequency = hs_frez;
+    }elsif(lt_frez != nil && !string.endsWith(lt_frez,'0')){
+       healthFrequency = lt_frez;
+    }elsif(ly_frez != nil && !string.endsWith(ly_frez,'0')){
+       healthFrequency = ly_frez;
+    }elsif(qy_frez != nil && !string.endsWith(qy_frez,'0')){
+       healthFrequency = qy_frez;
+    }
+}
+
+println("healthFrequency="+ healthFrequency);
+
+seq.add(out, 'healthFrequency', healthFrequency);
+
+
+let healthCost = seq.set();
+###医疗费用：费用过去5年的结果，根据tab【费用对应】将分数转换为对应的费用区间展示（若多个数据源有结果，输出金豆结果）；
+if(jd_costy != nil && !is_empty(jd_costy)){
+    healthCost = jd_costy;
+}else{
+    if(yk_costy != nil && !is_empty(yk_costy)){
+       healthCost = yk_costy;
+    }elsif(hs_costy != nil && !is_empty(hs_costy)){
+       healthCost = hs_costy;
+    }elsif(lt_costy != nil && !is_empty(lt_costy)){
+       healthCost = lt_costy;
+    }elsif(ly_costy != nil && !is_empty(ly_costy)){
+       healthCost = ly_costy;
+    }elsif(qy_costy != nil && !is_empty(qy_costy)){
+       healthCost = qy_costy;
+    }
+}
+
+let cost =  string.join(healthCost,"/");
+println("healthCost="+ cost);
+seq.add(out, 'healthCost', cost);
+
+
+###就诊医院：医院过去5年的结果，根据tab【医院对应】将分数转换为对应的医院名称（按E列医院名称2进行输出），以“/”隔开输出（若多个数据源有结果，合并去重后列出）；
+let tmpHospitalSet = seq.set();
+if(!is_empty(yk_hospital)){
+   tmpHospitalSet = yk_hospital;
+}elsif(!is_empty(hs_hospital)){
+   tmpHospitalSet = hs_hospital;
+}elsif(!is_empty(lt_hospital)){
+   tmpHospitalSet = lt_hospital;
+}elsif(!is_empty(ly_hospital)){
+   tmpHospitalSet = ly_hospital;
+}elsif(!is_empty(qy_hospital)){
+   tmpHospitalSet = qy_hospital;
+}
+
+let hospitalSet = concat(jd_hospital, tmpHospitalSet);
+let healthHospital =  string.join(hospitalSet,"/");
+
+println("healthHospital="+ healthHospital);
+
+seq.add(out, 'healthHospital', healthHospital);
+
+
+
+
+###财务结果：
+##1）贷款账户数：取lendAcctCnt180的值
+##2）贷款机构数：取lendOrgCnt180的值
+##3）金融机构黑名单：若bfscoreintegrated为95，或者cheat_name_hit为Y ，或者risk_score为1000，返回“是”，其他返回“未查到”；
+
+
+
+
+###财务结果：
+##1）贷款账户数：取lendAcctCnt180的值
+##2）贷款机构数：取lendOrgCnt180的值
+let lendAcctCnt = -1;
+let lendOrgCnt = -1;
+
+if (baihang_alpha != nil) {
+
+    if(baihang_alpha.lendAcctCnt180 != nil){
+        lendAcctCnt = baihang_alpha.lendAcctCnt180;
+    }
+
+    if(baihang_alpha.lendOrgCnt180 != nil){
+        lendOrgCnt = baihang_alpha.lendOrgCnt180;
+    }
+}
+
+println("financialLendAcctCnt = " + lendAcctCnt);
+println("financialLendOrgCnt = " + lendOrgCnt);
+
+seq.add(out, 'financialLendAcctCnt', lendAcctCnt);
+seq.add(out, 'financialLendOrgCnt', lendOrgCnt);
+
+
+### 金融机构黑名单：若bfscoreintegrated为95，或者cheat_name_hit为Y ，或者risk_score为1000，返回“是”，其他返回“未查到”；
+###4）限制消费人员：若bfscoreintegrated为96.9，返回“是”，其他返回“未查到”；
+###5）失信被执行人：若bfscoreintegrated为97.9，返回“是”，其他返回“未查到”；
+
+let financialBlackList  = '未查到';
+
+let financialConsumLmt = '未查到';
+let financialExecuted  = '未查到';
+
+if (bairong_v2 != nil) {
+    let brScore = 0.0;
+
+    if(bairong_v2.bfscoreintegrated != nil){
+       brScore = decimal(bairong_v2.bfscoreintegrated);
+    }
+
+    if(brScore == 95.0){
+        financialBlackList = '是';
+    }
+
+    if(brScore == 96.9){
+        financialConsumLmt = '是';
+    }
+
+    if(brScore == 97.9){
+        financialExecuted = '是';
+    }
+}
+
+
+###金融机构黑名单：cheat_name_hit为Y ，或者risk_score为1000，返回“是”，其他返回“未查到”；
+if (baihang != nil) {
+    if(baihang.cheat_name_hit == 'Y' || baihang.risk_score == 1000.0){
+        financialBlackList = '是';
+    }
+}
+
+println("financialBlackList = " + financialBlackList);
+println("financialConsumLmt = " + financialConsumLmt);
+println("financialExecuted  = " + financialExecuted);
+
+
+seq.add(out, 'financialBlackList', financialBlackList);
+seq.add(out, 'financialConsumLmt', financialConsumLmt);
+seq.add(out, 'financialExecuted', financialExecuted);
+
+
+return out;

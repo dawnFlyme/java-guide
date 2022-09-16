@@ -25,7 +25,7 @@ public class HospitalConvertFunction extends AbstractFunction {
 
         logger.info("hospitalConvert call ruleCode hospitalScore is {}", hospitalScore);
 
-        return new AviatorString(hospitalScore);
+        return new AviatorString("");
     }
 
 

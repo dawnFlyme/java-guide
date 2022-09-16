@@ -1,70 +1,41 @@
 {
   "pa001": {
-    "jindou_v2": {
-      "icdScore": "||43.001/38.001/31.002|53.001|53.001",
-      "costScore": "0.0/0.0/71.0/42.0/42.0",
-      "frequencyScore": "0/0/1/1/1"
-    },
-    "yikang_v2": null,
-    "tongdun": {
-      "socre1": 60
-    },
     "haina": {
-      "antifraud_01": "0",
+      "antifraud_10": "0",
       "antifraud_02": "0",
+      "antifraud_01": "0",
+      "antifraud_04": "0",
       "antifraud_03": "0",
-      "antifraud_04": "1",
-      "antifraud_05": "1",
       "antifraud_06": "0",
-      "antifraud_07": "0",
+      "antifraud_05": "0",
       "antifraud_08": "0",
-      "antifraud_09": "0",
-      "antifraud_10": "0"
+      "antifraud_07": "0",
+      "antifraud_09": "0"
     },
     "baihang_alpha": {
-      "xdgsQueryCnt90": 1,
-      "jrgsQueryCnt270": 4,
-      "queryOrgCnt270": 6,
-      "lendAcctCntHis": 2,
-      "lendAcctCnt180": 2,
-      "lendOrgCnt180": 2,
-      "lendAvgAmt90": 2,
-      "xdgsLendSumAmt1080": 2,
-      "jrgsLendSumAmt270": 1,
-      "revolvLendAcctCntHis": 1,
-      "paidLendGoodToBadCnt1080": 0,
-      "bhGscore23": 300,
-      "bhGscore21": 300,
-      "bhGscore25": 500
+      "lendAcctCntHis": -1,
+      "lendOrgCnt180": -1,
+      "paidLendGoodToBadCnt1080": -1,
+      "xdgsQueryCnt90": 0,
+      "lendAcctCnt180": -1,
+      "xdgsLendSumAmt1080": -1,
+      "jrgsLendSumAmt270": -1,
+      "revolvLendAcctCntHis": -1,
+      "lendAvgAmt90": -1,
+      "queryOrgCnt270": 1,
+      "jrgsQueryCnt270": 0,
+      "bhGscore23": 614,
+      "bhGscore21": 546,
+      "bhGscore25": 595
     },
     "bairong_v2": {
-      "bftl_id_m6_nbank_passnum": "1",
-      "bftl_id_m6_nbank_passorg": "2",
-      "bftl_cell_m6_nbank_passnum": "1",
-      "bftl_cell_m6_nbank_passorg": "1",
-      "bfscoreintegrated": "96.5",
-      "cpusereva_insA9": "144",
-      "cpusereva_insA8": "0",
-      "cpusereva_insA7": "0",
-      "cpusereva_insA6": "25",
-      "cpusereva_insA5": "",
-      "cpusereva_insA18": "0",
-      "cpusereva_insA4": "0.25",
-      "cpusereva_insA17": "",
-      "cpusereva_insA3": "0.25",
-      "cpusereva_insA2": "49",
-      "cpusereva_insA19": "81",
-      "cpusereva_insA1": "25",
-      "Flag_custportrait_fz": "1",
-      "cpusereva_insA14": "",
-      "cpusereva_insA13": "",
-      "cpusereva_insA16": "",
-      "cpusereva_insA15": "",
-      "cpusereva_insA10": "36",
-      "cpusereva_insA21": "",
-      "cpusereva_insA20": "",
-      "cpusereva_insA12": "",
-      "cpusereva_insA11": ""
+      "bfscoreintegrated": 97.9
+    },
+    "leyue": {
+      "hospitalIcdScore": "0/0/0/0/0",
+      "hospitalCostScore": "-1/-1/-1/-1/-1",
+      "hospitalFrequencyScore": "0/0/0/0/0",
+      "hospitalHospitalScore": ""
     }
   }
 }

@@ -12,7 +12,7 @@ import java.util.Map;
 public class TestCl {
     public static void main(String[] args) {
 
-        String name = "changcheng_cl_v001001.av";
+        String name = "cl_v001002.av";
 
         String av = FileUtil.
                 readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\CL001001\\" + name,
@@ -141,7 +141,11 @@ public class TestCl {
 
 
         Object execute1 = compile1.execute(map);
-        System.out.println(execute1);
+
+
+        TkeClaimScore tkeClaimScore = JacksonUtil.parseObject(execute1, TkeClaimScore.class);
+
+        System.out.println(tkeClaimScore);
 
     }
 }

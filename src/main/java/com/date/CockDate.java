@@ -23,7 +23,7 @@ public class CockDate {
                 "VALUES";
 
         StringBuilder stringBuilder = new StringBuilder();
-        for (int i = 1; i <= 150; i++) {
+        for (int i = 1; i <= 10; i++) {
 //            System.out.println(localDateTime.format(formatter));
 //            stringBuilder.append("('e92309d0927c4b4391274a7b8c9783d4', 10, 2, '16c1b329eae041b5809c372de8a3baff', null, 1, '16c1b329eae041b5809c372de8a3baff', '").append(localDateTime.format(formatter)).append("', null, null, '0'),").append("\n");
              stringBuilder.append("('71006780bd84459c9dfa5dfe6a3cb211', 1, null, 1, null, '71006780bd84459c9dfa5dfe6a3cb211', '").append(startDate.format(formatter)).append("', null, null)").append(",").append("\n");
