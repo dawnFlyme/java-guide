@@ -1,5 +1,6 @@
 package com.util;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
@@ -21,6 +22,7 @@ public class JacksonUtil {
     static ObjectMapper objectMapper = new ObjectMapper();
 
     static {
+        objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
         objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);// 允许pojo中有在json串中不存在的字段
         objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);// 忽略空bean转json错误
         objectMapper.configure(JsonParser.Feature.ALLOW_COMMENTS, true);// 允许有注释

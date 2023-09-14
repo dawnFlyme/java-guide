@@ -5,6 +5,10 @@ import org.apache.commons.codec.binary.Base64;
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.Mac;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import javax.xml.bind.DatatypeConverter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -222,15 +226,18 @@ public class LongRSA {
         return signature.verify(Base64.decodeBase64(sign.getBytes()));
     }
 
-    public static void main(String[] args) {
-        // 易联众公钥
-      String ylz_pubKey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCD97yv/nB3KGtNJpcVq6YJIgGC3hq22B//LsIS4zhUCQ531MYWMD/z980RE6RNDGJroPbeCshcPG5guxWrKvIYK35GAm4N1gta80QXSEbvIQbU+K1TbatY19TpzBRBUKy0+JkyaG8wIg7tSXq0MeBgbvKsNXaSF94IJ/AadQKUQQIDAQAB";
-        // bee公钥
-         String bee_pubKey = "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCDMJrDsPIUdhWSiWaa67/j+1lEifwbZOG5jj/21giPlWG4QHm4YIC2KxpbcaaTUotpzjcvM350XIylO74LQ6Bfsb/RobJl5DuB2qqt/Z3I5pPZtk86Cbou5m5CYqRH+KBJem9IhGb2gOCZvZm+KwbFQOcrprtV2RA27fi9rJ+tJQIDAQAB";
-        // bee私钥
-      String bee_priKey = "MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBAIMwmsOw8hR2FZKJZprrv+P7WUSJ/Btk4bmOP/bWCI+VYbhAebhggLYrGltxppNSi2nONy8zfnRcjKU7vgtDoF+xv9GhsmXkO4Haqq39ncjmk9m2TzoJui7mbkJipEf4oEl6b0iEZvaA4Jm9mb4rBsVA5yumu1XZEDbt+L2sn60lAgMBAAECgYBijRC2ESbJ2Cs8eZtqpc7xJNBafI22xoILMqE6fG7R7hYKo+TMbTJDpv2V1DqeUVQJl7A89SH5p8zAE7EgJR1DqNhmvOOAq8O2DQhRYwNiRheML+sMQ4Yy2iEP0EpewrfBLgdoTeOoh62lGLuY0CCDhiF2ykJJhewRVGsESP87wQJBAO8CGIylwpDfpGWq0/aXTJbVLk6QmvQsAQZMXFTilcluROEogCvn/vDy9VHfTCOVF9WLsaEkW1Cs1/5GceGipw8CQQCMhDxCAZXZ80adhnlgME6A3RuvAfLJ6mmcI61jkF1WblDxwSJBTgNmi/wUCLoEe87/LJGsGtPi4OD43gNOgYiLAkBx0gOy5zWTHI4DxKiQpFja88bLr127rkEGqNLHseg3NwYiW9E+F4t3X5yoUrjFsTjaf14mKVQ7RTTPaOjO1VDNAkAAyf1MoZWl06fh2o9z6tGGB7fQE8K5P4e4SLsAhB8CDTyHHv6CP13lhYO02ReyTr+qzyVCQiROcdTRkO2T00ZhAkEAt2oNAUvmu4DnWcNaXZnYdTXAPMnLVJ0wpdCQw6e3ZRvYBHG1PBPcmffi4SNfpMdfMCkqlZZQrvyC3vpHGyme+w==";
 
 
+    //HmacSHA1签名方法
+    public static String hmacSHA1Sign(String encryptText, String secretKey) throws Exception {
+        byte[] keyBytes = Base64.decodeBase64(secretKey);
+        SecretKey signingKey = new SecretKeySpec(keyBytes,"HmacSHA1");
+        Mac mac = Mac.getInstance("HmacSHA1");
+        mac.init(signingKey);
+        byte[] text = encryptText.getBytes(StandardCharsets.UTF_8);
+        byte[] digest = mac.doFinal(text);
+        return DatatypeConverter.printBase64Binary(digest);
     }
+
 
 }

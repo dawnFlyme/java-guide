@@ -1,6 +1,6 @@
 package com.aviator.expression;
 
-import com.aviator.V003002.icdconvert.IcdConvertUtils;
+import com.aviator.V003002.score_mapping.IcdConvertUtilsV2;
 import com.googlecode.aviator.runtime.function.AbstractFunction;
 import com.googlecode.aviator.runtime.function.FunctionUtils;
 import com.googlecode.aviator.runtime.type.AviatorObject;
@@ -26,10 +26,6 @@ public class IcdConvertFunction extends AbstractFunction {
         String icdScore = FunctionUtils.getStringValue(arg2, env);
 
 
-        System.out.println("icdConvert call ruleCode is" +ruleCode+", icdScore is "+ icdScore);
-
-
-
         icdScore = icdScore.replaceAll("0+$", "");
 
 
@@ -37,7 +33,13 @@ public class IcdConvertFunction extends AbstractFunction {
             return new AviatorString("-1");
         }
 
-        return new AviatorString(IcdConvertUtils.getMappingScore(ruleCode, icdScore));
+        String mappingScore = IcdConvertUtilsV2.getMappingScore(ruleCode, icdScore);
+
+
+        System.out.printf("icdConvert after mapping,ruleCode is %s , icdScore is %s,mappingScore is %s%n",ruleCode, icdScore, mappingScore);
+
+
+        return new AviatorString(mappingScore);
     }
 
 

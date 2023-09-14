@@ -48,4 +48,8 @@ public class ClaimUtils {
     public static String getMappingValue(String ruleSourceCode, String keyScore) {
         return CLAIM_CONVERT_MAP.get(ruleSourceCode).getOrDefault(keyScore, null);
     }
+
+    public static Map<String, String> getCostMappingMap() {
+        return CLAIM_CONVERT_MAP.get(ClaimConvertEnum.COST.getCode());
+    }
 }

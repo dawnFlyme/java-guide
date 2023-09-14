@@ -1,20 +1,26 @@
 package com.date;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Month;
+import java.time.Period;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.ChronoField;
 import java.time.temporal.TemporalAccessor;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 public class DateStr {
     public static void main(String[] args) {
 
         //status=0;serialNo=20220905102142464-EJB3lw-QGTNW-3254;reqSerialNo=100293426088;timestamp=1662344504;error=null;
-
 
         String serialNo = "20220905102142464";
         long timestamp = 1662344504L;
@@ -27,6 +33,20 @@ public class DateStr {
 
         System.out.println("startTime:"+startTime.format(formatter));
         System.out.println("endTime:"+endTime.format(formatter));
+
+        DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("yyyy-MM");
+        final Month month = LocalDate.now().getMonth();
+
+        System.out.println(LocalDate.now().format(formatter2));
+        System.out.println(startTime.format(formatter2));
+
+        LocalDate now = LocalDate.now();
+        LocalDate date = LocalDate.parse("2021-11-30", DateTimeFormatter.ofPattern("yyyy-M-d"));
+        System.out.println(date.getMonth());
+        System.out.println(now.getYear() == date.getYear());
+        System.out.println(now.getMonth().getValue() == date.getMonth().getValue());
+
+
     }
 
 

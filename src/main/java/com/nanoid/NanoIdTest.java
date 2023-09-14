@@ -1,14 +1,16 @@
 package com.nanoid;
 
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.crypto.SecureUtil;
+import cn.hutool.crypto.digest.MD5;
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
 
-import java.security.Timestamp;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.util.UUID;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class NanoIdTest {
 
@@ -17,12 +19,24 @@ public class NanoIdTest {
         String id = NanoIdUtils.randomNanoId(); // "ku-qLNv1wDmIS5_EcT3j7"
 
 
-        for (int i = 0; i < 10; i++) {
-            System.out.println(IdUtil.simpleUUID());
 
-            System.out.println(NanoIdUtils.randomNanoId(NanoIdUtils.DEFAULT_NUMBER_GENERATOR,NanoIdUtils.DEFAULT_ALPHABET,32));
-        }
 
+        final String beeTech = MD5.create().digestHex("BeeTech");
+
+        System.out.println(beeTech);
+
+        final char[] ALPHABET = ("0123456789").toCharArray();
+
+
+        List<String> sentence = Collections.synchronizedList(new ArrayList<>());
+
+
+        IntStream.range(0,10)
+                .forEach(x -> sentence.add(NanoIdUtils.randomNanoId(NanoIdUtils.DEFAULT_NUMBER_GENERATOR,ALPHABET,12)));
+
+
+        System.out.println(sentence);
+        System.out.println(SecureUtil.hmacSha1("123adad").digestHex("sssssda1312312312"));
 
 
     }

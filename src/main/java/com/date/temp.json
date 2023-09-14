@@ -1,0 +1,5 @@
+{
+  "claimMedexInfo": {"icd":[{"icdName": "","costRange": ""}],"hospital": ""},
+  "claimFinanceInfo": {"bfScore": 0.0,"idPassOrg": 1,"cellPassOrg": 2,"idPassNum": 1,"cellPassNum": 1,"lendOrgCnt": 1,"lendAcctCnt": 1,"cntLoanOrg": 1,"cntLoanNum": 1,"cheatNameHit": "1","bhRiskScore": 6.2},
+  "claimBehaviorInfo": {"antifraud_01": 1,"antifraud_02": 1,"antifraud_03": 1,"antifraud_04": 1,"antifraud_05": 1,"antifraud_06": 1,"antifraud_07": 1,"antifraud_08": 1,"antifraud_09": 1,"antifraud_10": 1,}
+}

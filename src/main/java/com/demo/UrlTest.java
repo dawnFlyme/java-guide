@@ -25,8 +25,25 @@ public class UrlTest {
 
 
         System.out.println(finalUrl);
-
+        System.out.println( getUrl(""));
     }
+
+    public static String getUrl(String url){
+         url = "http://testai.ihasl.com/bservice/hasl/nb/risk/pdf/238e77e01dc44800aae376041f08304b/v2";
+
+
+        final String[] split = url.split("/");
+
+        final String orderId = split[split.length - 2];
+        System.out.println(orderId);
+
+
+        String acckey = "fz";
+        String accsecret = "f35db25e63440c7cd0543e9f4cc8660a";
+        String haslsign = DigestUtils.sha1Hex(acckey + accsecret + orderId).toLowerCase(Locale.ROOT);
+        return url + "?acckey=" + acckey + "&sign=" + haslsign;
+    }
+
 
     public static String getUrl(String url, String key) {
         try {

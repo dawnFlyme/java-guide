@@ -13,9 +13,9 @@ public class CI001002_Test {
 
 
 //        String name = "ci_v001002.av";
-        String name = "ci.av";
+        String name = "ds_rule.av";
 
-        String ci_v001002 = FileUtil.readString("F:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
+        String ci_v001002 = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\" + name,
                 "utf-8");
 
 
@@ -23,20 +23,8 @@ public class CI001002_Test {
 
         Map<String, Object> params = new HashMap<>();
 
-        Double[] yibao = {37.35};
-        Double[] tongdun = {44.0};
-        Double[] baihang = {564.00};
-        Double[] jindou = {0.00,0.00};
-        Double[] yilianzhong = {52.8894,44.9994};
-        Double[] br = { 61.4459,0.0};
-        params.put("yibao",yibao);
-        params.put("tongdun",null);
-        params.put("yilianzhong",null);
-        params.put("baihang",null);
-        params.put("yikang",null);
-        params.put("jindou",null);
-        params.put("bairong",br);
-        params.put("haisheng",null);
+
+        params.put("age",12);
         Expression compile1 = AviatorEvaluator.compile(ci_v001002);
         Object execute1 = compile1.execute(params);
         System.out.println("av:" + execute1);

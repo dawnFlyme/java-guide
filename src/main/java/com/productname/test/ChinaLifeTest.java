@@ -37,10 +37,10 @@ public class ChinaLifeTest {
 
         final People people = People.builder().name("张晓飞").idCard("413026199503180933").phone("15201243425")
                 .idMd5(MD5.create().digestHex("413026199503180933")).nameMd5(MD5.create().digestHex("张晓飞")).phoneMd5(MD5.create().digestHex("15201243425"))
-                .birthday("1995/03/18").insureProvince("41").sex("1").build();
+                .birthday("1995/03/18").insureProvince("50").sex("1").build();
 
 
-        Company company = CompanyData.buildCompany("chinalife", "prod", "CI003001");
+        Company company = CompanyData.buildCompany("chinalife", "test", "CI003001");
 
 
         String Url = CompanyData.getUrl(company, "dev");
@@ -75,7 +75,7 @@ public class ChinaLifeTest {
         jsonObject.remove("digest");
 
 
-        jsonObject.putOpt("productNumber", "TKE3011");
+        jsonObject.putOpt("productNumber", "TKE1022,TKE3011");
         jsonObject.putOpt("idAes", "BKNo1ow30NOEZ5eBovlY2eP5+5mEV0x7Vd2Flv6Ix7k=");
         jsonObject.putOpt("nameAes", "osLk+pDw1klNQGD/PQIg3Q==");
         jsonObject.putOpt("phoneAes", "Jxpz+4HIz79HTgaLNbrgmQ==");
@@ -114,10 +114,10 @@ public class ChinaLifeTest {
 
         System.out.println(jsonObject.toStringPretty());
 
-//        String sm4Key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
+        String sm4Key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
 
         //prod
-        String sm4Key = "DC29886F96FFA3DF2786F18166958EF5";
+//        String sm4Key = "DC29886F96FFA3DF2786F18166958EF5";
 
 
         String encryptEcb = Sm4Util.encryptECB(sm4Key, jsonObject.toString());

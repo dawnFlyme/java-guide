@@ -1,0 +1,226 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##1、亿保创元的寿险模型
+##2、金豆v3
+##3、易联众
+##4、乐约健康v2
+############################################################################
+
+println(" start medex_v004002 ... ");
+
+
+### 转换后的icd参与计算
+let icdConverts = seq.set();
+
+##获取三年icd数据分数已被floor
+fn getIcdScore(icdScore) {
+    let scoreSet = seq.set();
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|",-1);
+      if(icdArr != nil){
+        ## 解析三年的Icd
+        let  icdThree = icdArr[2];
+        if(icdThree != nil){
+           let icds = string.split(icdThree,"/",-1);
+           for x in icds {
+               if(x != nil && string.length(x) != 0){
+                let convertScore = icdConvert('medex_three',x);
+                seq.add(icdConverts,decimal(convertScore));
+                seq.add(scoreSet,decimal(convertScore));
+               }
+           }
+        }
+
+        ## 解析五年的Icd
+        let  icdFive = icdArr[4];
+          if(icdFive != nil){
+              let icds = string.split(icdFive,"/",-1);
+              for x in icds {
+                 if(x != nil && string.length(x) != 0){
+                 let convertScore = icdConvert('medex_five',x);
+                 seq.add(icdConverts,decimal(convertScore));
+              }
+           }
+        }
+      }
+    }
+    return scoreSet;
+}
+
+## 获取icd三年中最大分数值
+fn maxIcdScore(icds) {
+    let max = seq.max(icds) != nil ? seq.max(icds) : -1.0;
+    return max > 0 ? floor(max) : -1 ;
+}
+
+##type为1 icd三年评分中只有<40分的
+##type为2 icd三年数据中同时有<40分和>=40分
+##type为3 icd三年数据中只有>=40分的
+fn icdSpecificJudge(icds,type){
+
+     let icdsLen  = count(icds);
+
+     if(icdsLen == 0){
+        return false;
+     }
+
+     ##获取最大值以及最小值
+     let minIcd = seq.min(icds);
+     let maxIcd = seq.max(icds);
+
+     if(type == 1){
+        return minIcd < 40.0 && maxIcd < 40.0;
+     }
+
+     if(type == 2){
+        return minIcd < 40.0 && maxIcd >= 40.0;
+     }
+
+     if(type == 3){
+        return minIcd >= 40.0 && maxIcd >= 40.0;
+     }
+
+     return false;
+}
+
+##获取cost三年评分
+fn getCostScore(scoreStr) {
+    if(scoreStr!=nil){
+      let score = string.split(scoreStr,"/",-1);
+      let threeScore =  score[2];
+      if(threeScore != nil && string.length(threeScore) != 0){
+         return decimal(threeScore);
+      }
+    }
+    return -1;
+}
+
+
+
+##cost评分（考虑三年的数据，cost为0的，不进行如下计算）：
+##——如果icd三年评分中只有<40分的，max（三年内累计cost/1000-5，0），再加y
+##——如果icd三年数据中同时有<40分和>=40分，三年内累计cost/1000+15，再加y
+##——如果icd三年数据中只有>=40分的，三年内累计cost/1000+30，再加y，向下取整，再加y
+fn calcCostScore(icdScore,icds,originalCostScore){
+   let costScore = getCostScore(originalCostScore);
+
+   if(costScore > 0){
+      if(icdSpecificJudge(icds,1)){
+         return floor(max(costScore/1000 - 5.0,5));
+      }
+
+      if(icdSpecificJudge(icds,2)){
+         return floor(max(costScore/1000 + 15.0,5));
+      }
+
+      if(icdSpecificJudge(icds,3)){
+         return floor(max(costScore/1000 + 30.0,5));
+      }
+   }
+   return -1;
+}
+
+##计算fre评分
+##——如果icd三年数据中只有<40分的，fre评分=max(icd评分，5)，再加z
+##——如果icd三年数据中同时有<40分和>=40分, 取值=min(50+(fre三年数据-5)*4,59)，再加z
+##——如果icd三年数据中只有>=40分的, 取值=min(50+(fre三年数据-4)*4,64)，再加z
+fn calcFreScore(icdScore,icds,originalFreScore){
+
+   ## 如果icd三年数据中只有<40分的
+   if(icdSpecificJudge(icds,1)){
+       return floor(max(icdScore,5));
+   }
+
+   ##获取fre三年数据
+   let freScoreThree = getFreScore(originalFreScore,3);
+   if(icdSpecificJudge(icds,2)){
+      let tempScore1 = 50 + (freScoreThree - 5) * 4;
+      return floor(min(tempScore1,59));
+   }
+
+   if(icdSpecificJudge(icds,3)){
+      let tempScore2 = 50 + (freScoreThree - 4) * 4;
+      return floor(min(tempScore2,64));
+   }
+
+   return -1;
+}
+
+
+###调整金豆V2分数  x=0.9996，y=0.8896，z=0.8996
+let jd_icdx = -1.0;
+let jd_costy = -1.0;
+
+###调整金豆v3数据 取ICD评分
+if (jindou_v3 != nil) {
+   ##icd评分
+   if(jindou_v3.hospitalIcdScore != nil){
+     let icds =  getIcdScore(jindou_v3.hospitalIcdScore);
+     jd_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9996M) : -1.0;
+
+     ###cost评分：
+     if(jindou_v3.hospitalCostScore != nil){
+        jd_costy = calcCostScore(jd_icdx,icds,jindou_v3.hospitalCostScore);
+        jd_costy = jd_costy > 0 ?  (jd_costy + 0.8896M) : -1.0;
+     }
+   }
+}
+println("jd_icdx = " + jd_icdx);
+println("jd_costy = " + jd_costy);
+
+###调整易联众分数 x=0.9994，y=0.8894，z=0.8994
+let ylz_icdx = -1.0;
+let ylz_costy = -1.0;
+if (yilianzhong != nil) {
+    ##icd评分
+   if(yilianzhong.hospitalIcdScore != nil){
+       let icds =  getIcdScore(yilianzhong.hospitalIcdScore);
+       ylz_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9994M) : -1.0;
+
+       ###cost评分：
+       if(yilianzhong.hospitalCostScore != nil){
+         ylz_costy = calcCostScore(ylz_icdx,icds,yilianzhong.hospitalCostScore);
+         ylz_costy = ylz_costy > 0 ?  (ylz_costy + 0.8894M) : -1.0;
+       }
+   }
+}
+
+
+###调整乐约分数 x=0.9991，y=0.8891，z=0.8991
+let ly_icdx = -1.0;
+let ly_costy = -1.0;
+if (leyue_v2 != nil) {
+    ##icd评分
+   if(leyue_v2.hospitalIcdScore != nil){
+       let icds =  getIcdScore(leyue_v2.hospitalIcdScore);
+       ly_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9991M) : -1.0;
+
+       ###cost评分：
+       if(leyue_v2.hospitalCostScore != nil){
+         ly_costy = calcCostScore(lt_icdx,icds,leyue_v2.hospitalCostScore);
+         ly_costy = ly_costy > 0 ?  (ly_costy + 0.8891M) : -1.0;
+       }
+   }
+
+}
+println("ly_icdx = " + ly_icdx);
+println("ly_costy = " + ly_costy);
+
+
+
+##计算结果1-医疗评分：
+  ##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
+  ##（2）计算结果1=纳入计算范畴的医疗各数据源的调整后的评分取最大值；如果没有任何数据符合计算范畴，取5
+let scorelist1 = seq.list(jd_icdx, jd_costy,ylz_icdx, ylz_costy, ly_icdx, ly_costy);
+
+let finalScore = -1.0;
+
+let tmpMax1 =  seq.max(scorelist1);
+if (tmpMax1 < 0.0) {
+     finalScore = floor(rand()*23 +5);
+}else{
+     finalScore = tmpMax1;
+}
+
+println("finalScore = " + finalScore);
+return finalScore;

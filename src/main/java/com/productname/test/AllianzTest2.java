@@ -23,9 +23,15 @@ public class AllianzTest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company =CompanyData.buildCompany("allianz", "test","CI003001D");
+        Company company =CompanyData.buildCompany("hasl", "test","CI005001D");
 
         String Url = CompanyData.getUrl(company, "test");
+
+
+
+        String request = "idMd5=642cf942e9c1dcd14993844294f9943f;socialIdentity=2;nameMd5=c36f7788177902eb7b9312335c03181d;phoneMd5=c32314be96ce920cc3f850278361d826;sex=0;productName=恒安标准贝享福重大疾病保险（互联网）;idAes=bGCLg7nJLq32V2RORr2TQUp7dI3Nkdfqqdse+X4W3Eo=;nameAes=xBmObwq/USo/CxseyUzU7A==;birthday=2015/03/18;phoneAes=0Cwzlt+XpdiLYu/HkGrRPg==;reqSerialNo=b5145e34eed611ed9471525400a70052;insurePolicy=;effectiveTime=;insureProvince=13;channel=1;channelName=个险业务;insureCity=1300;occupationName=;occupationGrade=;securityYearsLimit=;payYearsLimit=;digest=D3A22237EC27058AE4728182100675F9;timestamp=1683684144;authorAgreementUrl=http://172.19.70.202/bservice/hasl/nb/risk/pdf/b5066b5deed611edbb0b525400a70052/v2;";
+
+
 
 
 

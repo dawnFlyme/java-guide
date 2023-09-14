@@ -21,59 +21,41 @@ public class JsoTest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("changcheng", "test", "L003002");
+        Company company = CompanyData.buildCompany("taipingcai", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "test");
 
 
-        String str = "{\n" +
-                "  \"payYearsLimit\": \"1\",\n" +
-                "  \"authorAgreementUrl\": \"https://xxxxx/xxx.pdf\",\n" +
-                "  \"productName\": \"长城爱永随终身寿险\",\n" +
-                "  \"phoneMd5\": \"bb3e7eff7e6352b2ccff3d364616124b\",\n" +
-                "  \"nameMd5\": \"adefbddf78b99e16a2679f02c2e2378e\",\n" +
-                "  \"sex\": \"0\",\n" +
-                "  \"occupationName\": \"企业经理\",\n" +
-                "  \"insureCity\": \"1100\",\n" +
-                "  \"securityYearsLimit\": \"9\",\n" +
-                "  \"nameAes\": \"0BBO5WgyCqNSQ1WK09/E+Q==\",\n" +
-                "  \"timestamp\": \"1658737866488\",\n" +
-                "  \"digest\": \"19EF976ECFEFAD26A3D929120833909A\",\n" +
-                "  \"channel\": \"1\",\n" +
-                "  \"insureProvince\": \"1100\",\n" +
-                "  \"reqSerialNo\": \"100219857288\",\n" +
-                "  \"birthday\": \"1993-10-10\",\n" +
-                "  \"productCode\": \"00005\",\n" +
-                "  \"idAes\": \"7mSwUZNePMeqsu2ecX5Ow4gQKQXrFwC6UzpL6YP27v8=\",\n" +
-                "  \"phoneAes\": \"KxCj3pYZ3O4ENKqa7gZHKw==\",\n" +
-                "  \"idMd5\": \"1da326c562d59f0264c1f68e5eee1076\",\n" +
-                "  \"socialIdentity\": \"0\",\n" +
-                "  \"channelName\": \"个险业务\",\n" +
-                "  \"insurePolicy\": \"\",\n" +
-                "  \"effectiveTime\": \"\",\n" +
-                "  \"occupationGrade\": \"1\"\n" +
-                "}";
+        String str = "{\"authorContent\":\"敏感个人信息授权书本人已认真阅读并理解《太平财产保险有限公司个人客户信息处理规则》，并已得知处理本人敏感个人信息的必要性以及对本人权益的影响（参见《中华人民共和国个人信息保护法》第三十条），同意授权太平财产保险有限公司、太平财产保险有限公司服务供应商按照《太平财产保险有限公司个人客户信息处理规则》处理本人敏感个人信息。本授权自本授权书签署时生效、具有独立法律效力，如保险合同不成立，本授权自动废止。\",\"birthday\":\"1990/03/07\",\"channel\":\"1\",\"digest\":\"6450CEB1AC4AF9C36ABBC13EB46F8889\",\"idAes\":\"Bu5MRosgg8u9C2dGZcC+9jftP3XGTyqDQVcVkxXzC/s=\",\"idMd5\":\"949b21604132daf40a6abdb40769a32f\",\"insureCity\":\"3501\",\"insureProvince\":\"35\",\"modelNumber\":\"M\",\"nameAes\":\"z5utnBMkcvzzQpZIiJikgA==\",\"nameMd5\":\"fef999255f9d2e30987c9ef3c42e6176\",\"phoneAes\":\"6qjesbe/VtwdBFnwHqGAeQ==\",\"phoneMd5\":\"128853149ae624502746bc4130aa9a04\",\"productName\":\"太平“住院保”医疗保险计划单\",\"sex\":\"0\",\"timestamp\":\"1694678907859\"}";
 
 
-        final JSONObject jsonObject = JSONUtil.parseObj(str);
+        final JSONObject jsonObject = JSONUtil.parseObj(str,true);
 
 
         jsonObject.remove("digest");
+//        jsonObject.remove("name");
+//        jsonObject.remove("id");
 
 
 
 
         StringBuilder stringBuilder = new StringBuilder();
+        StringBuilder stringBuilderKey = new StringBuilder();
         Object[] arr = jsonObject.keySet().toArray();
         Arrays.sort(arr);
         for (Object key : arr) {
             if (StrUtil.isNotBlank((String) jsonObject.get(key)) && !"timestamp".equals(key) && !"authorAgreementFile".equals(key)) {
                 stringBuilder.append(jsonObject.get(key)).append("_");
+                stringBuilderKey.append(key).append("_");
             }
         }
         stringBuilder.append(jsonObject.get("timestamp")).append("_").append(company.getAppKey());
+
+        System.out.println(stringBuilder);
         String signByMd5 = DigestUtils.md5Hex(stringBuilder.toString()).toUpperCase();
+
+        System.out.println(signByMd5);
 
         jsonObject.putOpt("digest", signByMd5);
 

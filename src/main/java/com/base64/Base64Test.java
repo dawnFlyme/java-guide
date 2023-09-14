@@ -16,7 +16,9 @@ import java.util.Base64;
 public class Base64Test {
     public static void main(String[] args) throws Exception {
 
-        String base64 = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\base64\\base64file.txt", StandardCharsets.UTF_8);
+        String base64 = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\base64\\png.txt", StandardCharsets.UTF_8);
+
+//        String base64 = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\tkbase64.txt\\base64file.txt", StandardCharsets.UTF_8);
 
         base64 = base64.replaceAll("\\n", "").replaceAll("\\r", "");
 
@@ -27,7 +29,7 @@ public class Base64Test {
 //        System.out.println(decode);
 
 
-        String filePath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\base64\\test.pdf";
+        String filePath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\base64\\feng.png";
 
         //下载文件
         decryptByBase64(decode, filePath);

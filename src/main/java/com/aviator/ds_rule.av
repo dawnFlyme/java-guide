@@ -1,0 +1,12 @@
+## 数据源exclude  规则
+let excludeList = seq.list();
+
+### 年龄奇偶判断是否调用
+if(age != nil){
+    if (age % 2 == 0) {
+       seq.add(excludeList, 'bairong_v2');
+       seq.add(excludeList, 'baihang_alpha');
+       seq.add(excludeList, 'haina');
+    }
+}
+return excludeList;+

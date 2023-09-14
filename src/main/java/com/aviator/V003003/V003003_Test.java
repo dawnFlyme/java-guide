@@ -22,7 +22,7 @@ public class V003003_Test {
 
 
 
-        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v003003\\picc_ci_v003003.av";
+        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\v003003\\pa_v003005.av";
 
 
         AviatorInit.Init();

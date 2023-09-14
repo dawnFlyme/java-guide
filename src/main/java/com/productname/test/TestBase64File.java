@@ -47,7 +47,7 @@ public class TestBase64File {
         jsonObject.remove("digest");
 
 
-        jsonObject.putOpt("authorAgreementFile", FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\base64\\png.txt",StandardCharsets.UTF_8).replaceAll("\\n", "").replaceAll("\\r", ""));
+//        jsonObject.putOpt("authorAgreementFile", FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\tkbase64.txt\\png.txt",StandardCharsets.UTF_8).replaceAll("\\n", "").replaceAll("\\r", ""));
 
 
         StringBuilder stringBuilder = new StringBuilder();

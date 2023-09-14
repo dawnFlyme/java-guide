@@ -28,6 +28,7 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new IcdConvertFunction());
         AviatorEvaluator.addFunction(new ClaimConvertFunction());
         AviatorEvaluator.addFunction(new HospitalConvertFunction());
+        AviatorEvaluator.addFunction(new CostAmountConvertFunction());
 //        AviatorEvaluator.addFunction(new PlusFunction());
 //        AviatorEvaluator.addFunction(new MapFunction());
     }

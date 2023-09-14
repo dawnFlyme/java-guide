@@ -1,0 +1,923 @@
+{
+  "area": [
+    {
+      "insure_province" : 11,
+      "insure_city" : 1101
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1301
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1302
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1303
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1304
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1305
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1306
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1308
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1309
+    },
+    {
+      "insure_province" : 13,
+      "insure_city" : 1311
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1401
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1402
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1404
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1405
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1407
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1408
+    },
+    {
+      "insure_province" : 14,
+      "insure_city" : 1410
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1501
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1502
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1504
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1505
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1506
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1507
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1508
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1509
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1522
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1525
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1526
+    },
+    {
+      "insure_province" : 15,
+      "insure_city" : 1529
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2101
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2102
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2103
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2104
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2107
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2108
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2109
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2110
+    },
+    {
+      "insure_province" : 21,
+      "insure_city" : 2114
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2201
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2202
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2203
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2205
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2206
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2207
+    },
+    {
+      "insure_province" : 22,
+      "insure_city" : 2224
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2301
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2302
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2303
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2305
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2306
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2307
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2310
+    },
+    {
+      "insure_province" : 23,
+      "insure_city" : 2311
+    },
+    {
+      "insure_province" : 31,
+      "insure_city" : 3101
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3201
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3202
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3203
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3205
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3206
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3208
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3209
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3210
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3211
+    },
+    {
+      "insure_province" : 32,
+      "insure_city" : 3213
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3301
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3302
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3303
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3304
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3305
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3306
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3307
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3308
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3309
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3310
+    },
+    {
+      "insure_province" : 33,
+      "insure_city" : 3311
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3401
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3402
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3403
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3404
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3405
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3406
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3408
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3410
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3411
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3412
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3413
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3415
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3416
+    },
+    {
+      "insure_province" : 34,
+      "insure_city" : 3418
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3501
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3502
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3503
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3504
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3505
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3506
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3507
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3508
+    },
+    {
+      "insure_province" : 35,
+      "insure_city" : 3509
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3601
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3602
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3603
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3604
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3605
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3606
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3607
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3608
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3609
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3610
+    },
+    {
+      "insure_province" : 36,
+      "insure_city" : 3611
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4201
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4202
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4203
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4205
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4206
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4207
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4208
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4209
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4210
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4212
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4213
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4228
+    },
+    {
+      "insure_province" : 42,
+      "insure_city" : 4290
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4301
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4302
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4303
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4304
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4305
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4306
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4307
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4308
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4309
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4310
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4311
+    },
+    {
+      "insure_province" : 43,
+      "insure_city" : 4313
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4401
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4402
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4403
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4404
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4405
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4406
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4407
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4408
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4409
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4412
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4413
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4414
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4415
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4416
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4417
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4418
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4419
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4420
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4451
+    },
+    {
+      "insure_province" : 44,
+      "insure_city" : 4452
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4501
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4502
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4503
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4504
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4505
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4506
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4507
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4508
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4509
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4511
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4512
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4513
+    },
+    {
+      "insure_province" : 45,
+      "insure_city" : 4514
+    },
+    {
+      "insure_province" : 46,
+      "insure_city" : 4601
+    },
+    {
+      "insure_province" : 46,
+      "insure_city" : 4602
+    },
+    {
+      "insure_province" : 46,
+      "insure_city" : 4690
+    },
+    {
+      "insure_province" : 50,
+      "insure_city" : 5001
+    },
+    {
+      "insure_province" : 50,
+      "insure_city" : 5002
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5101
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5103
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5104
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5105
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5106
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5107
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5108
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5109
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5110
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5111
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5113
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5114
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5115
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5116
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5117
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5119
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5120
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5132
+    },
+    {
+      "insure_province" : 51,
+      "insure_city" : 5134
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5201
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5203
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5204
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5205
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5206
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5223
+    },
+    {
+      "insure_province" : 52,
+      "insure_city" : 5226
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5301
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5303
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5306
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5308
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5323
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5325
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5329
+    },
+    {
+      "insure_province" : 53,
+      "insure_city" : 5333
+    },
+    {
+      "insure_province" : 54,
+      "insure_city" : 5426
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6101
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6103
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6104
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6105
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6107
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6109
+    },
+    {
+      "insure_province" : 61,
+      "insure_city" : 6110
+    },
+    {
+      "insure_province" : 62,
+      "insure_city" : 6201
+    },
+    {
+      "insure_province" : 62,
+      "insure_city" : 6203
+    },
+    {
+      "insure_province" : 62,
+      "insure_city" : 6205
+    },
+    {
+      "insure_province" : 62,
+      "insure_city" : 6210
+    },
+    {
+      "insure_province" : 64,
+      "insure_city" : 6401
+    },
+    {
+      "insure_province" : 64,
+      "insure_city" : 6402
+    },
+    {
+      "insure_province" : 64,
+      "insure_city" : 6403
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6501
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6504
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6521
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6523
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6528
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6530
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6531
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6542
+    },
+    {
+      "insure_province" : 65,
+      "insure_city" : 6590
+    }
+  ]}

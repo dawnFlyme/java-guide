@@ -61,13 +61,16 @@ public class V001003_Test {
 
             Map<String, Object> param = toEnvMap(map);
 
+            System.out.println(JacksonUtil.toJsonStrWithFormat(param));
 
-            String avs = FileUtil.readString(new File(avPath + avScript), "utf-8");
 
-            Expression compile1 = AviatorEvaluator.compile(avs);
-            Double execute1 = (Double) compile1.execute(param);
 
-            result.putOpt(key, execute1);
+//            String avs = FileUtil.readString(new File(avPath + avScript), "utf-8");
+//
+//            Expression compile1 = AviatorEvaluator.compile(avs);
+//            Double execute1 = (Double) compile1.execute(param);
+//
+//            result.putOpt(key, execute1);
 
         }
 

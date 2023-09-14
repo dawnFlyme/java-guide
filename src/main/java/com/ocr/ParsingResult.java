@@ -12,7 +12,7 @@ public class ParsingResult {
     public static void main(String[] args) {
 
 
-        JSONObject jsonObject = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\result.json"), StandardCharsets.UTF_8);
+        JSONObject jsonObject = JSONUtil.readJSONObject(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\ocr\\111.json"), StandardCharsets.UTF_8);
 
 
         JSONArray results = jsonObject.getJSONArray("Results");
