@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 public class DealDetail {
     public static void main(String[] args) {
@@ -19,6 +20,8 @@ public class DealDetail {
         System.out.println(data.toStringPretty());
 
 
+        System.out.println(Optional.ofNullable(null).orElse("123"));
+
     }
 
     private static JSONObject dealLogAccessDetail(String str) {
@@ -31,5 +34,7 @@ public class DealDetail {
         });
         return data;
     }
+
+
 
 }

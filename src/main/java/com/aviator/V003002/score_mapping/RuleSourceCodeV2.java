@@ -3,13 +3,19 @@ package com.aviator.V003002.score_mapping;
 public enum RuleSourceCodeV2 {
 
     LIFE("life", "寿险规则"),
+    LIFE_V6("life_v6", "寿险V6分数对应"),
     CI("ci", "重疾险规则"),
+    CI_V6("ci_v6", "重疾V6分数对应"),
     PA("pa", "意外险规则"),
     MEDEX("medex", "医疗险规则"),
     CANCER("ca", "防癌险规则"),
     POLICY_CI("policy_ci", "投保人重疾险规则"),
+    KI("ki", "特定疾病-肾"),
+    PINGANCAI_PA("pac_pa", "平安财意外分数对应"),
     CI_SUB("ci_sub", "重疾次标分数对应"),
-    KI("ki", "特定疾病-肾");
+    MEDEX_V2("medex_v2", "医疗险V2分数对应规则"),
+    TAIPINGCAI_MEDEX("tpc_medex", "太平财医疗分数对应规则"),
+    ;
 
     private String code;
     private String info;

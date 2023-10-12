@@ -33,35 +33,33 @@ public class TkeTest {
 //        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "a24RE6K_6TbUvJRe";
         String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-        String iv = "lN3M+mN5iFg4yAg=";
 
 
 
 
 
-//
-//        peopleList.add(People.builder()
-//                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
-//                .birthday("1994/03/18").insureProvince("22").sex("1").build());
-//
-//        peopleList.add(People.builder()
-//                .name("周调吉").idCard("22010519760728141X").phone("15201243425")
-//                .birthday("1994/03/18").insureProvince("11").sex("1").build());
-//
 
-        peopleList.add(People.builder().name("张福建").idCard("350102199003077679")
-               .phone("15201243421").birthday("1991/01/01").insureProvince("35").insureCity("3501").sex("0").build());
+        peopleList.add(People.builder()
+                .name("晓飞").idCard("413026199503180933").phone("15201243425")
+                .birthday("1994/03/18").insureProvince("22").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
+                .birthday("1951/03/18").insureProvince("11").sex("1").build());
+
+
+//        peopleList.add(People.builder().name("张福建").idCard("350102199003077679")
+//               .phone("15201243421").birthday("1991/01/01").insureProvince("35").insureCity("3501").sex("0").build());
 
 //        peopleList.add(People.builder().name("杜兰柯").idCard("412822198706103471").phone("15201348597")
 //                .idMd5(MD5.create().digestHex("412822198706103471")).nameMd5(MD5.create().digestHex("杜兰柯")).phoneMd5(MD5.create().digestHex("15201348597"))
 //                .birthday("1987/06/10").insureProvince("41").sex("1").build());
 
 
-        Company company = CompanyData.buildCompany("taipingcai", "test", "A001001");
+        Company company = CompanyData.buildCompany("chinalife", "prod", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "prod");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
@@ -69,6 +67,8 @@ public class TkeTest {
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
+            jsonObject.putOpt("idMd5", "c994a4018c3086c22263a0d758174831");
+
 
 
 //            jsonObject.putOpt("insuredIdMd5", MD5.create().digestHex(people.getInsuredIdCard()));
@@ -146,8 +146,6 @@ public class TkeTest {
 
 //            System.out.println(DigestUtils.md5Hex("https://dev.allianz.com.cn/portal/Interface/iPad/AuthorizedUrl?transId=1&partner=AZCL&sign=D69C3605EEDEE207CF639658B4CE7249_2022/01/25_6_37269193726919_Vtz22Fcjv+jZbxw9gpHtpj0KuDEI3UsM5CjuV1Wtetc=_3e4fdafded4b4dd3a8c4e8c409ec3c18_3706_CMhpe4zhoSdipKEXKABEnw==_c4d4fdde10ba638089329d49d6865591_ftXpWwFLrJ9Y4PkLXMxIzw==_2c39367707dadeeb4fc1f2999dfbbfe2_NKmmAwC4ECVBqsOpiQ65Rg==_dcfd4c0b123dad164c9a9b071baebebe_37_0Q5GW0rmiDcsE+1vFitIyA==_621caeca95224ae897509bfd15ff9118_NKmmAwC4ECVBqsOpiQ65Rg==_dcfd4c0b123dad164c9a9b071baebebe_安联附加安心常伴少儿重大疾病保险_1_1658476220933_s1nzYAiqTh2mjdn9AliiCggxUxDYVvw2").toUpperCase());
         });
-
-//        System.out.println(params);
     }
 
 

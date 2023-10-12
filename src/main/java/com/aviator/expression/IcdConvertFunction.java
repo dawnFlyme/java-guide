@@ -25,19 +25,19 @@ public class IcdConvertFunction extends AbstractFunction {
         String ruleCode = FunctionUtils.getStringValue(arg1, env);
         String icdScore = FunctionUtils.getStringValue(arg2, env);
 
-
-        icdScore = icdScore.replaceAll("0+$", "");
-
+        System.out.printf("icdConvert call ruleCode is %s , icdScore is %s%n", ruleCode, icdScore);
 
         if (StringUtils.isBlank(icdScore)) {
             return new AviatorString("-1");
         }
 
+        int point = icdScore.indexOf(".");
+        icdScore = point >= 0 ? icdScore.replaceAll("0+$", "") : icdScore;
+
+
         String mappingScore = IcdConvertUtilsV2.getMappingScore(ruleCode, icdScore);
 
-
-        System.out.printf("icdConvert after mapping,ruleCode is %s , icdScore is %s,mappingScore is %s%n",ruleCode, icdScore, mappingScore);
-
+        System.out.printf("icdConvert after mapping , icdScore is %s,mappingScore is %s%n", icdScore, mappingScore);
 
         return new AviatorString(mappingScore);
     }

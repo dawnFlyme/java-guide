@@ -329,6 +329,23 @@ public class CompanyData {
         companyMap.put("xiaokang_prod" , xiaokangCompanyProd1);
 
 
+        String zhonghuiTestAppId = "IAvZcu4SCDiC0SD5";
+        String zhonghuiTestAppKey = "2VSU3SUL3SiQVuo09YAKAap7sJg8nr2D";
+
+        Company zhonghuiCompanyTest1 = new Company("test").setAppId(zhonghuiTestAppId).setAppKey(zhonghuiTestAppKey).setApiNo("A001001");
+        companyMap.put("zhonghui_test" , zhonghuiCompanyTest1);
+
+
+
+        String aigTestAppId = "IAmbaMJwZUIu1Qa5";
+        String aigTestAppKey = "7YTspmt6eCnbJkoKAIkcRI47vgrfuu2k";
+
+        Company aigCompanyTest1 = new Company("test").setAppId(aigTestAppId).setAppKey(aigTestAppKey).setApiNo("A001001");
+        companyMap.put("aig_test" , aigCompanyTest1);
+
+
+
+
 
     }
 

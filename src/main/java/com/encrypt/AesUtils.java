@@ -148,7 +148,7 @@ public class AesUtils {
 
 
         String encryptContent = encrypt(content, aesKey);
-//        System.out.println(encryptContent);
+        System.out.println(encryptContent);
 
 
 
