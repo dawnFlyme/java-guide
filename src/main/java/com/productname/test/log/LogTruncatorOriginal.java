@@ -21,7 +21,7 @@ public class LogTruncatorOriginal {
 
                 int i = substring.indexOf(";");
 
-                String substring1 = substring.substring(0, i);
+                String substring1 = substring.substring(0, i).replaceAll("\\|","").replaceAll(" ","");
 
                 System.out.println(substring1);
 
