@@ -1,0 +1,212 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##1、金豆v2
+##2、百融云创-行为风险评分
+############################################################################
+
+println(" start pa_pingan_v2 ... ");
+
+fn cusRand(min,max) {
+   return floor(rand()*(max - min+ 1)) + min;
+}
+
+
+##获取三年icd数据分数已被floor
+fn getIcdScore(icdScore) {
+    let scoreSet = seq.set();
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|",-1);
+      if(icdArr != nil){
+        let  icdThree = icdArr[2];
+        if(icdThree != nil){
+        let icds =  string.split(icdThree,"/",-1);
+        for x in icds {
+            if(x != nil && string.length(x) != 0){
+               let convertScore = icdConvert('pac_pa',x);
+               seq.add(scoreSet,floor(decimal(convertScore)));
+            }
+          }
+        }
+      }
+    }
+    return scoreSet;
+}
+
+## 获取icd三年中最大分数值
+fn maxIcdScore(icds) {
+
+    let max = seq.max(icds) != nil ? seq.max(icds) : -1.0;
+    return max;
+}
+
+###icd评分：
+##三年数据取最大值，向下取整，假如是y
+##2、如果y>=70, 则最终评分=50+(y-70)/30*50，向下取整，再加x；
+##  如果y<70, 则最终评分=50+(y-70)/40*20，向下取整，再加x；
+
+
+fn  calcIcdFinalScore(icds){
+    let maxScore = maxIcdScore(icds);
+
+    if(maxScore < 0){
+       return maxScore;
+    }
+
+    if(maxScore >= 70.0){
+       return 50.0 + floor((maxScore - 70.0)/30 * 50);
+    }else{
+       return 50.0 + floor((maxScore - 70.0)/40 * 20);
+    }
+}
+
+
+
+
+
+
+###调整金豆V2分数  x=0.9996
+let jd_icdx = -1.0;
+
+###调整金豆v2数据 取ICD评分
+let jd = 0.0;
+if (jindou_v2 != nil && jindou_v2.icdScore != nil) {
+   ##icd评分
+   let icds =  getIcdScore(jindou_v2.icdScore);
+
+   println("jd_icdx icds= " + icds);
+
+   jd_icdx = calcIcdFinalScore(icds);
+   jd_icdx = jd_icdx > 0 ?  (jd_icdx + 0.9996M) : -1.0;
+
+}
+println("jd_icdx = " + jd_icdx);
+
+###调整金豆v3数据 取ICD评分
+let jd_v3_icdx = -1.0;
+
+if (jindou_v3 != nil) {
+   ##icd评分
+   if(jindou_v3.hospitalIcdScore != nil){
+     let icds =  getIcdScore(jindou_v3.hospitalIcdScore);
+
+     jd_v3_icdx = calcIcdFinalScore(icds);
+     jd_v3_icdx = jd_v3_icdx > 0 ?  (jd_v3_icdx + 0.9996M) : -1.0;
+   }
+}
+println("jd_v3_icdx = " + jd_v3_icdx);
+
+
+###调整百融-行为分数
+let br1 = -1.0;
+let br2 = -1.0;
+let br3 = -1.0;
+let br4 = -1.0;
+let br5 = -1.0;
+
+if (bairong_v2 != nil) {
+     ##bfscoreintegrated取值为96.9或97.9或95时，在51-90 之间取随机值，按整数；其他情况取值为0，再加0.6659；
+     ##
+     ##min(bftl_id_m6_nbank_passnum*（8）,95)，向下取整，再加0.6659
+     ##min(bftl_id_m6_nbank_passorg*（10）,95)，向下取整，再加0.6659
+     ##min(bftl_cell_m6_nbank_passnum*（8）,95)，向下取整，再加0.6659
+     ##min(bftl_cell_m6_nbank_passorg*（10）,95)，向下取整，再加0.6659
+
+    if(bairong_v2.bfscoreintegrated != nil){
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+           let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+           let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+
+           if(id_nbank_passnum >= 0 || cell_nbank_passnum >= 0){
+                 if(brScore == 96.9 || brScore == 97.9 || brScore == 95.0){
+                    brScore = cusRand(51,90);
+                 }else{
+                    brScore = 0;
+                 }
+           }else{
+                brScore = 0;
+           }
+           let br1_original = floor(brScore) + 0.6659M;
+           br1 = br1_original - 0.0;
+    }
+
+    ##min(bftl_id_m6_nbank_passnum*10,65)，向下取整，再加0.6659
+    if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
+          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 8) + 0.6659M;
+    }
+
+    if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 10) + 0.6659M;
+    }
+
+    if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
+           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum) * 8) + 0.6659M;
+    }
+
+
+    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg) * 10) + 0.6659M;
+    }
+
+
+    if br2 > 95.0 {
+       br2 = 95.0 + 0.6659M;
+    }
+    if br3 > 95.0 {
+       br3 = 95.0 + 0.6659M;
+    }
+    if br4 > 95.0 {
+       br4 = 95.0 + 0.6659M;
+    }
+    if br5 > 95.0 {
+       br5 = 95.0 + 0.6659M;
+    }
+}
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+println("br4 = " + br4);
+println("br5 = " + br5);
+
+
+##计算结果1-医疗评分：
+##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
+##（2）计算结果1=纳入计算范畴的医疗各数据源的调整后的评分取最大值；如果没有任何数据符合计算范畴，取5
+let healthScore = -1.0;
+
+let scorelist1 = seq.list(jd_icdx, jd_v3_icdx);
+println("score1 list = " + scorelist1);
+
+
+let tmpMax1 =  seq.max(scorelist1);
+if (tmpMax1 < 0.0) {
+     healthScore = 5.0;
+}else{
+     healthScore = tmpMax1;
+}
+
+println("healthScore = " + healthScore);
+
+###计算结果2-财务行为评分financialScore 小数点后开始两位是66的评分：
+   ##（1）财务行为各数据源反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果2=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
+let scorelist2 = seq.list(br1, br2, br3, br4, br5);
+let financialScore = -1.0;
+
+let tmpMax2 =  seq.max(scorelist2);
+if (tmpMax2 < 0.0) {
+    financialScore = 5.0;
+}else{
+    financialScore = tmpMax2;
+}
+println("score2 list = " + scorelist2);
+println("financialScore = " + financialScore);
+
+
+##计算结果3即为最终结果。但如果各数据源因任何原因无法反馈评分或计算结果3小于5，则按在5-28之间随机取分
+
+let finalScore = max(healthScore,financialScore);
+
+println("finalScore = " + finalScore);
+
+return finalScore;

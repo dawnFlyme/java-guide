@@ -39,14 +39,20 @@ public class PingAnCaiTest {
                 .name("梁勇").idCard("370203198902065138").phone("13884978200")
                 .birthday("1994/03/18").insureProvince("41").sex("1").build());
 
+       peopleList.add(People.builder()
+                .name("徐辰").idCard("430721199605226741").phone("18874027896")
+                .birthday("1951/05/22").insureProvince("41").sex("1").build());
+
+
+
         /**
          * 太平财险	郭万有	420626196003270519	13927476294	63.9996	2023-07-10 21:07:00
          */
 
-        Company company = CompanyData.buildCompany("pingancai", "prod", "A001001");
+        Company company = CompanyData.buildCompany("pingancai", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "dev");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 

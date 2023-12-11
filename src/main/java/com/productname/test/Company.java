@@ -1,17 +1,28 @@
 package com.productname.test;
 
-public class Company {
-   private String appId;
-   private String appKey;
-   private String apiNo;
-   private String env;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
 
-    public Company(){
+@Data
+public class Company {
+    @JsonProperty("name_cn_all")
+    private String companyName;
+
+    @JsonProperty("app_id")
+    private String appId;
+
+    @JsonProperty("app_secret_key")
+    private String appKey;
+
+    private String apiNo = "A001001";
+    private String env;
+
+    public Company() {
     }
 
-   public Company(String env){
-       this.env = env;
-   }
+    public Company(String env) {
+        this.env = env;
+    }
 
     public String getAppId() {
         return appId;

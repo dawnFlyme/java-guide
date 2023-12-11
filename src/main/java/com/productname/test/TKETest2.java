@@ -2,6 +2,7 @@ package com.productname.test;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import java.net.URLEncoder;
@@ -31,10 +32,10 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("taikang", "test", "CL002001");
+        Company company = CompanyData.buildCompany("信泰人寿", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "dev");
+        String Url = CompanyData.getUrl(company, "test");
 
 
 
@@ -48,7 +49,11 @@ public class TKETest2 {
 
 
 
-        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
+//        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
+        String request = "authorContent=敏感个人信息授权书本人已认真阅读并理解《太平财产保险有限公司个人客户信息处理规则》，并已得知处理本人敏感个人信息的必要性以及对本人权益的影响（参见《中华人民共和国个人信息保护法》第三十条），同意授权太平财产保险有限公司、太平财产保险有限公司服务供应商按照《太平财产保险有限公司个人客户信息处理规则》处理本人敏感个人信息。本授权自本授权书签署时生效、具有独立法律效力，如保险合同不成立，本授权自动废止。;birthday=1974/09/04;channel=1;digest=37F82530EABF442C4EF43278B3C427A1;idAes=IOsrOAzFEgat7fIrKfJdJYRlcheScdARq45RbH0aVog=;idMd5=64876ca1bf58c7e39cb64f6bfb8551b3;insureCity=1306;insureProvince=13;modelNumber=M;nameAes=pBllwS/tcA4ZB2T5+RIhgA==;nameMd5=e0b659aa0f1ab287a6eed1e5dc2d35ef;phoneAes=pC5KaiCvVBoU2utmFfSe6Q==;phoneMd5=28608f8b020c5beb158ce782cbd49639;productName=太平“住院保”医疗保险计划单;sex=1;timestamp=1699325395818;authorAgreementUrl=https://yxz.bee-tech.cn/static-oss/oss/region/za/object/location/tke/TAIPING/pdf/20231107/daa62d6a48984958ab9bc5bbc4f9f5a9.pdf?md5=Ck8dyOsrrtnJ2-U_j4laqQ&expires=2014685397;";
+
+
+
 
 
 
@@ -58,11 +63,9 @@ public class TKETest2 {
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-//        String json = "{\"birthday\":\"1992/03/01\",\"insureProvince\":11,\"phoneMd5\":\"ec6faec423efc73cb9444575fc03f12b\",\"idAes\":\"W7eXNv72Kf6Z1xeap+k+5Nwi+hooFAqN4DEYmPQ+YJM=\",\"nameAes\":\"tBQBZTTIgNrhL0k8ZoFsUw==\",\"authorAgreementUrl\":\"https://mpcoss-int.ygibao.com/mpc-doc-manage/fileApi/authAgreementDownload?orderNo=O1644258608390647808\",\"sex\":1,\"nameMd5\":\"615db57aa314529aaa0fbe95b3e95bd3\",\"phoneAes\":\"2MHmLjTfeMK/sXsW5W8a8A==\",\"idMd5\":\"d0d17a5b66fe2c89b2ee27a953cfb212\",\"digest\":\"7A4DC5F7CD36C1CB77C3BBCAF131499F\",\"insureCity\":1100,\"channelName\":\"产品中台-集团官网\",\"timestamp\":\"202304071712704\"}";
-//        jsonObject = JSONUtil.parseObj(json);
+        String json = "{\"sex\": \"1\", \"idAes\": \"tM0InXo+kUWqPC80a71kv/NquKQTtGfgg9mDERA7XTc=\", \"idMd5\": \"9ff5dd64137ab44aa2a2db70c45ec5c4\", \"digest\": \"AE4690E87B67ED24F6900487C1E723FF\", \"channel\": \"1\", \"nameAes\": \"Hy4AMDYx+wM1QrQChuY+DQ==\", \"nameMd5\": \"955311415b95009d19db9c18e2864cf1\", \"birthday\": \"1981/01/15\", \"phoneAes\": \"+CVJNDcyEQ4XWEd3C0lvwg==\", \"phoneMd5\": \"43a2903605864b13553491c426a6fb1f\", \"timestamp\": \"1475597794942500\", \"insureCity\": \"11\", \"channelName\": \"个险业务\", \"modelNumber\": \"L,CI\", \"reqSerialNo\": \"da79a239-59df-473f-bf12-2f21e412e931\", \"authorContent\": \"aaaaaa\", \"insureProvince\": \"11\"}";
+        jsonObject = JSONUtil.parseObj(json);
 
-        jsonObject.putOpt("modelNumber", "L");
-        jsonObject.putOpt("timestamp", System.currentTimeMillis());
         jsonObject.remove("digest");
 
 

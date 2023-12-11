@@ -1,6 +1,7 @@
 package com.pdf;
 
 
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import com.itextpdf.text.pdf.AcroFields;
 import com.itextpdf.text.pdf.BaseFont;
@@ -25,7 +26,7 @@ import java.util.Map;
 public class PDFTest {
 
 
-    public static String address = "http://192.168.20.40:9090";
+    public static String address = "http://localhost:9090";
     public static String userName = "minioadmin";
     public static String password = "minioadmin";
     public static String bucket = "flyme";
@@ -33,10 +34,10 @@ public class PDFTest {
     public static MinioClient minioClient = null;
 
     static {
-        minioClient = MinioClient.builder()
-                .endpoint(address)
-                .credentials(userName, password)
-                .build();
+//        minioClient = MinioClient.builder()
+//                .endpoint(address)
+//                .credentials(userName, password)
+//                .build();
     }
 
 
@@ -73,28 +74,30 @@ public class PDFTest {
             /**
              *
              */
-            BucketExistsArgs bucketExistsArgs = BucketExistsArgs.builder().bucket(bucket).build();
-            boolean isExist = minioClient.bucketExists(bucketExistsArgs);
-
-
-            System.out.println("isExist is ：" + isExist);
+//            BucketExistsArgs bucketExistsArgs = BucketExistsArgs.builder().bucket(bucket).build();
+//            boolean isExist = minioClient.bucketExists(bucketExistsArgs);
+//
+//
+//            System.out.println("isExist is ：" + isExist);
 
             InputStream inputStream = new ByteArrayInputStream(bos.toByteArray());
             String fileName2 = makeUploadFileName(IdUtil.fastUUID(), "pdf");
 
-            PutObjectArgs putObjectArgs = PutObjectArgs.builder()
-                    .bucket(bucket)
-                    .stream(inputStream, inputStream.available(), -1)
-                    .object(fileName2).build();
-            try {
-                minioClient.putObject(putObjectArgs);
-                System.out.println(makeFileUrl(bucket, fileName2));
-            } catch (Exception e) {
-                e.printStackTrace();
-            }finally {
-                inputStream.close();
-                bos.close();
-            }
+            FileUtil.writeFromStream(inputStream, "E:\\ALearn\\java-guide\\src\\main\\java\\com\\pdf\\test2.pdf");
+
+//            PutObjectArgs putObjectArgs = PutObjectArgs.builder()
+//                    .bucket(bucket)
+//                    .stream(inputStream, inputStream.available(), -1)
+//                    .object(fileName2).build();
+//            try {
+//                minioClient.putObject(putObjectArgs);
+//                System.out.println(makeFileUrl(bucket, fileName2));
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }finally {
+//                inputStream.close();
+//                bos.close();
+//            }
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -135,10 +138,14 @@ public class PDFTest {
      */
     public static Map<String, String> data() {
         Map<String, String> data = new HashMap<String, String>();
-        data.put("authorContent", "本人授权贵公司就保险事宜，可以向相关单位、组织和个人调查、索取、检阅与我本人有关的全部信息(包括但不限于投保、承保、理赔、医疗、财务信息等);\n贵公司及与其具有必要合作关系的机构可对上述信息进行合理的使用。\n为确保信息安全，保险公司及其合作机构应采取有效措施并承担保密义务。");
-        data.put("userName", "淘小宝");
-        data.put("idCard", "413026198706100123");
-        data.put("authorDate", "2022/06/16");
+        data.put("authorContent", "本人理解并同意：贵司为订立和履行保险合同、提供相关服务及提升保险服务质量，需要对本人提供的个人信息进行收集、使用，并可能会与第三方机构、组织或个人（以下统称为第三方）开展合作，此类合作亦可能需要收集、使用或提供本人提供的个人信息。本人同意并授权贵司进行以下行为：\n" +
+                "\n" +
+                "个人信息的收集\n" +
+                "收集本人向贵司申请办理投保、保全、理赔等业务时提供的全部个人信息，包括但不限于投保人/被保险人/受益人的个人身份基本信息（包括：姓名、性别、国籍、出生日期、职业、工作单位、联系地址、联系电话、证件类型、证件号码、证件有效期等）、个人生物信息（包括：声音/声纹、人脸图像、面部特征等）、个人财产信息、个人健康信息、个人医疗信息等；\n" +
+                "在法律允许的范围内从第三方机构查阅、收集与本人申请的业务有关的个人信息。第三方机构包括但不限于相关医疗机构、体检机构、其他保险公司、各地行业协会、司法机关、公安部门、司法鉴定中心、保险公估公司、再保公司、与保险事故相关单位及人士等。本人同意并授权上述各机构可向贵司提供个人信息。");
+        data.put("userName", "c1d2787240cff34e70c1f0185138043c");
+        data.put("idCard", "39b8a87123728fb47b01e4315bc378d8");
+        data.put("authorDate", "2023/11/29");
         return data;
     }
 }

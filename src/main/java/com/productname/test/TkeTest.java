@@ -40,40 +40,25 @@ public class TkeTest {
 
 
         peopleList.add(People.builder()
-                .name("晓飞").idCard("413026199503180933").phone("15201243425")
+                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
                 .birthday("1994/03/18").insureProvince("22").sex("1").build());
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1951/03/18").insureProvince("11").sex("1").build());
+                .birthday("1952/03/18").insureProvince("11").sex("1").build());
 
 
-//        peopleList.add(People.builder().name("张福建").idCard("350102199003077679")
-//               .phone("15201243421").birthday("1991/01/01").insureProvince("35").insureCity("3501").sex("0").build());
+        Company company = CompanyData.buildCompany("信泰人寿", "test", "A001001");
 
-//        peopleList.add(People.builder().name("杜兰柯").idCard("412822198706103471").phone("15201348597")
-//                .idMd5(MD5.create().digestHex("412822198706103471")).nameMd5(MD5.create().digestHex("杜兰柯")).phoneMd5(MD5.create().digestHex("15201348597"))
-//                .birthday("1987/06/10").insureProvince("41").sex("1").build());
-
-
-        Company company = CompanyData.buildCompany("chinalife", "prod", "A001001");
-
-
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "M");
+            jsonObject.putOpt("modelNumber", "L");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
-            jsonObject.putOpt("idMd5", "c994a4018c3086c22263a0d758174831");
 
-
-
-//            jsonObject.putOpt("insuredIdMd5", MD5.create().digestHex(people.getInsuredIdCard()));
-//            jsonObject.putOpt("insuredNameMd5", MD5.create().digestHex(people.getInsuredName()));
-//            jsonObject.putOpt("insuredPhoneMd5", MD5.create().digestHex(people.getInsuredPhone()));
 
 
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
@@ -83,10 +68,6 @@ public class TkeTest {
                 jsonObject.putOpt("nameAes", AesUtils.encrypt(people.getName(), aesKey));
                 jsonObject.putOpt("phoneAes", AesUtils.encrypt(people.getPhone(), aesKey));
 
-
-//                jsonObject.putOpt("insuredIdAes", AesUtils.encrypt(people.getInsuredIdCard(), aesKey));
-//                jsonObject.putOpt("insuredNameAes", AesUtils.encrypt(people.getInsuredName(), aesKey));
-//                jsonObject.putOpt("insuredPhoneAes", AesUtils.encrypt(people.getInsuredPhone(), aesKey));
 
 //                jsonObject.putOpt("aesVersion", "v1");
             } catch (Exception ignored) {
@@ -103,11 +84,8 @@ public class TkeTest {
 //            jsonObject.putOpt("authorAgreementCode", "SR2023010915364395796127");
 //            jsonObject.putOpt("authorContent", "本人授权个人信息查询");
             jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
-            jsonObject.putOpt("occupationName", "police");
-            jsonObject.putOpt("occupationGrade", "6");
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
             jsonObject.putOpt("insureCity", people.getInsureCity());
-//            jsonObject.putOpt("queryTime", people.getQueryTime());
 
             StringBuilder stringBuilder = new StringBuilder();
             Object[] arr = jsonObject.keySet().toArray();

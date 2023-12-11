@@ -1,20 +1,11 @@
 package com.encrypt;
 
-import cn.hutool.crypto.digest.MD5;
-import cn.hutool.poi.excel.ExcelUtil;
-import com.aviator.expression.MD5Function;
-import com.google.common.collect.Lists;
-import lombok.Data;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.codec.binary.Hex;
-import org.apache.commons.codec.digest.DigestUtils;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
-import java.io.File;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
 
 public class AesUtils {
 
@@ -133,44 +124,19 @@ public class AesUtils {
     public static void main(String[] args) throws Exception {
 
 
-        //cn.beetech.generated.json.vendor.haishengv2.HaishengParamV2@c46845b[
-        // certNum=GLgBIfupWWPhWQZVG8lxDQxDIBk2WVqNsdwMXUujBeg=,area=500000,lsh=20220324152523987-GzDTpH-zER3q-0062,
-        // name=p6ekFAVyYrmW7RycipVP6A=,queryDate=2022-03-24,
-        // secretKey=aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo,additionalProperties={}]"
-
-        //16位
-        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-//                String aesKey = "fq4Swlq_sTkvmZYJ";
-//        String aesKey = "a24RE6K_6TbUvJRe";
-//        String content = "https://ilis-uat.aegonthtf.com/images/httpsinterface.do?contno=f6c8527de64d84c4291865650e2af302d7eb3d4daafd26a8d423a6c34b3ca613&type=N271#";
+      String aesKey = "fq4Swlq_sTkvmZYJ";
+//      String aesKey = "a24RE6K_6TbUvJRe";
+//              String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
         String content = "123456";
 
 
         String encryptContent = encrypt(content, aesKey);
         System.out.println(encryptContent);
+        System.out.println(decrypt("xSr6Iu9y9Z4N6p/Vgpc39iBH8rTWb1de1v/xvdpySlM=", aesKey));
 
 
-
-
-
-        final ArrayList<String> strings = Lists.newArrayList(
-                "gn7Ogd9J3WWVjhfZ9KNIX/zGTode39dbd+u7u+MRDGs="
-        );
-
-        strings.forEach(x -> {
-            try {
-                System.out.println(decrypt(x,aesKey));
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-
-
-
-        System.out.println(String.format("%03d", 12));
     }
-
 
 
 }

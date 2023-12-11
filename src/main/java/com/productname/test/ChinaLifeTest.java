@@ -38,7 +38,7 @@ public class ChinaLifeTest {
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1951/03/18").insureProvince("11").sex("1").build());
+                .birthday("1952/03/18").insureProvince("11").sex("1").build());
 
 
         Company company = CompanyData.buildCompany("chinalife", "test", "CI003001");
@@ -72,7 +72,7 @@ public class ChinaLifeTest {
 
 
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
-//            jsonObject.putOpt("idMd5", "c994a4018c3086c22263a0d758174831");
+            jsonObject.putOpt("idMd5", "f6a6ce74e3a5b206734c05105a52d098");
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
@@ -102,7 +102,7 @@ public class ChinaLifeTest {
             jsonObject.remove("digest");
 
 
-            jsonObject.putOpt("productNumber", "TKE1022");
+            jsonObject.putOpt("productNumber", "TKE5001");
 
 
             List<String> unSin = new ArrayList<>();
