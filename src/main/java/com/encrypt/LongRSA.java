@@ -240,4 +240,54 @@ public class LongRSA {
     }
 
 
+    public static void main(String[] args) {
+
+        String publicKey = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4tNrZpz8PyT5i3IsQOUr\n" +
+                "JP3nzjrVAOiDZ5E8kQlSWRcnbhCGCp6aBMaHLHYxKAn5txOZ0umVrIlZNBi2I97D\n" +
+                "jaKg6spfQ57yBzJOyKZuLXDyZIxYVyU8Txr3HRAU6LQ3fENRqLgqzFXCvZ5+Nm/w\n" +
+                "gYLPlM+cfGeYbW9cfXktmTaxgigQk+i5F7Fx8Bgw5HaLcf1unHwTy//aSamrsXdW\n" +
+                "c0oMctSBmF0yxgEwlJbNozRCKHEznuer2tOO1UmFYEgz7rhbiuOQOvMurPbaUpO9\n" +
+                "bPL+Xa1UVyxB+LHSzpiKSjq0RS3SWUhSqXBaCcqWrQCdoi5yrbZyIL1VtryHLIgw\n" +
+                "4wIDAQAB";
+
+        String privateKey = "MIIEogIBAAKCAQEA4tNrZpz8PyT5i3IsQOUrJP3nzjrVAOiDZ5E8kQlSWRcnbhCG\n" +
+                "Cp6aBMaHLHYxKAn5txOZ0umVrIlZNBi2I97DjaKg6spfQ57yBzJOyKZuLXDyZIxY\n" +
+                "VyU8Txr3HRAU6LQ3fENRqLgqzFXCvZ5+Nm/wgYLPlM+cfGeYbW9cfXktmTaxgigQ\n" +
+                "k+i5F7Fx8Bgw5HaLcf1unHwTy//aSamrsXdWc0oMctSBmF0yxgEwlJbNozRCKHEz\n" +
+                "nuer2tOO1UmFYEgz7rhbiuOQOvMurPbaUpO9bPL+Xa1UVyxB+LHSzpiKSjq0RS3S\n" +
+                "WUhSqXBaCcqWrQCdoi5yrbZyIL1VtryHLIgw4wIDAQABAoIBAFRapNv18Nc41HcY\n" +
+                "AD4oG9n3dSAcf/+E+O1otVoI2e+Y7UiA66CCaCvzeuy9jb1irFP5/aBSzx9puttl\n" +
+                "f0MqwpXnT6nRlgkLUN39RxBW2K2cjgB3sxjBl8KheBn+U5BRCTt0u6cfyobQNAqZ\n" +
+                "qT1sdshrUfB5HyyiyCyWmBJvoNYTrivVF3ukIgZUPnV5RnA9zCHQp4fdMHvfF68P\n" +
+                "/I/VBSkHsT+DUo746XNljgtmJFmXUMMllwVoatipqJNNeHH9zfkW3pq5P0z8FuMh\n" +
+                "mGH5XiWfij+sAswfiXsFWC0gIKMjoDvbeg/HXUqo4wXJYI8eEYpHdVpOCbx0JRCM\n" +
+                "CmUhITUCgYEA6L3a2PaSLEenMG5xg0yH6wLNZK7sWebl1tml7Fmc1AcnO0arNZMg\n" +
+                "iAx+e39/Rv1ip5gGRSHavmwLlyfUHFuf6FUriKPeS0OZ/kX2yuG2pgM2yNASNvQ8\n" +
+                "PkLdlcjekPyC1qqQRJlCB0G8+rqznrIZWKP3GhNMuZtv9E7whcSGra8CgYEA+X45\n" +
+                "TI0ZJjanDnTa7exAvYCBUUzOXxh2r7zXe9lDRzJ08S95dxpxs1mjdqzs4kIPBn1M\n" +
+                "IL5Ao7TzXbSBj3I34A3byx5Fc572Hrz3rEqAcAQ/PlOji1ZRtTCPiYf9S07W36xh\n" +
+                "UPEb36CAo0a0IDLW1bwcjiCA7EMBKR6jT0tTUQ0CgYBJ+/gymgcTXl+uTJ128IAQ\n" +
+                "W96wz85AMd8EMkHFZSMuX2vAMxG/wRpJRTd7yKbMCUYwImpz1XQ0riHtFfMeZJ3r\n" +
+                "fA+Pqw/B+yZbpx/xlFi8Yy8qHMJ9h5wS6qyHrcfabPqmhKfBtro/lk0dovXwT4sx\n" +
+                "G0Y0msf8BIZNMj7RNwzc7wKBgC/tzbglCwXKTgF69WvrjOxauX0S0jp2iqZsEsFa\n" +
+                "FZCh4tFKm30D+X/I4pwz0DYPFq/adjt8ERLh+jawLIuQF6fVQbodkJ4LlaCGENZq\n" +
+                "YY4jYrroemyUIpI6R/jVxRUoiiLiDLft+brWLKAxPv1Ihvj8cEflep7oqFpr5lef\n" +
+                "UtwpAoGAak+84t0gOeME75FW8y3VdwZzAeeKiBDQ0FPi+5KvHZiMpMQecIZTHnUP\n" +
+                "Xa5nTglkHyHbu88H4SJYVsZqWAb1cFpfN0ZHt22wCRw7wibxdP5DhlHr8VWjTaCL\n" +
+                "xC4bwJHYUX4UXy8tGI6DOKuDNbV+FfNgGAluXc3utJeVG/TE+DM=";
+
+//        String content = "UGemuhDguquk7rktS4u2p7HYUwq2FKaP4+HXve/5ukqbHUU2HkE1s+kUGBQeqr6Joxh60kDcxW+AKdZFXHUeCV+CTWbrSg8Vy30Oo/u7vq38lomiqlJsogz2zdDLO08ZOLqT9TBQ0EwXOk275WFhDVj73qL4w6VdJiHCzLt0XaaFdrZtHfTi3qPmjhX4zy8xkBzKXHYk+sttAzAnygCeQ1SFa19Lx2KnWIRDJ1BQXGETDQKYhMRO6vu2anHCYCJgQgV7X4z2UnSF5SyRw5W3AC+sNE4gXq7IshPRfFPHUk6gXka/e0JgstzXxdMH0N9XPgJqJCwcy9/3QYI8nLp9nhU9VU5P9ItD8lG9j4/PdEVg6rRknJRUZcTI8Pv9tK7Jcxj5/cjLun+MlrWQJZoigBLlUkMYeASQtU1ekadydvosA0KLgZ8/VUhPC31+qN6lo7w3BIv+xRGLr+nrkJeoOugYidNXrB9V13KSuINQUHeGlTYp9L340xfamJyn1IcL3QBe47Vu/RUeQqIplLIWJYf9eAtcf3rCUtwdKQqxrHjmRxgrTVKRc8PE3Xj9RecmtzRvVGP1sUC5EMNDsYZb8eehvjubFOybzDJ2T0PQ2h1KtYrGit9qhAB1uoFi1AuCZgI7oNjpPm52d0zsHAoKs3rUiAHIYsLbBLHixpOfocLLfTn1Lo7WuqjZLadx5O+wXCq/oe/77nH6s9gejM2DAon+WSEJghh6i3QnHMciKcZ4EyeUKNmn7VcBsqId1OCFEnxIVvaWdEijkRSgLIG/7p5gFeyALvQ1k3WIzDQizKm3Dvwp18bZSRZvBXUi0thwRaa1wb4ahHyQXVIvrGQgO/ADxk6AzVpCFYC3NAjivL1Yu2dTEexGLnT0WjuyiMSDdugRy3X+m3jA7E3Rb3wNdfUmZeNk9vSGlWDIYVWtULazA+W3NMnp+HkKQOKda3AeiY9JYSvCqn5Ho8Zluj02zEJEK26c6aplCDKu1wS+oEOeWGsjdTaSIOo35FaW/TAO1EwvbsjRe9VLjZbuRBsxJwyByK6dtaxUPLtmSx3ZUPDD96B6RCNhOQLevbFgg52HF8oVXjCcENsTefgTqoTlhg/4t0Z0BWdtBU8CSrEU+MX74AA6BfZSwwmtk7gVCu0iqveFdpDf5CzX26tY3st+isPPCfd/KJxMSFSIH1siH1N696uwoWDt2y4IIunaY/fth2Qn+wmS7FFy5N1oavQqnh/wgebKIAJuAn/cwOv62Lmmk/OO57Z12NIZ5foQm30fjOjpu+vwq8moZLHDD70w+FB63MoUMu7VMBZHlLftBRUUbzipWkBAjCXpAhY5k2BW47QFSWXVXX9jSg0yau1jTA==";
+
+        String plainText = "{\"uuid\":\"f0d9c476-75ab-4b34-9c45-86963607a948\"}";
+
+        final String content = encipher(plainText, publicKey);
+
+        System.out.println(content);
+        System.out.println(decipher(content,privateKey));
+
+
+
+
+    }
+
 }

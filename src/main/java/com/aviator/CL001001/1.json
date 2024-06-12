@@ -1,0 +1,586 @@
+{
+  "reponse": {
+    "size": 6768,
+    "body": {
+      "code": 1,
+      "message": "部分特征值错，详情参见errorList",
+      "result": {
+        "score": "0.9508",
+        "quantile": "30%",
+        "risk_factor": [
+          {
+            "code": "if_dead",
+            "increase": "0.18",
+            "beforeWoe": "否"
+          },
+          {
+            "code": "coverage_to_premium_paid",
+            "increase": "0.11",
+            "beforeWoe": "336.47"
+          },
+          {
+            "code": "profile",
+            "increase": "0.11",
+            "beforeWoe": "重疾险_医疗险_意外险_寿险"
+          },
+          {
+            "code": "icd_cat",
+            "increase": "0.09",
+            "beforeWoe": "呼吸系统疾病"
+          },
+          {
+            "code": "agent_job_level",
+            "increase": "0.08",
+            "beforeWoe": "业务主任"
+          }
+        ]
+      },
+      "errorList": [
+        {
+          "origin": {
+            "premium": "5000",
+            "holderInsuredRelation": "子女",
+            "claimAmount": "1242",
+            "reportMethod": "其他",
+            "gender": "女",
+            "agentJobLevel": "业务主任",
+            "insuredJobLevel": "1",
+            "agentServiceYear": "1",
+            "ifDisable": "否",
+            "ifManualUw": "否",
+            "ifDead": "否",
+            "icdCat": "呼吸系统疾病",
+            "policyYear": "1",
+            "coverageToPremiumPaid": "336.47",
+            "uwDecision": "标体通过",
+            "medClaimInterval": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "inCertiCode": "621122201612190062",
+              "reportTime": "2023-11-17"
+            },
+            "profile": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "insuredEcifid": "10053205584210"
+            },
+            "ratioTempCityLifeAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "cityCode": "621122"
+            },
+            "ratioTempJobIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303",
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTmpClaimJobPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303"
+            },
+            "ratioTmpClaimIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTmpClaimHosPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "hospitalCode": "0031341C"
+            },
+            "ratioTmpClaimHosIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTempPcodeAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "productId": "72626"
+            },
+            "ratioTmpClaimCountyHosIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "diseaseDiagnosis3": "J18",
+              "townCode": "621122"
+            },
+            "ratioTmpClaimInsHosPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "townCode": "621122"
+            },
+            "ratioTmpClaimInstitutePaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "townCode": "621122"
+            },
+            "ratioTmpClaimIcdPaAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioJobIcdToIcd": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303",
+              "diseaseDiagnosis3": "J18"
+            }
+          },
+          "errorReason": {
+            "premium": null,
+            "holderInsuredRelation": null,
+            "claimAmount": null,
+            "reportMethod": "其他",
+            "gender": null,
+            "agentJobLevel": null,
+            "insuredJobLevel": null,
+            "agentServiceYear": null,
+            "ifDisable": null,
+            "ifManualUw": null,
+            "ifDead": null,
+            "icdCat": null,
+            "policyYear": null,
+            "coverageToPremiumPaid": null,
+            "uwDecision": null,
+            "medClaimInterval": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "inCertiCode": "621122201612190062",
+              "reportTime": "2023-11-17"
+            },
+            "profile": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "insuredEcifid": "10053205584210"
+            },
+            "ratioTempCityLifeAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "cityCode": "621122"
+            },
+            "ratioTempJobIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303",
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTmpClaimJobPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303"
+            },
+            "ratioTmpClaimIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTmpClaimHosPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "hospitalCode": "0031341C"
+            },
+            "ratioTmpClaimHosIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioTempPcodeAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "productId": "72626"
+            },
+            "ratioTmpClaimCountyHosIcdPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "diseaseDiagnosis3": "J18",
+              "townCode": "621122"
+            },
+            "ratioTmpClaimInsHosPaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "hospitalCode": "0031341C",
+              "townCode": "621122"
+            },
+            "ratioTmpClaimInstitutePaClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "根据条件，无法查询到数据",
+                  "databaseErrorData": null
+                }
+              ],
+              "townCode": "621122"
+            },
+            "ratioTmpClaimIcdPaAbnormalClaimNo": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "diseaseDiagnosis3": "J18"
+            },
+            "ratioJobIcdToIcd": {
+              "databaseError": [
+                {
+                  "databaseErrorMessage": "数据库没有今天的数据",
+                  "databaseErrorData": "2023-11-22"
+                }
+              ],
+              "jobCode": "210303",
+              "diseaseDiagnosis3": "J18"
+            }
+          },
+          "aiResult": {
+            "score": "0.9508",
+            "quantile": "30%",
+            "risk_factor": [
+              {
+                "code": "if_dead",
+                "increase": "0.18",
+                "beforeWoe": "否"
+              },
+              {
+                "code": "coverage_to_premium_paid",
+                "increase": "0.11",
+                "beforeWoe": "336.47"
+              },
+              {
+                "code": "profile",
+                "increase": "0.11",
+                "beforeWoe": "重疾险_医疗险_意外险_寿险"
+              },
+              {
+                "code": "icd_cat",
+                "increase": "0.09",
+                "beforeWoe": "呼吸系统疾病"
+              },
+              {
+                "code": "agent_job_level",
+                "increase": "0.08",
+                "beforeWoe": "业务主任"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "status": 200
+  },
+  "request": {
+    "body": {
+      "productList": [
+        {
+          "premium": "5000",
+          "holderInsuredRelation": "子女",
+          "claimAmount": "1242",
+          "reportMethod": "其他",
+          "gender": "女",
+          "agentJobLevel": "业务主任",
+          "insuredJobLevel": "1",
+          "agentServiceYear": "1",
+          "ifDisable": "否",
+          "ifManualUw": "否",
+          "ifDead": "否",
+          "icdCat": "呼吸系统疾病",
+          "policyYear": "1",
+          "coverageToPremiumPaid": "336.47",
+          "uwDecision": "标体通过",
+          "profile": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "medClaimInterval": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTempCityLifeAbnormalClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTempJobIcdPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimJobPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimIcdPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimHosPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimHosIcdPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTempPcodeAbnormalClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimCountyHosIcdPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimInsHosPaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimInstitutePaClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioTmpClaimIcdPaAbnormalClaimNo": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          },
+          "ratioJobIcdToIcd": {
+            "insuredEcifid": "10053205584210",
+            "productId": "72626",
+            "diseaseDiagnosis3": "J18",
+            "townCode": "621122",
+            "inCertiCode": "621122201612190062",
+            "cityCode": "621122",
+            "agentCode": "3162134523",
+            "jobCode": "210303",
+            "hospitalCode": "0031341C",
+            "reportTime": "2023-11-17",
+            "validateDate": "2023-08-30"
+          }
+        }
+      ]
+    },
+    "request_uri": "/claim-anti-fraud/claim/risk/accident"
+  },
+  "index": "apiservice-*-d5a7b255-5a52-4458-9603-90491352df5e",
+  "client_ip": "10.135.1.4",
+  "ID": "AYv5tpeRsKaiwu0U1kab",
+  "accessTime": "1700701574374"
+}

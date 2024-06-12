@@ -49,10 +49,10 @@ public class PingAnCaiTest {
          * 太平财险	郭万有	420626196003270519	13927476294	63.9996	2023-07-10 21:07:00
          */
 
-        Company company = CompanyData.buildCompany("pingancai", "test", "A001001");
+        Company company = CompanyData.buildCompany("平安财", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "dev");
+        String Url = CompanyData.getUrl(company, "real_test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 

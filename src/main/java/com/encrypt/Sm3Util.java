@@ -22,11 +22,10 @@ public class Sm3Util {
          * 证件号码:650107199810081685，手机号:13049384595
          */
 
-        System.out.println(SmUtil.sm3().digestHex("120112195707171999"));
-        System.out.println(SmUtil.sm3().digestHex("50023519960422863X"));
-        System.out.println(SmUtil.sm3().digestHex("411122194611178406"));
-        System.out.println(SmUtil.sm3().digestHex("371524201006299538"));
-        System.out.println(SmUtil.sm3().digestHex("650107199810081685"));
+        //e53690d362cb91d395b889d8bc7694298ed1f7ce928da394cbad395658c37973
+
+        System.out.println(SmUtil.sm3().digestHex("张三"));
+        System.out.println(SmUtil.sm3().digestHex("430621197506066610"));
 
 
         System.out.println(LocalDate.of(2023,8,2).plusDays(120));

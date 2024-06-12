@@ -47,6 +47,16 @@ public class DateStr {
         System.out.println(now.getMonth().getValue() == date.getMonth().getValue());
 
 
+        LocalDate publishDate = LocalDate.of(2024,2,10);
+
+        System.out.println(publishDate.plusDays(10));
+        System.out.println(publishDate.plusDays(20));
+
+
+        LocalDateTime createDate = LocalDateTime.parse("2024-03-27 15:04:25", DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+        System.out.println(LocalDateTime.now().isAfter(createDate.plusDays(30)));
+
     }
 
 

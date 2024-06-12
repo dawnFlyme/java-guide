@@ -16,6 +16,7 @@ public enum DataSourceCode {
 
     CQHS("haisheng", "medex", "重庆海盛", "/treatment/score/r", "api_service.log_ds_haisheng", "200", "95"),
     CQHS_V2("haisheng_v2", "medex", "重庆海盛V2", "/treatment/score/r", "api_service.log_ds_haisheng", "200", "95"),
+    CQHS_V3("haisheng_v3", "medex", "重庆海盛V3", "/treatment/underwrite/r/fz", "api_service.log_ds_haisheng", "200", "95"),
 
     BR("bairong", "finance", "百融", "/insureApi/M1000", "api_service.log_ds_bairong", "00"),
 
@@ -46,6 +47,7 @@ public enum DataSourceCode {
     BHA("baihang_alpha", "finance", "百行alpha", "Alpha", "api_service.log_ds_baihang_alpha", "0000"),
 
     LT("lingtu", "medex", "零图", "/insure_risk", "api_service.log_ds_lingtu", 200, "93"),
+    LT_V2("lingtu_v2", "medex", "零图V2", "/insure_risk/V2", "api_service.log_ds_lingtu", 200, "93"),
 
     LEYUE("leyue", "medex", "乐约健康", "CL204", "api_service.log_ds_leyue", "1", "92"),
 
@@ -57,7 +59,12 @@ public enum DataSourceCode {
 
     SLYK_V2("yikang_v2", "medex", "数联易康V2", "iask", "api_service.log_ds_yikang", "10001", "98"),
 
-    QUYi("quyi", "medex", "趣医", "quyiApi", "api_service.log_ds_quyi", "SUCCESS");
+    QUYi("quyi", "medex", "趣医", "quyiApi", "api_service.log_ds_quyi", "SUCCESS"),
+    YINSHU("yinshu", "medex", "因数", "yinshu/v1", "api_service.log_ds_yinshu", "0"),
+    YINSHU_V2("yinshu_v2", "medex", "因数V2", "yinshu/v2", "api_service.log_ds_yinshu", "0"),
+    BEE("bee", "medex", "beetech内部", "bee", "api_service.inner_medical_data", "0"),
+    BEE_V2("bee_v2", "medex", "beetech内部", "bee_v2", "api_service.ds_medical_data", "0"),
+    ;
 
 
     private String type;

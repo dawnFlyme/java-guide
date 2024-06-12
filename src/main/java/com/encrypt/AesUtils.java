@@ -124,18 +124,16 @@ public class AesUtils {
     public static void main(String[] args) throws Exception {
 
 
+//
+//
+        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-      String aesKey = "fq4Swlq_sTkvmZYJ";
-//      String aesKey = "a24RE6K_6TbUvJRe";
-//              String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
         String content = "123456";
 
 
         String encryptContent = encrypt(content, aesKey);
         System.out.println(encryptContent);
-        System.out.println(decrypt("xSr6Iu9y9Z4N6p/Vgpc39iBH8rTWb1de1v/xvdpySlM=", aesKey));
-
-
+        System.out.println(decrypt("p2LLZIkObFxblwmeQ2Wapg==", aesKey));
     }
 
 

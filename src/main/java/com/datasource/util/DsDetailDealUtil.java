@@ -1,6 +1,7 @@
 package com.datasource.util;
 
 import com.datasource.DsUnifiedDetail;
+import com.dsjson.DataSourceCode;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Lists;
 import com.util.JacksonUtil;
@@ -11,7 +12,9 @@ import org.slf4j.LoggerFactory;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -40,7 +43,7 @@ public class DsDetailDealUtil {
         List<String> outpatientFrequency = new ArrayList<>();
 
 
-        for (int year = 1; year <= 5; year++) {
+        for (int year = 1; year <= 10; year++) {
             int finalYear = year;
             List<Double> costs = new ArrayList<>();
             List<String> icds = new ArrayList<>();
@@ -140,23 +143,23 @@ public class DsDetailDealUtil {
                         final String[] scoreSplit = diagnosticScore.split("/");
                         for (int i = 0; i < codeSplit.length; i++) {
                             String code = codeSplit[i];
-                            if (StringUtils.isBlank(code)){
+                            if (StringUtils.isBlank(code)) {
                                 continue;
                             }
                             String simpleCode = code.length() > 3 ? code.substring(0, 3) : code;
-                            if (SPECIAL_ICD_LIST.contains(simpleCode)){
-                                if (codeSplit.length == scoreSplit.length){
-                                     scoreSplit[i] = "90";
-                                }else {
+                            if (SPECIAL_ICD_LIST.contains(simpleCode)) {
+                                if (codeSplit.length == scoreSplit.length) {
+                                    scoreSplit[i] = "90";
+                                } else {
                                     scoreSplit[0] = "90";
                                 }
                             }
                         }
-                        dsUnifiedDetail.setDiagnosticScore(String.join( "/",scoreSplit));
+                        dsUnifiedDetail.setDiagnosticScore(String.join("/", scoreSplit));
                     }
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("[dealSpecialIcd] error is {}", Throwables.getStackTraceAsString(e));
         }
     }
@@ -165,7 +168,7 @@ public class DsDetailDealUtil {
 
         //如果没有就诊日期 则按三年内返回true 否者返回false
         if (StringUtils.isBlank(startDateStr)) {
-            return year == 3;
+            return year >= 3;
         }
 
         //就诊日期
@@ -255,13 +258,21 @@ public class DsDetailDealUtil {
         }
     }
 
+
     public static void main(String[] args) {
-        String str = "[{\"cost\":7740,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-10-03\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-09-26\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":19749,\"diagnosticScore\":\"95.001\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-04-24\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-04-08\",\"diagnosticCode\":\"C50\",\"diagnosticName\":\"乳腺恶性肿瘤\"},{\"cost\":6019,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-06-23\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-06-13\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":6145,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-08-24\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-08-15\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":7476,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-08-04\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-07-26\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":3162,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-11-09\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-10-22\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"恶性肿瘤术后放射治疗\"},{\"cost\":6786,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-09-14\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-09-05\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":3201,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-12-04\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-11-19\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"恶性肿瘤术后放射治疗\"},{\"cost\":5943,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-07-19\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-07-04\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":6920,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-06-04\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-05-23\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"},{\"cost\":9141,\"diagnosticScore\":\"32.054\",\"hospitalName\":\"新乡市第一人民院\",\"dischDate\":\"2018-05-14\",\"medicalType\":\"住院\",\"clinicDate\":\"2018-05-02\",\"diagnosticCode\":\"Z51\",\"diagnosticName\":\"手术后恶性肿瘤化学治疗\"}]";
+        String str = "[{\"clinicDate\":\"2019-11-22\",\"dischDate\":\"2019-11-29\",\"medicalType\":\"住院\",\"diagnosticName\":\"肺炎支原体性肺炎/肺炎\",\"diagnosticCode\":\"J15.700/J18.900\",\"hospitalName\":\"山东省立医院（山东省儿童医院）\",\"cost\":7544.8}]";
+
 
         List<DsUnifiedDetail> list = JacksonUtil.parseList(str, DsUnifiedDetail.class);
         final DsV3UnifiedRuleParam unifiedRuleParam = buildUnifiedRuleParam(list);
-        System.out.println(JacksonUtil.toJsonStr(unifiedRuleParam));
-        System.out.println(list);
+
+        final Map map = JacksonUtil.parseObject(unifiedRuleParam, Map.class);
+        map.put("DsDetail", list);
+
+        final Map hashMap = new HashMap<>();
+        hashMap.put("jindou_v3", map);
+
+        System.out.println(JacksonUtil.toJsonStr(hashMap));
 
     }
 

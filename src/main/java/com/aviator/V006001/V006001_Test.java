@@ -14,7 +14,7 @@ public class V006001_Test {
     public static void main(String[] args) {
 
 
-        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V006001\\picc_apa_v006001.av";
+        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V006001\\ci_sub_v006001.av";
 
 
         AviatorInit.Init();
@@ -25,27 +25,20 @@ public class V006001_Test {
 
         Map<String, Map<String, Object>> insuredMap = new HashMap<>();
 
-        String syr = "{\"bairong_v2\":{\"bftl_cell_m6_nbank_passlendamt\":\"101\",\"bftl_cell_eletail_num\":\"15\",\"bftl_cell_eletail_lasttype\":\"h\",\"bftl_cell_eletail_org\":\"4\",\"bftl_cell_m6_nbank_passorg\":\"10\",\"bftl_cell_m6_nbank_passnum\":\"19\",\"bftl_cell_eletail_lasttime\":\"2023-11-16\",\"bfscoreintegrated\":\"0\"},\"lingtu\":{\"outpatientHospitalScore\":\"\",\"outpatientCostScore\":\"0.00/0.00/0.00/0.00/0.00\",\"hospitalIcdScore\":\"0|0|0|0|0\",\"hospitalCostScore\":\"0.00/0.00/0.00/0.00/0.00\",\"outpatientIcdScore\":\"0|0|0|0|0\",\"hospitalFrequencyScore\":\"0/0/0/0/0\",\"hospitalHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0\"}}";
+        String syr = "{\"haisheng_v3\":{\"DsDetail\":[{\"cost\":97.91,\"dischDate\":\"2019-01-22\",\"clinicDate\":\"2019-01-22\",\"medicalType\":\"门诊\",\"hospitalName\":\"重庆市万州区白羊镇中心卫生院\",\"diagnosticCode\":\"未知\",\"diagnosticName\":\"未知\",\"diagnosticScore\":\"30\"},{\"cost\":340,\"dischDate\":\"2023-09-16\",\"clinicDate\":\"2023-09-16\",\"medicalType\":\"门诊\",\"hospitalName\":\"重庆万州乐康门诊部\",\"diagnosticCode\":\"未知\",\"diagnosticName\":\"未知\",\"diagnosticScore\":\"30\"},{\"cost\":60,\"dischDate\":\"2019-11-16\",\"clinicDate\":\"2019-11-16\",\"medicalType\":\"门诊\",\"hospitalName\":\"万州区白羊镇鱼泉社区卫生所\",\"diagnosticCode\":\"未知\",\"diagnosticName\":\"未知\",\"diagnosticScore\":\"30\"},{\"cost\":63.8,\"dischDate\":\"2023-09-16\",\"clinicDate\":\"2023-09-16\",\"medicalType\":\"门诊\",\"hospitalName\":\"重庆万州乐康门诊部\",\"diagnosticCode\":\"未知\",\"diagnosticName\":\"未知\",\"diagnosticScore\":\"30\"},{\"cost\":57.82,\"dischDate\":\"2021-12-24\",\"clinicDate\":\"2021-12-24\",\"medicalType\":\"门诊\",\"hospitalName\":\"重庆市万州区白羊镇中心卫生院\",\"diagnosticCode\":\"未知\",\"diagnosticName\":\"未知\",\"diagnosticScore\":\"30\"}],\"hospitalIcdScore\":\"|||||||||\",\"hospitalCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"outpatientIcdScore\":\"30|30|30|30|30|30|30|30|30|30\",\"outpatientCostScore\":\"403.8/403.8/461.62/461.62/521.62/619.53/619.53/619.53/619.53/619.53\",\"hospitalHospitalScore\":\"\",\"hospitalFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0\",\"outpatientHospitalScore\":\"重庆万州乐康门诊部/重庆市万州区白羊镇中心卫生院/万州区白羊镇鱼泉社区卫生所\",\"outpatientFrequencyScore\":\"2/2/3/3/4/5/5/5/5/5\"}}";
 
 
 
-         insuredMap =  insuredMap = JacksonUtil.parseObject(syr,Map.class);
+         insuredMap  = JacksonUtil.parseObject(syr,Map.class);
 
 
-
-
-
+        System.out.println(JacksonUtil.toJsonStrWithFormat(insuredMap));
 
 
         Object execute1 = compile1.execute(toEnvMap(insuredMap));
 
 
         System.out.println(execute1);
-
-//        final TkeRiskLevelInfo tkeRiskLevelInfo = JacksonUtil.parseObject(execute1, TkeRiskLevelInfo.class);
-
-//        System.out.println(tkeRiskLevelInfo);
-
 
     }
 

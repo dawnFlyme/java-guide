@@ -19,6 +19,8 @@ public enum RuleSourceCodeV2 {
     MEDEX_V2("medex_v2", "医疗险V2分数对应规则"),
     TAIPINGCAI_MEDEX("tpc_medex", "太平财医疗分数对应规则"),
     BH_LIFE("bh_life", "渤海寿险分数对应规则"),
+    CI_SUB_V2("ci_sub_v2", "次标重疾v2"),
+
     ;
 
     private String code;

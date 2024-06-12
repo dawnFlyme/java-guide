@@ -95,6 +95,11 @@ fn icdSpecificJudge(icds,type){
      let minIcd = seq.min(icds);
      let maxIcd = seq.max(icds);
 
+     ##add icd为0时校验
+     if(maxIcd <= 0){
+         return false;
+     }
+
      if(type == 1){
         return minIcd < 40.0 && maxIcd < 40.0;
      }

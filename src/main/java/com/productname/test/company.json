@@ -1,6 +1,48 @@
 {
   "test": [
     {
+      "name_cn_all": "华泰财险",
+      "name_en_simple": "huatai",
+      "name": "风控部门",
+      "app_id": "IAlMUGm9i9uuXRY7",
+      "app_secret_key": "2iSab3vsJ8fQ54KC8wg61F3hsQonUSzw"
+    },
+    {
+      "name_cn_all": "幸福人寿",
+      "name_en_simple": "happylife",
+      "name": "风控部门",
+      "app_id": "IAjA6HLtGPS5G4FX",
+      "app_secret_key": "0nNAmCxvtetJIRr7oEu89J3lJVTgKziT"
+    },
+    {
+      "name_cn_all": "合众人寿",
+      "name_en_simple": "unionlife",
+      "name": "风控部门",
+      "app_id": "IAyXDQPmTxGvTOYO",
+      "app_secret_key": "Ab7OTwjlDxcOgqHwsPcXFfQ2Fywf81gp"
+    },
+    {
+      "name_cn_all": "太平人寿",
+      "name_en_simple": "taipinglife",
+      "name": "风控部门",
+      "app_id": "IAXgMXZY2RkazYgW",
+      "app_secret_key": "K2aKfKAnEoH20U0js7BilcqSvUAI9Avj"
+    },
+    {
+      "name_cn_all": "蚂蚁保",
+      "name_en_simple": "mayibao",
+      "name": "风控部门",
+      "app_id": "IA4QGvzelgbyFNd6",
+      "app_secret_key": "b8j5JOdHCYvAfYze7ipxwy1bhoQtbF0I"
+    },
+    {
+      "name_cn_all": "黄河财险",
+      "name_en_simple": "YellowRiverInsurance",
+      "name": "风控部门",
+      "app_id": "IAs17qcqXFobQsef",
+      "app_secret_key": "MIaZP79moDmwDOmqO43H4IgYYoYB5lZO"
+    },
+    {
       "name_cn_all": "众安财险",
       "name_en_simple": "zhongancai",
       "name": "风控部门",
@@ -197,7 +239,7 @@
       "app_secret_key": "rP0XB6rY4lZnvH1hxCRMUUpooalpuP99"
     },
     {
-      "name_cn_all": "阳光保险集团",
+      "name_cn_all": "阳光人寿",
       "name_en_simple": "Sunshine Insurance",
       "name": "阳光风控",
       "app_id": "IAyCEwTjcgjjzz1V",
@@ -218,7 +260,7 @@
       "app_secret_key": "4WXCuVEJT11BgMmocVumIuM3TaCnoiUf"
     },
     {
-      "name_cn_all": "恒安标准",
+      "name_cn_all": "恒安标准2",
       "name_en_simple": "HASL",
       "name": "风控部门",
       "app_id": "IARJHLc2iQ9teyiV",
@@ -262,10 +304,53 @@
   ],
   "prod": [
     {
+      "name_cn_all": "华泰财险",
+      "name_en_simple": "huatai",
+      "name": "风控部门",
+      "app_id": "IAhtn3NLr2jilbKQ",
+      "app_secret_key": "PDf0a2VowCnmUBbfFec3hRZPcahQv5l6"
+    },
+    {
+      "name_cn_all": "幸福人寿",
+      "name_en_simple": "happylife",
+      "name": "风控部门",
+      "app_id": "IAFlHbgeGFYH56IU",
+      "app_secret_key": "ppHJDlkEFjE11x3g1fNkhbr9mmHYsmG6"
+    },
+    {
+      "name_cn_all": "新华人寿",
+      "name_en_simple": "newchinalife",
+      "name": "风控部门",
+      "app_id": "IAUFRYLMX0aKPGCG",
+      "app_secret_key": "JwjPuWCQNldF9MtcsM5I9C3es0D4Qyjj"
+    },
+    {
+      "name_cn_all": "合众人寿",
+      "name_en_simple": "unionlife",
+      "name": "风控部门",
+      "app_id": "IAjGisovHo8qUk11",
+      "app_secret_key": "v0vZW3EWXxnDVcAGncdK4gUnvpuU7Hcb"
+    },
+    {
+      "name_cn_all": "太平人寿",
+      "name_en_simple": "taipinglife",
+      "name": "风控部门",
+      "app_id": "IAhO9nngeQzgw067",
+      "app_secret_key": "asaFd2iKkFxgggGPjNeL3i0Oc200YEcC"
+    },
+    {
+      "name_cn_all": "蚂蚁保",
+      "name_en_simple": "mayibao",
+      "name": "风控部门",
+      "app_id": "IAljTHZvqCrcpsII",
+      "app_secret_key": "sxDL258ngeAiEv8AN1lQfKwgeBGhopTO"
+    },
+    {
       "name_cn_all": "信泰人寿",
       "name_en_simple": "xintai",
       "name": "风控部门",
-      "app_id": "IA5fdYCB7VBjwIPr"
+      "app_id": "IA5fdYCB7VBjwIPr",
+      "app_secret_key": "Z9j4Uw6dT4iqDR4iLKYKl7R4zcVtzWZs"
     },
     {
       "name_cn_all": "太保健康",

@@ -32,10 +32,10 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("信泰人寿", "test", "A001001");
+        Company company = CompanyData.buildCompany("蚂蚁保", "prod", "CL006001");
 
 
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "prod");
 
 
 
@@ -50,11 +50,7 @@ public class TKETest2 {
 
 
 //        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
-        String request = "authorContent=敏感个人信息授权书本人已认真阅读并理解《太平财产保险有限公司个人客户信息处理规则》，并已得知处理本人敏感个人信息的必要性以及对本人权益的影响（参见《中华人民共和国个人信息保护法》第三十条），同意授权太平财产保险有限公司、太平财产保险有限公司服务供应商按照《太平财产保险有限公司个人客户信息处理规则》处理本人敏感个人信息。本授权自本授权书签署时生效、具有独立法律效力，如保险合同不成立，本授权自动废止。;birthday=1974/09/04;channel=1;digest=37F82530EABF442C4EF43278B3C427A1;idAes=IOsrOAzFEgat7fIrKfJdJYRlcheScdARq45RbH0aVog=;idMd5=64876ca1bf58c7e39cb64f6bfb8551b3;insureCity=1306;insureProvince=13;modelNumber=M;nameAes=pBllwS/tcA4ZB2T5+RIhgA==;nameMd5=e0b659aa0f1ab287a6eed1e5dc2d35ef;phoneAes=pC5KaiCvVBoU2utmFfSe6Q==;phoneMd5=28608f8b020c5beb158ce782cbd49639;productName=太平“住院保”医疗保险计划单;sex=1;timestamp=1699325395818;authorAgreementUrl=https://yxz.bee-tech.cn/static-oss/oss/region/za/object/location/tke/TAIPING/pdf/20231107/daa62d6a48984958ab9bc5bbc4f9f5a9.pdf?md5=Ck8dyOsrrtnJ2-U_j4laqQ&expires=2014685397;";
-
-
-
-
+         String request = "birthday=1960/02/04;channel=3;channelName=网销业务;idAes=wJovHcS8MxjbF3BvdwJmZs1Vp5mWTkAs8uVjapHb3FE=;idMd5=241f1a72d2453a208ca57febcfe1cf53;insureProvince=11;nameAes=DqpB2cYgh8Z9Vfg2/Op3MQ==;nameMd5=ca01ccd050a8963ef864f010d85a297e;phoneAes=81S/eh447npiCbXMjZwAsw==;phoneMd5=645a8aca5a5b84527c57ee2f153f1946;productCode=20553;productName=20553;reqSerialNo=8c6b4b9a52df4fcba492c079beff7300;sex=1;timestamp=1715758410355;digest=05FE8C0C918C9607EB185C1C2EFD9316;authorAgreementUrl=https://mass.alipay.com/ins_claimportal/afts/imgmk/A*YilGSbet4ewAAAAAAAAAAAAACnh1AA/original?mk=t%2C5%2C80%2C%E4%B8%80%E8%9C%82%E7%A7%91%E6%8A%80%28%E5%B1%B1%E4%B8%9C%29-20240515%2CFFFFFF%2C40%2C7%2Cfalse%2C0&t=baYsfblCHNy8ZL_NAYzLDopPFugurKszy2lmfClAcckDBAAAZAAAdXhmRbbK;";
 
 
 
@@ -62,12 +58,12 @@ public class TKETest2 {
 
         JSONObject jsonObject = dealLogAccessDetail(request);
 
+        jsonObject.putOpt("async", "1");
 
-        String json = "{\"sex\": \"1\", \"idAes\": \"tM0InXo+kUWqPC80a71kv/NquKQTtGfgg9mDERA7XTc=\", \"idMd5\": \"9ff5dd64137ab44aa2a2db70c45ec5c4\", \"digest\": \"AE4690E87B67ED24F6900487C1E723FF\", \"channel\": \"1\", \"nameAes\": \"Hy4AMDYx+wM1QrQChuY+DQ==\", \"nameMd5\": \"955311415b95009d19db9c18e2864cf1\", \"birthday\": \"1981/01/15\", \"phoneAes\": \"+CVJNDcyEQ4XWEd3C0lvwg==\", \"phoneMd5\": \"43a2903605864b13553491c426a6fb1f\", \"timestamp\": \"1475597794942500\", \"insureCity\": \"11\", \"channelName\": \"个险业务\", \"modelNumber\": \"L,CI\", \"reqSerialNo\": \"da79a239-59df-473f-bf12-2f21e412e931\", \"authorContent\": \"aaaaaa\", \"insureProvince\": \"11\"}";
-        jsonObject = JSONUtil.parseObj(json);
-
+//        String json = "{\"sex\": \"1\", \"idAes\": \"73aTZdMbFJmOEHCZuU7+K0ZA9T9FJnuuYx08/HumQsQ=\", \"digest\": \"79973CACCC36BB6847304C3A411D4447103C07CCF15787AC60C79C1754551B41\", \"channel\": \"2\", \"nameAes\": \"OX+DTTEHCUSyO8EX6t7nBw==\", \"birthday\": \"1981-07-11\", \"phoneAes\": \"J9gS25rJqtC7o0E2GIUo6g==\", \"timestamp\": \"20240109152248\", \"digestType\": \"2\", \"insureCity\": \"4405\", \"channelName\": \"团体业务1\", \"modelNumber\": \"ETV20161031010356\", \"productCode\": \"3345\", \"productName\": \"百萬醫療\", \"reqSerialNo\": \"kjdjo234sdafjdlsj\", \"insurePolicy\": \"2645.35\", \"effectiveTime\": \"2023-12-15T00:00:00\", \"payYearsLimit\": \"12\", \"insureProvince\": \"44\", \"occupationName\": \"無業\", \"socialIdentity\": \"11010219\", \"occupationGrade\": \"23\", \"authorAgreementUrl\": \"authorAgreementUrl\", \"securityYearsLimit\": \"2\"}";
+//        jsonObject = JSONUtil.parseObj(json);
+//
         jsonObject.remove("digest");
-
 
 
         StringBuilder stringBuilder = new StringBuilder();

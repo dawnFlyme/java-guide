@@ -30,8 +30,13 @@ public class StrTest {
 
         System.out.println(MD5.create().digestHex16("BeeTech"));
 
-        final String sql_2 = getSql_2("BeeTech", "YYYY", null);
-        System.out.println(sql_2);
+
+        String idCardMd5 = "";
+
+        idCardMd5 = idCardMd5.substring(0,32);
+
+
+        System.out.println(idCardMd5);
     }
 
     public static String getSql_2(String appId, String format, String dateStr) {
