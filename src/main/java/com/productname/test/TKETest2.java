@@ -32,10 +32,10 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("蚂蚁保", "prod", "CL006001");
+        Company company = CompanyData.buildCompany("经代1", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "real_test");
 
 
 
@@ -58,10 +58,9 @@ public class TKETest2 {
 
         JSONObject jsonObject = dealLogAccessDetail(request);
 
-        jsonObject.putOpt("async", "1");
 
-//        String json = "{\"sex\": \"1\", \"idAes\": \"73aTZdMbFJmOEHCZuU7+K0ZA9T9FJnuuYx08/HumQsQ=\", \"digest\": \"79973CACCC36BB6847304C3A411D4447103C07CCF15787AC60C79C1754551B41\", \"channel\": \"2\", \"nameAes\": \"OX+DTTEHCUSyO8EX6t7nBw==\", \"birthday\": \"1981-07-11\", \"phoneAes\": \"J9gS25rJqtC7o0E2GIUo6g==\", \"timestamp\": \"20240109152248\", \"digestType\": \"2\", \"insureCity\": \"4405\", \"channelName\": \"团体业务1\", \"modelNumber\": \"ETV20161031010356\", \"productCode\": \"3345\", \"productName\": \"百萬醫療\", \"reqSerialNo\": \"kjdjo234sdafjdlsj\", \"insurePolicy\": \"2645.35\", \"effectiveTime\": \"2023-12-15T00:00:00\", \"payYearsLimit\": \"12\", \"insureProvince\": \"44\", \"occupationName\": \"無業\", \"socialIdentity\": \"11010219\", \"occupationGrade\": \"23\", \"authorAgreementUrl\": \"authorAgreementUrl\", \"securityYearsLimit\": \"2\"}";
-//        jsonObject = JSONUtil.parseObj(json);
+        String json = "{\"sex\":\"1\",\"idAes\":\"U2FsdGVkX1+3vDkp6v0Jrcp+WCgw+8isFB9oCk0qsXs+WGOnnu17gAx4VTx5NgsP\",\"idMd5\":\"ec772e04604b6734a5ee49060d6c3388\",\"digest\":\"7F21098B368065C67BD72B5BDFAC0911\",\"nameAes\":\"U2FsdGVkX1/PtHfcbvicYhPwbvwwxNY79qO7rREclJQ=\",\"nameMd5\":\"20006e0102fcc9550c612882470068e9\",\"birthday\":\"1974/10/01\",\"phoneAes\":\"U2FsdGVkX1/Jep540dioiPyWz/t6SgObX5ACOjSBiJM=\",\"phoneMd5\":\"9ca2cd09f5867503becb85e5aecc8678\",\"timestamp\":\"1718271011425\",\"modelNumber\":\"CI,M,L,PA,CA,CI-Sub\",\"authorContent\":\"本人同意众合保邦健康科技（青岛）有限公司向医疗机构、行政司法机关、单位和个人检索、调阅、摘抄、复印或其他方式获取任何本人或被保险人与投保中请相关的资料。本人谨此授权凡知道或拥有任何有关本人健康及其他情况的任何医疗机构、行政司法机关、单位或个人，均可将有关资料提供给众合保邦健康科技（青岛）有限公司。本人愿意承担由此产生的一切法律责任，此授权书的影印本也同样有效。\",\"insureProvince\":\"44\"}";
+        jsonObject = JSONUtil.parseObj(json);
 //
         jsonObject.remove("digest");
 

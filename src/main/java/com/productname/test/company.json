@@ -1,6 +1,13 @@
 {
   "test": [
     {
+      "name_cn_all": "经代1",
+      "name_en_simple": "jingdai",
+      "name": "风控部门",
+      "app_id": "IA53pTAMjroSAXyW",
+      "app_secret_key": "YWkUN9IWpff3ldZX1QzV0KxVyzqsPZoG"
+    },
+    {
       "name_cn_all": "华泰财险",
       "name_en_simple": "huatai",
       "name": "风控部门",
@@ -500,7 +507,7 @@
       "app_secret_key": "pUu3cl5nuibA7Xog6oN9kedIF7X8jpO3"
     },
     {
-      "name_cn_all": "泰康人寿",
+      "name_cn_all": "泰康",
       "name_en_simple": "TaiKang P&C",
       "name": "泰康风控部门",
       "app_id": "IA7NqIIzSpwBifJa",

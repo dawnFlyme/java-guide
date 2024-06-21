@@ -126,14 +126,18 @@ public class AesUtils {
 
 //
 //
-        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         String content = "123456";
 
 
         String encryptContent = encrypt(content, aesKey);
+
+
+        System.out.println(new String(Base64.decodeBase64(encryptContent), StandardCharsets.UTF_8));
+
         System.out.println(encryptContent);
-        System.out.println(decrypt("p2LLZIkObFxblwmeQ2Wapg==", aesKey));
+        System.out.println(decrypt("AyMS8z42L/ZIaTMKZ9CEzrmBH1CR1s/6FVaqudjSgUI=", aesKey));
     }
 
 
