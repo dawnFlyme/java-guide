@@ -21,6 +21,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 public class TaiPingLifeMapping {
     private static final Logger LOGGER = LoggerFactory.getLogger(TaiPingLifeMapping.class);
     static Map<String, String> DISEASE_ICD_MAP = new HashMap<>(50000);
+    static Map<String, String> DISEASE_NAME_MAP = new HashMap<>(50000);
 
     static {
         try {
@@ -31,6 +32,8 @@ public class TaiPingLifeMapping {
                 String icdCode = cleanStr(tmp3[0]);
                 String icdName = cleanStr(tmp3[1]);
                 DISEASE_ICD_MAP.put(icdCode, icdName);
+                DISEASE_NAME_MAP.put(icdName, icdCode);
+
             }
             System.out.println(1111);
         } catch (Exception e) {
@@ -40,6 +43,10 @@ public class TaiPingLifeMapping {
 
     public static Map<String, String> getDiseaseIcdMap() {
         return DISEASE_ICD_MAP;
+    }
+
+    public static Map<String, String> getDiseaseNameMap() {
+        return DISEASE_NAME_MAP;
     }
 
 

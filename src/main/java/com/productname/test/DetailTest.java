@@ -38,7 +38,6 @@ public class DetailTest {
 
         peopleList.add(People.builder()
                 .name("张晓").idCard("413026199503180931").phone("15201243425")
-                .insuredName("杜兰柯").insuredIdCard("413026199203128463").insuredPhone("15201348597")
                 .birthday("1993/04/18").insureProvince("41").sex("1").build());
 
 

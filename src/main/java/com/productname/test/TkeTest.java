@@ -56,9 +56,15 @@ public class TkeTest {
 //                .birthday("1953/03/18").insureProvince("11").sex("1").build());
 
 
-        Company company = CompanyData.buildCompany("新华人寿", "prod", "A001001");
+        peopleList.add(People.builder()
+                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("51").sex("1").build());
 
-        String Url = CompanyData.getUrl(company, "prod");
+
+
+        Company company = CompanyData.buildCompany("太平人寿", "test", "A001001");
+
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
@@ -89,8 +95,8 @@ public class TkeTest {
             jsonObject.putOpt("productCode", "bee111");
             jsonObject.putOpt("channelName", "bee");
 //            jsonObject.putOpt("authorAgreementCode", "SR2023010915364395796127");
-            jsonObject.putOpt("authorContent", "本人授权个人信息查询");
-//            jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
+//            jsonObject.putOpt("authorContent", "本人授权个人信息查询");
+            jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
 //            jsonObject.putOpt("authorAgreementUrl", "P6pNY6uPotONTqjGZ9aWGV9Rwz3acheir73B0kApqoZaveExhpZNRnO5uMIMc5APyJI6kLke8JS6fVrHhIP7ETCxEgOLekuOm1tJTKXb4ZBlDQ/azfxTteLNGZIZsxNNr4hH3UCACvdBFLh4r//J7skKOyT5AAp2i7eaUugp53mG631IjPULO0ZjxEkDxDKBo/AQyjTYrwLlMcbfovHN9iEoy19wv3IlT3x8cZwFIn50Xzd+UzFySUTMpIP70ZLgF/v63ENkfNXToOaFL/HIx2qAFrio/O3hM+En77G/0frDS6YEK1c8BCxXK40F2W1HQZWkZjTVqpX6qh8hgpMHVaNpBYawsYY+ecGLUZusDZNQWN/LKlX00YTWivsejH4TuaZV9TZBmDkCZ5fzj9tX4lNg5lfWCOhELup7c9nHirvugcvly8rj5p3Be1uvZIVyJ9XbVfVBKVMaHyMqrS5G5Ehg5Zw5mBx64ikx344FhryswWQmriywTVka6bcWKc9bKLEp999rv8vmobKDW7vlZtsn3l1bPV90WlPAgeCaJQRPhfNytPpnRs59IDFclN9Jy/MJ7QUNr06Z8zat57IQtSXEMcJcqNQqTtvPhZ8DFJRC/dwC85NZsaBmwK6OZp0nkf8Xoc+i2vqkIRTrBFBCVLBAVJlZ6jYD7hB3QjPUPLg=");
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
             jsonObject.putOpt("insureCity", people.getInsureCity());

@@ -32,7 +32,7 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("经代1", "test", "A001001");
+        Company company = CompanyData.buildCompany("泰康", "test", "A001001");
 
 
         String Url = CompanyData.getUrl(company, "real_test");
@@ -59,7 +59,7 @@ public class TKETest2 {
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-        String json = "{\"sex\":\"1\",\"idAes\":\"U2FsdGVkX1+3vDkp6v0Jrcp+WCgw+8isFB9oCk0qsXs+WGOnnu17gAx4VTx5NgsP\",\"idMd5\":\"ec772e04604b6734a5ee49060d6c3388\",\"digest\":\"7F21098B368065C67BD72B5BDFAC0911\",\"nameAes\":\"U2FsdGVkX1/PtHfcbvicYhPwbvwwxNY79qO7rREclJQ=\",\"nameMd5\":\"20006e0102fcc9550c612882470068e9\",\"birthday\":\"1974/10/01\",\"phoneAes\":\"U2FsdGVkX1/Jep540dioiPyWz/t6SgObX5ACOjSBiJM=\",\"phoneMd5\":\"9ca2cd09f5867503becb85e5aecc8678\",\"timestamp\":\"1718271011425\",\"modelNumber\":\"CI,M,L,PA,CA,CI-Sub\",\"authorContent\":\"本人同意众合保邦健康科技（青岛）有限公司向医疗机构、行政司法机关、单位和个人检索、调阅、摘抄、复印或其他方式获取任何本人或被保险人与投保中请相关的资料。本人谨此授权凡知道或拥有任何有关本人健康及其他情况的任何医疗机构、行政司法机关、单位或个人，均可将有关资料提供给众合保邦健康科技（青岛）有限公司。本人愿意承担由此产生的一切法律责任，此授权书的影印本也同样有效。\",\"insureProvince\":\"44\"}";
+        String json = "{\"birthday\":\"1997/04/01\",\"insureProvince\":\"51\",\"phoneMd5\":\"a681dae44bd8f299b0dbe61c60f5b4e2\",\"idAes\":\"i2adzTHinkpdLUs6DmiT4grfI3pLIKVJZRQU0tt1vWo=\",\"nameAes\":\"b5gekwva2ICSTX/Psrp4JQ==\",\"sex\":\"1\",\"reqSerialNo\":\"e3b9ed25-9fed-4875-92c3-691f01ab4ce9\",\"productName\":\"TKRS\",\"nameMd5\":\"9e3041cf4570d13cc86de44391006557\",\"phoneAes\":\"VAdQ6CPYtAaICztF3mi23w==\",\"productCode\":\"TKRS\",\"idMd5\":\"29cfa3ddc01ea724dd4812acfadca019\",\"digest\":\"BA19A6EF4893572E9A96A9BBE551DD21\",\"modelNumber\":\"CI,M,L,PA,CA\",\"timestamp\":\"1721114481191\"}";
         jsonObject = JSONUtil.parseObj(json);
 //
         jsonObject.remove("digest");

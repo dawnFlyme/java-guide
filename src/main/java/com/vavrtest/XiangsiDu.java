@@ -30,6 +30,9 @@ public class XiangsiDu {
     private Integer insured_vol_unnorm_not_ann_pa;
     private Integer insured_medexam_decline_cnt_pa;
     private Integer insured_medexam_unstd_cnt_pa;
+    private Integer insured_as_holder_vol_clm_all_pa;
+    private Integer insured_as_holder_vol_decclm_all_pa;
+    private Integer insured_as_holder_vol_unnorm_clm_all_pa;
 
     private Double agent_vol_decline_ci_rate_pa;
     private Double agent_vol_decline_med_rate_pa;
@@ -59,7 +62,7 @@ public class XiangsiDu {
             final Field field = fields[i];
             final String name = field.getName();
             final String typeName = field.getGenericType().getTypeName().replace("java.lang.", "");
-//            generateFiled(name, typeName);
+            generateFiled(name, typeName);
 //            dbPoColumn(name, typeName);
 //            generateModelFiled(name, typeName);
 //            setModel(name, typeName);

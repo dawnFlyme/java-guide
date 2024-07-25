@@ -23,7 +23,7 @@ public class TaiPingLife {
     public static void main(String[] args) {
 
 
-        final ExcelReader reader = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\test006.xlsx");
+        final ExcelReader reader = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\test007.xlsx");
 
         ExcelWriter excelWriter = ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\convert_data0316.xlsx");
 
@@ -41,17 +41,12 @@ public class TaiPingLife {
             //清空原始记录,按转化后的数据为主
             //将数据平铺
             final List<TkeRiskInfo> riskInfos = dealMedicalData(riskInfo);
-            //将疾病以及icdCode转为太平寿码表数据
-            //将疾病以及icdCode转为太平寿码表数据
-            List<TkeRiskInfo> newRiskInfo = riskInfos.parallelStream().peek(k -> {
-                final String diagnosticName = k.getDiagnosticName();
-                final String diagnosticCode = k.getDiagnosticCode();
-                Pair<String, String> icdPair = convertToTaiPingCode(diagnosticCode, diagnosticName);
-                k.setDiagnosticCode(icdPair.getKey());
-                k.setDiagnosticName(icdPair.getValue());
-            }).collect(Collectors.toList());
-            newRiskInfo.removeIf(k -> StringUtils.isBlank(k.getDiagnosticName()) && StringUtils.isBlank(k.getDiagnosticCode()));
-            newRiskInfo = newRiskInfo.stream().distinct().collect(Collectors.toList());
+            System.out.println("++++++++++++++++++++++");
+
+            System.out.println(riskInfos);
+
+
+            final List<TkeRiskInfo> newRiskInfo = buildTkeRiskInfos(riskInfos, "v2");
 
             System.out.println(newRiskInfo);
             System.out.println("++++++++++++++++++++++");
@@ -113,6 +108,26 @@ public class TaiPingLife {
     }
 
 
+    private static List<TkeRiskInfo> buildTkeRiskInfos(List<TkeRiskInfo> riskInfos, String version) {
+        List<TkeRiskInfo> newRiskInfo = riskInfos.parallelStream().map(k -> {
+            TkeRiskInfo tkeRiskInfo = new TkeRiskInfo();
+            tkeRiskInfo.setClinicDate(k.getClinicDate());
+            tkeRiskInfo.setDischDate(k.getDischDate());
+            tkeRiskInfo.setMedicalType(k.getMedicalType());
+            tkeRiskInfo.setHospitalName(k.getHospitalName());
+            tkeRiskInfo.setCost(k.getCost());
+            final String diagnosticName = k.getDiagnosticName();
+            final String diagnosticCode = k.getDiagnosticCode();
+            Pair<String, String> icdPair = "v2".equals(version) ? convertToTaiPingCodeV2(diagnosticCode, diagnosticName) : convertToTaiPingCode(diagnosticCode, diagnosticName);
+            tkeRiskInfo.setDiagnosticCode(icdPair.getKey());
+            tkeRiskInfo.setDiagnosticName(icdPair.getValue());
+            return tkeRiskInfo;
+        }).collect(Collectors.toList());
+        newRiskInfo.removeIf(k -> StringUtils.isBlank(k.getDiagnosticName()) && StringUtils.isBlank(k.getDiagnosticCode()));
+        newRiskInfo = newRiskInfo.stream().distinct().collect(Collectors.toList());
+        return newRiskInfo;
+    }
+
     private static List<TkeRiskInfo> dealMedicalData(List<TkeRiskInfo> riskInfo) {
         //移除诊断名称或者诊断编码为空的情况
         riskInfo.removeIf(k -> StringUtils.isBlank(k.getDiagnosticName()) && StringUtils.isBlank(k.getDiagnosticCode()));
@@ -162,6 +177,12 @@ public class TaiPingLife {
         finalRiskInfo = finalRiskInfo.stream().distinct().collect(Collectors.toList());
         return finalRiskInfo;
     }
+
+    /**
+     * @param diagnosticCode
+     * @param diagnosticName
+     * @return {@code Pair<String, String>}
+     */
     private static Pair<String, String> convertToTaiPingCode(String diagnosticCode, String diagnosticName) {
         try {
             //根据icd code匹配
@@ -170,7 +191,49 @@ public class TaiPingLife {
             final String cateName = TaiPingLifeMapping.getDiseaseIcdMap().getOrDefault(diaCode, null);
             if (cateName != null) {
                 return new Pair<>(diaCode, cateName);
-            }else {
+            } else if (StringUtils.isNotBlank(diagnosticName)) {
+                //根据icd name 进行模糊匹配
+                final Pair<String, String> pair = findMostSimilarKeyVal(diagnosticName);
+                return new Pair<>(pair.getKey(), pair.getValue());
+            } else {
+                return new Pair<>("", "");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return new Pair<>(diagnosticCode, diagnosticName);
+    }
+
+    /**
+     * @param diagnosticCode
+     * @param diagnosticName
+     * @return {@code Pair<String, String>}
+     * 1	ICD匹配	ICD匹配	数据源ICD+数据源疾病名
+     * 2	疾病名称匹配	疾病名称匹配	太平ICD+数据源疾病名
+     * 3	ICD不匹配，但数据源ICD以字母开头	数据源ICD取前三位匹配	数据源ICD前三位+数据源疾病名
+     * 4	疾病名不匹配，但太平疾病名是数据源的一部分	太平疾病名的文字全部出现在数据源中	太平ICD+数据源疾病名
+     * 5	用名称匹配	80%匹配	太平ICD+数据源疾病名
+     */
+    private static Pair<String, String> convertToTaiPingCodeV2(String diagnosticCode, String diagnosticName) {
+        try {
+            //根据icd code匹配
+            String diaCode = StringUtils.isBlank(diagnosticCode) ? "000000" : diagnosticCode;
+            //1.ICD匹配
+            final String cateName = TaiPingLifeMapping.getDiseaseIcdMap().getOrDefault(diaCode, null);
+            if (cateName != null) {
+                return new Pair<>(diaCode, cateName);
+            }
+
+            //2.疾病名称匹配
+            if (StringUtils.isNotBlank(diagnosticName)) {
+                final String icdCode = TaiPingLifeMapping.getDiseaseNameMap().getOrDefault(diagnosticName, null);
+                if (icdCode != null) {
+                    return new Pair<>(icdCode, diagnosticName);
+                }
+            }
+
+            //3.ICD不匹配，但数据源ICD以字母开头
+            if (StringUtils.isNotBlank(diagnosticCode) && diagnosticCode.matches("[A-Za-z].*")) {
                 //ICD取前三位匹配
                 final String icdCode = diaCode.length() > 3 ? diaCode.substring(0, 3) : diaCode;
                 final String icdName = TaiPingLifeMapping.getDiseaseIcdMap().getOrDefault(icdCode, null);
@@ -178,13 +241,15 @@ public class TaiPingLife {
                     return new Pair<>(icdCode, icdName);
                 }
             }
+
+            //4.疾病名不匹配，但太平疾病名是数据源的一部分
             if (StringUtils.isNotBlank(diagnosticName)) {
                 //太平疾病名的文字全部出现在数据源中
                 final Pair<String, String> nameContainsKeyVal = findNameContainsKeyVal(diagnosticName);
-                if (nameContainsKeyVal != null){
+                if (nameContainsKeyVal != null) {
                     return nameContainsKeyVal;
                 }
-                //根据icd name 进行模糊匹配
+                //5.用名称匹配	80%匹配	太平ICD+数据源疾病名
                 final Pair<String, String> pair = findMostSimilarKeyVal(diagnosticName);
                 return new Pair<>(pair.getKey(), pair.getValue());
             } else {
@@ -208,9 +273,9 @@ public class TaiPingLife {
             // 处理key和value
             double similarity = StrUtil.similar(name, value);
             if (similarity >= maxSimilarity) {
-                mostSimilarCode =  key;
+                maxSimilarity = similarity;
+                mostSimilarCode = key;
                 mostSimilarName = value;
-                break;
             }
         }
         if (mostSimilarCode != null) {
@@ -221,6 +286,7 @@ public class TaiPingLife {
         }
     }
 
+
     private static Pair<String, String> findNameContainsKeyVal(String name) {
         String icdCode = null;
         String icdName = null;
@@ -230,26 +296,17 @@ public class TaiPingLife {
             String value = entry.getValue();
             // 处理key和value
             if (name.contains(value)) {
-                icdCode =  key;
+                icdCode = key;
                 icdName = value;
                 break;
             }
         }
         if (icdCode != null) {
             return new Pair<>(icdCode, icdName);
-
         } else {
             return null;
         }
     }
 
-
-
-    /**
-     * 构建api 数据源列表
-     *
-     * @param tkeParam
-     * @return {@code Pair<List<Integer>, Set<String>>}
-     */
 
 }

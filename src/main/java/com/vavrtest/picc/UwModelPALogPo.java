@@ -30,6 +30,9 @@ public class UwModelPALogPo {
     private Integer insuredVolUnnormNotAnnPa;
     private Integer insuredMedexamDeclineCntPa;
     private Integer insuredMedexamUnstdCntPa;
+    private Integer insuredAsHolderVolClmAllPa;
+    private Integer insuredAsHolderVolDecclmAllPa;
+    private Integer insuredAsHolderVolUnnormClmAllPa;
     private Double agentVolDeclineCiRatePa;
     private Double agentVolDeclineMedRatePa;
     private Double agentVolDeclineLifeRatePa;
@@ -400,5 +403,29 @@ public class UwModelPALogPo {
 
     public void setRiskFactor(String riskFactor) {
         this.riskFactor = riskFactor;
+    }
+
+    public Integer getInsuredAsHolderVolClmAllPa() {
+        return insuredAsHolderVolClmAllPa;
+    }
+
+    public void setInsuredAsHolderVolClmAllPa(Integer insuredAsHolderVolClmAllPa) {
+        this.insuredAsHolderVolClmAllPa = insuredAsHolderVolClmAllPa;
+    }
+
+    public Integer getInsuredAsHolderVolDecclmAllPa() {
+        return insuredAsHolderVolDecclmAllPa;
+    }
+
+    public void setInsuredAsHolderVolDecclmAllPa(Integer insuredAsHolderVolDecclmAllPa) {
+        this.insuredAsHolderVolDecclmAllPa = insuredAsHolderVolDecclmAllPa;
+    }
+
+    public Integer getInsuredAsHolderVolUnnormClmAllPa() {
+        return insuredAsHolderVolUnnormClmAllPa;
+    }
+
+    public void setInsuredAsHolderVolUnnormClmAllPa(Integer insuredAsHolderVolUnnormClmAllPa) {
+        this.insuredAsHolderVolUnnormClmAllPa = insuredAsHolderVolUnnormClmAllPa;
     }
 }
