@@ -60,15 +60,19 @@ public class TkeTest {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("51").sex("1").build());
 
+     peopleList.add(People.builder()
+                .name("暖暖").idCard("370723197111180054").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("37").insureCity("3702").sex("1").build());
 
 
-        Company company = CompanyData.buildCompany("太平人寿", "test", "A001001");
+
+        Company company = CompanyData.buildCompany("恒安标准2", "test", "A001001");
 
         String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "L");
+            jsonObject.putOpt("modelNumber", "LTC");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
