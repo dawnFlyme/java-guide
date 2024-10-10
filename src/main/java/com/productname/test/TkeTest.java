@@ -37,42 +37,46 @@ public class TkeTest {
 
 
 
-        peopleList.add(People.builder()
-                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
-                .birthday("1994/03/18").insureProvince("22").sex("1").build());
-
 
         /**
          * 张十八 152222199804019087
          * 张十七 152222199704017260
          * 张十六 152222199604010627
          */
-//        peopleList.add(People.builder()
-//                .name("张十八").idCard("152222199804019087").phone("15201243425")
-//                .birthday("1953/03/18").insureProvince("11").sex("1").build());
-//
-//        peopleList.add(People.builder()
-//                .name("张十六").idCard("152222199604010627").phone("15201243425")
-//                .birthday("1953/03/18").insureProvince("11").sex("1").build());
+        peopleList.add(People.builder()
+                .name("张十八").idCard("152222199804019087").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("11").sex("1").build());
+
+        peopleList.add(People.builder()
+                .name("张十七").idCard("152222199704017260").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("11").sex("1").build());
 
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("51").sex("1").build());
+                .birthday("1953/03/18").insureProvince("50").sex("1").build());
 
-     peopleList.add(People.builder()
-                .name("暖暖").idCard("370723197111180054").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("37").insureCity("3702").sex("1").build());
+        peopleList.add(People.builder()
+                .name("双喜六").idCard("110113198901010468").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("50").sex("1").build());
+
+//     peopleList.add(People.builder()
+//                .name("易平安").idCard("360501198306300539").phone("15201243425")
+//                .birthday("1953/03/18").insureProvince("37").insureCity("3707").sex("1").build());
+//
+//        peopleList.add(People.builder()
+//                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
+//                .birthday("1994/03/18").insureProvince("22").sex("1").build());
 
 
 
-        Company company = CompanyData.buildCompany("恒安标准2", "test", "A001001");
+        Company company = CompanyData.buildCompany("中韩人寿", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "real_test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "LTC");
+            jsonObject.putOpt("modelNumber", "CI");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
@@ -91,13 +95,16 @@ public class TkeTest {
 
             }
 
+
+
             String serialNo = GeneratorUtils.genSerialNo();
             jsonObject.putOpt("reqSerialNo", serialNo);
             jsonObject.putOpt("sex", people.getSex());
             jsonObject.putOpt("birthday", people.getBirthday());
             jsonObject.putOpt("productName", "beetest");
-            jsonObject.putOpt("productCode", "bee111");
+            jsonObject.putOpt("productCode", "TCTB19");
             jsonObject.putOpt("channelName", "bee");
+            jsonObject.putOpt("partnerCode", "WeChat");
 //            jsonObject.putOpt("authorAgreementCode", "SR2023010915364395796127");
 //            jsonObject.putOpt("authorContent", "本人授权个人信息查询");
             jsonObject.putOpt("authorAgreementUrl", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");

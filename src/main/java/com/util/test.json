@@ -1,18 +1,7 @@
-[
-  {
-    "insuredCertNo": "110102196809280511",
-    "agentCode": "3200130712",
-    "tOrg": "浙江省分公司",
-    "fOrg": "浙江省分公司",
-    "ifDisease": 0,
-    "riskScore": 0.0,
-    "ifUnstdDecision": "缺失",
-    "ifUnstdClaim": "缺失",
-    "ifCiClaimHst": "缺失",
-    "ifChronicClaimHst": "缺失",
-    "ifClaimTimes": "缺失",
-    "ifClaimAmount": "缺失",
-    "ifDiseaseClaimHst": "缺失"
-  }
-]
-
+{
+  "registry.bee-tech.cn/llmocr/repository:v0.2": "image-repo-zjk-registry.cn-zhangjiakou.cr.aliyuncs.com/ocr/llmocr",
+  "registry.bee-tech.cn/scor-knowledge/services/apac-das/diting/chinalife-prod:Chinalife-test": "image-repo-zjk-registry.cn-zhangjiakou.cr.aliyuncs.com/scor-knowledge/apac-das-diting-chinalife",
+  "registry.bee-tech.cn/scor-knowledge/services/selvas/dashapp:1.0.0": "image-repo-zjk-registry.cn-zhangjiakou.cr.aliyuncs.com/scor-knowledge/selvas-dashapp",
+  "registry.bee-tech.cn/selvas_web_api/repository:latest": "image-repo-zjk-registry.cn-zhangjiakou.cr.aliyuncs.com/scor-knowledge/selvas_web_api",
+  "registry.bee-tech.cn/vitae_web_api/repository:latest": "image-repo-zjk-registry.cn-zhangjiakou.cr.aliyuncs.com/scor-knowledge/vitae_web_api"
+}

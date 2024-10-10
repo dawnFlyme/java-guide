@@ -35,7 +35,7 @@ public class TaiPingLife {
             final Map map = JacksonUtil.parseObject(dsInput, Map.class);
 
             final List<TkeRiskInfo> riskInfo = MedexDetailUtil.buildMedexInfo(map);
-            System.out.println("++++++++++++++++++++++");
+            System.out.println(inf.getIdMd5()+"++++++++++++++++++++++");
             System.out.println(riskInfo);
 
             //清空原始记录,按转化后的数据为主
@@ -43,13 +43,15 @@ public class TaiPingLife {
             final List<TkeRiskInfo> riskInfos = dealMedicalData(riskInfo);
             System.out.println("++++++++++++++++++++++");
 
-            System.out.println(riskInfos);
+            System.out.println(JacksonUtil.toJsonStrWithFormat(riskInfos));
+
+            System.out.println("---------------------------------");
 
 
             final List<TkeRiskInfo> newRiskInfo = buildTkeRiskInfos(riskInfos, "v2");
 
-            System.out.println(newRiskInfo);
-            System.out.println("++++++++++++++++++++++");
+            System.out.println(JacksonUtil.toJsonStrWithFormat(newRiskInfo));
+            System.out.println(inf.getIdMd5()+"++++++++++++++++++++++");
             inf.setConvertRiskDetail(JacksonUtil.toJsonStr(newRiskInfo));
         }
 

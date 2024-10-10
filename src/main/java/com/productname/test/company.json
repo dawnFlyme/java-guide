@@ -1,6 +1,13 @@
 {
   "test": [
     {
+      "name_cn_all": "中韩人寿",
+      "name_en_simple": "ZHonghan",
+      "name": "风控部门",
+      "app_id": "IAFHVs9n4jEOuGgI",
+      "app_secret_key": "iWbpuYzrHv4Bo0jeQuCKbFzkBggL4AdJ"
+    },
+    {
       "name_cn_all": "经代1",
       "name_en_simple": "jingdai",
       "name": "风控部门",

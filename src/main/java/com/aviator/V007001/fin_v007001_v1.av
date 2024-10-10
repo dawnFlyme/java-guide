@@ -1,0 +1,112 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##百融云创-身份证而要素验证
+##百融云创-行为风险评分
+##百融云创-客户画像评
+############################################################################
+
+println(" start fin_v007001_v1... ");
+
+fn randomScore(score){
+    return  score < 1 ? floor(rand()*9 + 1) : score;
+}
+
+###调整百融-财务评分
+let br1 = 0.0;
+let br2 = 0.0;
+let br3 =  0.0;
+let br4 =  0.0;
+
+if (bairong_v2 != nil) {
+
+    ## 身份证而要素验证
+    if(bairong_v2.id_check_result != nil){
+       br1 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 1.0 : 0.0;
+    }
+
+    if(bairong_v2.bfscoreintegrated != nil){
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+            ## (1)bfscoreintegrated:
+            ##当bfscoreintegrated=97.9时，评分为2；
+            ##当bfscoreintegrated=96.9时，评分为3；
+            ##当bfscoreintegrated=95时，评分为4。
+           if(brScore == 97.9){
+                 br2 =  2.0;
+           }elsif(brScore == 96.9){
+                 br2 =  3.0;
+           }elsif(brScore == 95.0){
+                 br2 =  4.0;
+           }
+
+           ## (2)借贷类:
+           ##min(max(bftl_id_m6_nbank_passorg, bftl_cell_m6_nbank_passorg), 9)*10 + min(max(bftl_id_m6_nbank_passnum, bftl_cell_m6_nbank_passnum), 9)
+           ##bfscoreintegrated和借贷类评分取小
+           let  id_m6_nbank_passorg = bairong_v2.bftl_id_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passorg) : 0;
+           let  cell_m6_nbank_passorg = bairong_v2.bftl_cell_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passorg) : 0;
+
+           let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+           let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+
+           br3 = min(max(id_m6_nbank_passorg, cell_m6_nbank_passorg), 9)*10 +  min(max(id_nbank_passnum, cell_nbank_passnum), 9);
+
+    }
+
+
+    ##客户画像评分
+    ##1、收入评分：
+    ## AVERAGE（cpusereva_insA1^0.5,cpusereva_insA2^0.5,cpusereva_insA18^0.5,cpusereva_insA19^0.5)，向下取整数后乘以10，最大不超过100
+
+   let  cpusereva_insA1Val = 0.0;
+   let  cpusereva_insA2Val = 0.0;
+   let  cpusereva_insA18Val = 0.0;
+   let  cpusereva_insA19Val = 0.0;
+   if(bairong_v2.cpusereva_insA1 != nil && string.length(bairong_v2.cpusereva_insA1) != 0 && double(bairong_v2.cpusereva_insA1) > 1){
+      cpusereva_insA1Val = math.pow(double(bairong_v2.cpusereva_insA1),0.5);
+   }
+
+   if(bairong_v2.cpusereva_insA2 != nil && string.length(bairong_v2.cpusereva_insA2) != 0 && double(bairong_v2.cpusereva_insA2) > 1){
+      cpusereva_insA2Val = math.pow(double(bairong_v2.cpusereva_insA2),0.5);
+   }
+
+   if(bairong_v2.cpusereva_insA18 != nil && string.length(bairong_v2.cpusereva_insA18) != 0 && double(bairong_v2.cpusereva_insA18) > 1){
+      cpusereva_insA18Val = math.pow(double(bairong_v2.cpusereva_insA18),0.5);
+   }
+
+   if(bairong_v2.cpusereva_insA19 != nil && string.length(bairong_v2.cpusereva_insA19) != 0 && double(bairong_v2.cpusereva_insA19) > 1){
+      cpusereva_insA19Val = math.pow(double(bairong_v2.cpusereva_insA19),0.5);
+   }
+
+   let tmpBr4 = floor((cpusereva_insA1Val + cpusereva_insA2Val + cpusereva_insA18Val + cpusereva_insA19Val) / 4) * 10 ;
+   br4 = tmpBr4 > 100 ? 100 : tmpBr4;
+}
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+println("br4 = " + br4);
+
+
+### bfscoreintegrated和借贷类评分取小
+let br5 = 0.0;
+if(br2 > 0 && br3 > 0 ){
+   br5 = min(br2,br3);
+}else{
+   br5 = max(br2,br3);
+}
+
+### 身份证二要素验证和行为风险的评分取大
+let finalBehaviorScore = max(br1,br5);
+
+## 收入分数
+let finalFinanceScore = br4;
+
+let scoreMap = seq.map();
+
+println("finalFinanceScore = " + finalFinanceScore);
+println("finalBehaviorScore = " + finalBehaviorScore);
+
+seq.put(scoreMap,'financialScore',finalFinanceScore);
+seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+
+
+return scoreMap;

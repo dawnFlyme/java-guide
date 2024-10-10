@@ -260,7 +260,29 @@ public class DsDetailDealUtil {
 
 
     public static void main(String[] args) {
-        String str = "[{\"clinicDate\":\"2019-11-22\",\"dischDate\":\"2019-11-29\",\"medicalType\":\"住院\",\"diagnosticName\":\"肺炎支原体性肺炎/肺炎\",\"diagnosticCode\":\"J15.700/J18.900\",\"hospitalName\":\"山东省立医院（山东省儿童医院）\",\"cost\":7544.8}]";
+        String str = "[\t\t\n" +
+                "    {\t\t\n" +
+                "        \"cost\": 0,\t\t\n" +
+                "        \"dischDate\": \"2023-09-22\",\t\t\n" +
+                "        \"clinicDate\": \"2023-09-04\",\t\t\n" +
+                "        \"medicalType\": \"住院\",\t\t\n" +
+                "        \"hospitalName\": \"\",\t\t\n" +
+                "        \"diagnosticCode\": \"A03\",\t\t\n" +
+                "        \"diagnosticName\": \"细菌性痢疾\",\t\t\n" +
+                "        \"diagnosticScore\": \"40\"\t\t\n" +
+                "    }\t\t\n" +
+                ",\t\t\n" +
+                "    {\t\t\n" +
+                "        \"cost\": 0,\t\t\n" +
+                "        \"dischDate\": \"2021-09-12\",\t\t\n" +
+                "        \"clinicDate\": \"2021-09-04\",\t\t\n" +
+                "        \"medicalType\": \"住院\",\t\t\n" +
+                "        \"hospitalName\": \"\",\t\t\n" +
+                "        \"diagnosticCode\": \"A03\",\t\t\n" +
+                "        \"diagnosticName\": \"细菌性痢疾\",\t\t\n" +
+                "        \"diagnosticScore\": \"30\"\t\t\n" +
+                "    }\t\t\n" +
+                "]\t\t\n";
 
 
         List<DsUnifiedDetail> list = JacksonUtil.parseList(str, DsUnifiedDetail.class);
@@ -270,7 +292,7 @@ public class DsDetailDealUtil {
         map.put("DsDetail", list);
 
         final Map hashMap = new HashMap<>();
-        hashMap.put("jindou_v3", map);
+        hashMap.put("lingtu_v2", map);
 
         System.out.println(JacksonUtil.toJsonStr(hashMap));
 

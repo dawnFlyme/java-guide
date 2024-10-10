@@ -51,11 +51,14 @@ public class AesCBCUtils {
     }
 
     public static void main(String[] args) {
-        String aesKey =  "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-        String  iv =  "111111111132edsw";
+//        String aesKey =  "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+        String aesKey =  "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String  iv =  "CgYIASAHKAESLgos";
+
+        String expected = "4h7SNhfH4vilfwwNSiDm+s9AzZwWYpfyM5k3bx50xQtl0tKOf1cUBAVNS/oaAA==";
 
         try {
-            System.out.println(encryptCbc("张aaa",aesKey,iv));
+            System.out.println(decryptCbc(expected,aesKey,iv));
         } catch (Exception e) {
             e.printStackTrace();
         }

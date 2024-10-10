@@ -307,6 +307,11 @@
             <version>5.2.0</version>
         </dependency>
 
+        <dependency>
+            <groupId>io.github.burukeyou</groupId>
+            <artifactId>jdframe</artifactId>
+            <version>0.0.7</version>
+        </dependency>
 
     </dependencies>
 

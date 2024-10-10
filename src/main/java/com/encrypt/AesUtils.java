@@ -1,11 +1,17 @@
 package com.encrypt;
 
+import cn.hutool.poi.excel.ExcelReader;
+import cn.hutool.poi.excel.ExcelUtil;
+import cn.hutool.poi.excel.ExcelWriter;
+import lombok.Data;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.codec.binary.Hex;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class AesUtils {
 
@@ -121,23 +127,46 @@ public class AesUtils {
         return cipher.doFinal(encryptBytes);
     }
 
+    @Data
+    public class Model {
+        private String aesId;
+        private String aesName;
+        private String aesPhone;
+        private String idCard;
+        private String name;
+        private String phone;
+    }
+
     public static void main(String[] args) throws Exception {
 
 
-//
-//
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-        String content = "123456";
+        String aesKey = "0123456789abcdef";
+
+        String encry = "ZoPKSz+Z1HKKZmxNXSpBnc/hcox9x4DiYmu00cHm+Eo=";
+
+        System.out.println(decrypt(encry, aesKey));
 
 
-        String encryptContent = encrypt(content, aesKey);
+        final ExcelReader reader = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\zijie.xlsx");
+
+        final List<Model> list = reader.readAll(Model.class).stream().map(x -> {
 
 
-        System.out.println(new String(Base64.decodeBase64(encryptContent), StandardCharsets.UTF_8));
+            try {
+                x.setIdCard(decrypt(x.getAesId(), aesKey));
+                x.setName(decrypt(x.getAesName(), aesKey));
+                x.setPhone(decrypt(x.getAesPhone(), aesKey));
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+            return x;
+        }).collect(Collectors.toList());
 
-        System.out.println(encryptContent);
-        System.out.println(decrypt("AyMS8z42L/ZIaTMKZ9CEzrmBH1CR1s/6FVaqudjSgUI=", aesKey));
+        ExcelWriter excelWriter = ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\zijie_res.xlsx");
+
+        excelWriter.write(list);
+
+        excelWriter.close();
     }
 
 

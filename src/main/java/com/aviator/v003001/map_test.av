@@ -1,0 +1,11 @@
+
+
+println("cpusereva_insA1 is:"+ tkeParam['cpusereva_insA1']);
+println("cpusereva_insA2 is:"+ tkeParam['cpusereva_insA2']);
+
+let i = 1;
+let n = 21;
+while (i <= n) {
+   println("cpusereva_insA"+i);
+   i = i + 1;
+}

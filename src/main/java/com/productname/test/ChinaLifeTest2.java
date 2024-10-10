@@ -30,7 +30,6 @@ public class ChinaLifeTest2 {
 
 
 //        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-//        String aesKey = "a24RE6K_6TbUvJRe";
         String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
         peopleList.add(People.builder()
@@ -39,13 +38,14 @@ public class ChinaLifeTest2 {
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1951/03/18").insureProvince("37").insureCity("3713").sex("1").build());
+                .birthday("1951/03/18").insureProvince("11").insureCity("3713").sex("1").build());
+
 
 
         Company company = CompanyData.buildCompany("中国人寿", "test", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "test");
 
         String sm4Key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
 
@@ -76,7 +76,7 @@ public class ChinaLifeTest2 {
             jsonObject.putOpt("reqSerialNo", serialNo);
             jsonObject.putOpt("sex", people.getSex());
             jsonObject.putOpt("birthday", people.getBirthday());
-            jsonObject.putOpt("productName", "dddd");
+            jsonObject.putOpt("productName", "DCU");
             jsonObject.putOpt("productCode", "bee001");
             jsonObject.putOpt("channelName", "bee");
             jsonObject.putOpt("authorContent", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
@@ -89,7 +89,8 @@ public class ChinaLifeTest2 {
             jsonObject.remove("digest");
 
 
-            jsonObject.putOpt("productNumber", "TKE3011");
+//            jsonObject.putOpt("productNumber", "TKE3011");
+            jsonObject.putOpt("productNumber", "TKE5001");
 
 
             StringBuilder stringBuilder = new StringBuilder();
