@@ -1,6 +1,13 @@
 {
   "test": [
     {
+      "name_cn_all": "中邮人寿",
+      "name_en_simple": "ChinaPost",
+      "name": "风控部门",
+      "app_id": "IARwN9WbiWs0Kp4Z",
+      "app_secret_key": "DoSpHcyZKQCKHenM1ZJuO02RVvSOKVCN"
+    },
+    {
       "name_cn_all": "中韩人寿",
       "name_en_simple": "ZHonghan",
       "name": "风控部门",

@@ -70,7 +70,7 @@ public class TkeTest {
 
 
 
-        Company company = CompanyData.buildCompany("中韩人寿", "test", "A001001");
+        Company company = CompanyData.buildCompany("中邮人寿", "test", "A001001");
 
         String Url = CompanyData.getUrl(company, "real_test");
         peopleList.forEach(people -> {
