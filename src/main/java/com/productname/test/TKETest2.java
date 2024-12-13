@@ -32,7 +32,8 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("泰康", "test", "A001001");
+        Company company = CompanyData.buildCompany("中意人寿", "test", "A001001");
+
 
 
         String Url = CompanyData.getUrl(company, "real_test");
@@ -59,7 +60,7 @@ public class TKETest2 {
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-        String json = "{\"birthday\":\"1997/04/01\",\"insureProvince\":\"51\",\"phoneMd5\":\"a681dae44bd8f299b0dbe61c60f5b4e2\",\"idAes\":\"i2adzTHinkpdLUs6DmiT4grfI3pLIKVJZRQU0tt1vWo=\",\"nameAes\":\"b5gekwva2ICSTX/Psrp4JQ==\",\"sex\":\"1\",\"reqSerialNo\":\"e3b9ed25-9fed-4875-92c3-691f01ab4ce9\",\"productName\":\"TKRS\",\"nameMd5\":\"9e3041cf4570d13cc86de44391006557\",\"phoneAes\":\"VAdQ6CPYtAaICztF3mi23w==\",\"productCode\":\"TKRS\",\"idMd5\":\"29cfa3ddc01ea724dd4812acfadca019\",\"digest\":\"BA19A6EF4893572E9A96A9BBE551DD21\",\"modelNumber\":\"CI,M,L,PA,CA\",\"timestamp\":\"1721114481191\"}";
+        String json = "{\"birthday\":\"2024/06/25\",\"insureProvince\":61,\"authorContent\":\"投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。\",\"aesVersion\":\"v1\",\"phoneMd5\":\"248994286f583e0e356fd98d7938d222\",\"idAes\":\"M26jBmufkkSlhz/jv29oh93JM153u3vj4JL7n/ImdH8\",\"nameAes\":\"bgRFXEoZqGNFGI64vAfOzw\",\"sex\":0,\"reqSerialNo\":\"\",\"nameMd5\":\"75492c4994f9cbde4b5acc741b3abd0c\",\"phoneAes\":\"x6GRPac+SjKwrwbgcHkIng\",\"idMd5\":\"3631b7afde58dde7d8bd883ebd269bd1\",\"digest\":\"F8ED4FAD155BC8F4DF0F34AAFAE962CB\",\"modelNumber\":\"PA\",\"channelName\":\"GA\",\"insureCity\":6100,\"timestamp\":1729129635588}";
         jsonObject = JSONUtil.parseObj(json);
 //
         jsonObject.remove("digest");

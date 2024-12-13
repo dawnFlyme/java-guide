@@ -73,7 +73,7 @@ public class AESDecryption {
 
     public static void main(String[] args) {
         try {
-            String encryptedHex = "CgYIASAHKAESLgos4h7SNhfH4vilfwwNSiDm+s9AzZwWYpfyM5k3bx50xQtl0tKOf1cUBAVNS/oaAA==";
+            String encryptedHex = "WV5rR7y6HrKay/yK04YobiwXI8/Cv+axS3mqdWdfBhU=";
             String key = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 
             String decryptedData = aes_decrypt(encryptedHex, key);

@@ -1,6 +1,34 @@
 {
   "test": [
     {
+      "name_cn_all": "复星联合",
+      "name_en_simple": "复星联合",
+      "name": "风控部门",
+      "app_id": "IAg9z5Sszda3xmik",
+      "app_secret_key": "b42MevhcGfzt0vzW8dloCKFzYHPD7Ejq"
+    },
+    {
+      "name_cn_all": "德华安顾",
+      "name_en_simple": "德华安顾",
+      "name": "风控部门",
+      "app_id": "IA4kNzCsBT8PJ1gu",
+      "app_secret_key": "upX1tzla9frabJp02EvhX1Ngj7cdR89j"
+    },
+    {
+      "name_cn_all": "中意人寿",
+      "name_en_simple": "中意",
+      "name": "风控部门",
+      "app_id": "IAphmPFsdsSyNKFf",
+      "app_secret_key": "upIez8JhfaUukoVsG76rf2LLv22MOpEy"
+    },
+    {
+      "name_cn_all": "大家人寿",
+      "name_en_simple": "大家",
+      "name": "风控部门",
+      "app_id": "IAJIPgMvynNn4pwU",
+      "app_secret_key": "lUansWJ1FsZQFpUeZy96bdyTbAhWcQR1"
+    },
+    {
       "name_cn_all": "中邮人寿",
       "name_en_simple": "ChinaPost",
       "name": "风控部门",
@@ -324,6 +352,27 @@
     }
   ],
   "prod": [
+    {
+      "name_cn_all": "中意人寿",
+      "name_en_simple": "中意",
+      "name": "风控部门",
+      "app_id": "IAQEj7rTL3tRYIW1",
+      "app_secret_key": "0VKndnS65rJ1pgu63O845fVyJtWHJhkt"
+    },
+    {
+      "name_cn_all": "中邮人寿",
+      "name_en_simple": "ChinaPost",
+      "name": "风控部门",
+      "app_id": "IAmbZLdQgmNfaPhu",
+      "app_secret_key": "MsALJ5wsI6KsxkKfcLanxjW43BB4TAFW"
+    },
+    {
+      "name_cn_all": "中韩人寿",
+      "name_en_simple": "ZHonghan",
+      "name": "风控部门",
+      "app_id": "IA6p7NOEC31krnGy",
+      "app_secret_key": "2WysQUZ3xhxhL6oNhxqh5Jq5iPqYDmWS"
+    },
     {
       "name_cn_all": "华泰财险",
       "name_en_simple": "huatai",

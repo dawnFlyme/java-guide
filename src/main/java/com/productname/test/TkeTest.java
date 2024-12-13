@@ -56,34 +56,22 @@ public class TkeTest {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("50").sex("1").build());
 
-        peopleList.add(People.builder()
-                .name("双喜六").idCard("110113198901010468").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("50").sex("1").build());
-
-//     peopleList.add(People.builder()
-//                .name("易平安").idCard("360501198306300539").phone("15201243425")
-//                .birthday("1953/03/18").insureProvince("37").insureCity("3707").sex("1").build());
-//
-//        peopleList.add(People.builder()
-//                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
-//                .birthday("1994/03/18").insureProvince("22").sex("1").build());
-
 
 
         Company company = CompanyData.buildCompany("中邮人寿", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "dev");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "CI");
+            jsonObject.putOpt("modelNumber", "L");
+            jsonObject.putOpt("returnType", "3");
+//            jsonObject.putOpt("async", "1");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
 
-
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
-
             try {
                 jsonObject.putOpt("idAes", AesUtils.encrypt(people.getIdCard(), aesKey));
                 jsonObject.putOpt("nameAes", AesUtils.encrypt(people.getName(), aesKey));
@@ -102,7 +90,7 @@ public class TkeTest {
             jsonObject.putOpt("sex", people.getSex());
             jsonObject.putOpt("birthday", people.getBirthday());
             jsonObject.putOpt("productName", "beetest");
-            jsonObject.putOpt("productCode", "TCTB19");
+            jsonObject.putOpt("productCode", "beetest");
             jsonObject.putOpt("channelName", "bee");
             jsonObject.putOpt("partnerCode", "WeChat");
 //            jsonObject.putOpt("authorAgreementCode", "SR2023010915364395796127");

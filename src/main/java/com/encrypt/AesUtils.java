@@ -1,5 +1,6 @@
 package com.encrypt;
 
+import cn.hutool.crypto.SecureUtil;
 import cn.hutool.poi.excel.ExcelReader;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
@@ -139,34 +140,25 @@ public class AesUtils {
 
     public static void main(String[] args) throws Exception {
 
+        String key = "0123456789abcdef";
 
-        String aesKey = "0123456789abcdef";
-
-        String encry = "ZoPKSz+Z1HKKZmxNXSpBnc/hcox9x4DiYmu00cHm+Eo=";
-
-        System.out.println(decrypt(encry, aesKey));
+        System.out.println(decrypt("MbwimpfF4YHen23xXjEV+w==", key));
 
 
-        final ExcelReader reader = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\zijie.xlsx");
+        final List<Model> models = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\zijieceshi.xlsx").readAll(Model.class);
 
-        final List<Model> list = reader.readAll(Model.class).stream().map(x -> {
-
-
+        final List<Model> collect = models.stream().peek(x -> {
             try {
-                x.setIdCard(decrypt(x.getAesId(), aesKey));
-                x.setName(decrypt(x.getAesName(), aesKey));
-                x.setPhone(decrypt(x.getAesPhone(), aesKey));
-            }catch (Exception e){
-                e.printStackTrace();
+                x.setIdCard(decrypt(x.getAesId(), key));
+                x.setName(decrypt(x.getAesName(), key));
+                x.setPhone(decrypt(x.getAesPhone(), key));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
-            return x;
         }).collect(Collectors.toList());
 
-        ExcelWriter excelWriter = ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\zijie_res.xlsx");
+        ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\zijie_20241021.xlsx").write(collect).flush();
 
-        excelWriter.write(list);
-
-        excelWriter.close();
     }
 
 

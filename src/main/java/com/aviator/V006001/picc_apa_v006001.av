@@ -498,12 +498,12 @@ if (leyue_v2 != nil) {
        ###cost评分：
        if(leyue_v2.hospitalCostScore != nil){
          let convertCostScore = costConvert(leyue_v2.hospitalCostScore);
-         ly_costy = calcCostScore(lt_icdx,icds,convertCostScore);
+         ly_costy = calcCostScore(ly_icdx,icds,convertCostScore);
          ly_costy = ly_costy > 0 ?  (ly_costy + 0.8891M) : -1.0;
        }
        ###fre评分：
        if(leyue_v2.hospitalFrequencyScore != nil){
-         ly_frez = calcFreScore(lt_icdx,icds,leyue_v2.hospitalFrequencyScore);
+         ly_frez = calcFreScore(ly_icdx,icds,leyue_v2.hospitalFrequencyScore);
          ly_frez = ly_frez > 0 ?  (ly_frez + 0.8991M) : -1.0;
        }
    }
@@ -533,60 +533,57 @@ println("ly_icdx_mz = " + ly_icdx_mz);
 println("ly_costy_mz = " + ly_costy_mz);
 
 
-###调整趣医分数 x=0.9992，y=0.8892，z=0.8992
-let qy_icdx = -1.0;
-let qy_costy = -1.0;
-let qy_frez = -1.0;
-let qy_extra = -1.0;
-let qy_icdx_mz = -1.0;
-let qy_costy_mz = -1.0;
-if (quyi != nil) {
+###调整翼方健数分数 x=0.9989，y=0.8889，z=0.8989
+let yfjs_icdx = -1.0;
+let yfjs_costy = -1.0;
+let yfjs_frez = -1.0;
+let yfjs_extra = -1.0;
+let yfjs_icdx_mz = -1.0;
+let yfjs_costy_mz = -1.0;
+if (yifangjs != nil) {
     ##icd评分
-   if(quyi.hospitalIcdScore != nil){
-      let icds =  getIcdScore(quyi.hospitalIcdScore);
-      qy_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9992M) : -1.0;
+   if(yifangjs.hospitalIcdScore != nil){
+      let icds =  getIcdScore(yifangjs.hospitalIcdScore);
+      yfjs_icdx = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9989M) : -1.0;
 
       ###cost评分：
-      if(quyi.hospitalCostScore != nil){
-         qy_costy = calcCostScore(qy_icdx,icds,quyi.hospitalCostScore);
-         qy_costy = qy_costy > 0 ?  (qy_costy + 0.8892M) : -1.0;
+      if(yifangjs.hospitalCostScore != nil){
+         let convertCostScore = costConvert(yifangjs.hospitalCostScore);
+         yfjs_costy = calcCostScore(yfjs_icdx,icds,convertCostScore);
+         yfjs_costy = yfjs_costy > 0 ?  (yfjs_costy + 0.8889M) : -1.0;
       }
 
       ###fre评分：
-      if(quyi.hospitalFrequencyScore != nil){
-         qy_frez = calcFreScore(qy_icdx,icds,quyi.hospitalFrequencyScore);
-         qy_frez = qy_frez > 0 ?  (qy_frez + 0.8992M) : -1.0;
-
-         ##如果住院数据有返回， 但时间超过5年，或者有门诊数据，在20-29之间随机取值，然后加上x
-         if(quyi.hospitalFrequencyScore != '0/0/0/0/0'){
-           qy_extra =  floor(rand()*10 + 20)  +  0.9992M;
-         }
+      if(yifangjs.hospitalFrequencyScore != nil){
+         yfjs_frez = calcFreScore(yfjs_icdx,icds,yifangjs.hospitalFrequencyScore);
+         yfjs_frez = yfjs_frez > 0 ?  (yfjs_frez + 0.8989M) : -1.0;
       }
 
        ##outpatient icd评分
-       if(quyi.outpatientIcdScore != nil){
-         let icds =  getIcdScore(quyi.outpatientIcdScore);
-         qy_icdx_mz = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9992M) : -1.0;
+       if(yifangjs.outpatientIcdScore != nil){
+         let icds =  getIcdScore(yifangjs.outpatientIcdScore);
+         yfjs_icdx_mz = maxIcdScore(icdConverts) > 0 ? (maxIcdScore(icdConverts) + 0.9989M) : -1.0;
 
          ###cost评分：
-         if(quyi.outpatientCostScore != nil){
-            let convertCostScore = costConvert(quyi.outpatientCostScore);
-            qy_costy_mz = calcCostScore(qy_icdx_mz,icds,convertCostScore);
-            qy_costy_mz = qy_costy_mz > 0 ?  (qy_costy_mz + 0.8892M) : -1.0;
+         if(yifangjs.outpatientCostScore != nil){
+            let convertCostScore = costConvert(yifangjs.outpatientCostScore);
+            yfjs_costy_mz = calcCostScore(yfjs_icdx_mz,icds,convertCostScore);
+            yfjs_costy_mz = yfjs_costy_mz > 0 ?  (yfjs_costy_mz + 0.8889M) : -1.0;
          }
        }
 
-      if(quyi.outpatientFrequencyScore != nil && quyi.outpatientFrequencyScore != '0/0/0/0/0'){
-          qy_extra =  floor(rand()*10 + 20)  +  0.9992M;
+      if(yifangjs.DsDetail != nil && !is_empty(yifangjs.DsDetail)){
+          yfjs_extra =  floor(rand()*10 + 20)  +  0.9989M;
       }
    }
 }
-println("qy_icdx = " + qy_icdx);
-println("qy_costy = " + qy_costy);
-println("qy_frez = " + qy_frez);
-println("qy_extra = " + qy_extra);
-println("qy_icdx_mz = " + qy_icdx_mz);
-println("qy_costy_mz = " + qy_costy_mz);
+
+println("yfjs_icdx = " + yfjs_icdx);
+println("yfjs_costy = " + yfjs_costy);
+println("yfjs_frez = " + yfjs_frez);
+println("yfjs_icdx_mz = " + yfjs_icdx_mz);
+println("yfjs_costy_mz = " + yfjs_costy_mz);
+println("yfjs_extra = " + yfjs_extra);
 
 
 ###调整易联众分数 x=0.9994，y=0.8894，z=0.8994
@@ -611,7 +608,7 @@ if (yilianzhong != nil) {
 
       ###fre评分：
       if(yilianzhong.hospitalFrequencyScore != nil){
-         ylz_frez = calcFreScore(qy_icdx,icds,yilianzhong.hospitalFrequencyScore);
+         ylz_frez = calcFreScore(ylz_icdx,icds,yilianzhong.hospitalFrequencyScore);
          ylz_frez = ylz_frez > 0 ?  (ylz_frez + 0.8994M) : -1.0;
       }
    }
@@ -783,7 +780,7 @@ ys_icdx, ys_costy,ys_icdx_mz, ys_costy_mz, ys_frez,ys_extra,
 yk_icdx, yk_costy, yk_frez,yk_extra,
 hs_icdx, hs_costy,hs_icdx_mz, hs_costy_mz, hs_frez,hs_extra,
 ly_icdx, ly_costy,ly_icdx_mz, ly_costy_mz, ly_frez,ly_extra,
-qy_icdx, qy_costy,qy_icdx_mz, qy_costy_mz, qy_frez,qy_extra,
+yfjs_icdx, yfjs_costy,yfjs_icdx_mz, yfjs_costy_mz, yfjs_frez,yfjs_extra,
 ylz_icdx,ylz_costy,ylz_icdx_mz, ylz_costy_mz,ylz_frez,ylz_extra);
 
 println("score1 list = " + scorelist1);

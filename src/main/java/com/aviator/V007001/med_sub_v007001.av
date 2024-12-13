@@ -94,15 +94,18 @@ fn calcFreScore(icds,dsDetail){
        println("hosDayScore：" + hosDayScore);
 
        ##出院日期距离投保日期 是否超过90天
-       let dischData =  map(matchData, lambda(x) -> bigint(diff_date(x.dischDate,now))  end);
-       dischData = filter(dischData, lambda(x) -> x > 0   end);
-       let diffDischDay = 90 - seq.min(dischData);
-       ### 10+（90-出院日期距离投保日期）/2)
+       let dischMatchData = filter(matchData, lambda(x) -> x.dischDate != nil && x.dischDate != ''  end);
+       println("dischMatchData：" + dischMatchData);
        let diffDischScore = 0.0;
-       if(diffDischDay > 0){
-          diffDischScore = 10 + floor(diffDischDay / 2);
+       if(dischMatchData != nil && type(dischMatchData) != 'function' && !is_empty(dischMatchData)){
+          let dischData =  map(dischMatchData, lambda(x) -> bigint(diff_date(x.dischDate,now))  end);
+              dischData = filter(dischData, lambda(x) -> x > 0   end);
+              let diffDischDay = 90 - seq.min(dischData);
+              ### 10+（90-出院日期距离投保日期）/2)
+              if(diffDischDay > 0){
+                 diffDischScore = 10 + floor(diffDischDay / 2);
+              }
        }
-
        println("diffDischScore：" + diffDischScore);
 
        let maxScore =  max(0.0,hosDayScore,diffDischScore);
