@@ -1,5 +1,6 @@
 package com.encrypt;
 
+import cn.hutool.crypto.SecureUtil;
 import org.apache.commons.codec.binary.Base64;
 
 import javax.crypto.Cipher;
@@ -102,15 +103,12 @@ public class BeetechAesUtil {
     }
 
     public static void main(String[] args) throws Exception {
-//        String aesKey2 = "a24RE6K_6TbUvJRe";
+        String aesV1Key = "a24RE6K_6TbUvJRe";
 //        String aesKey2 = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         String aesKey2 =  "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 
 
-        String encry = "jhjyM85Qbnt/K+wLfZA9gTWu3Q1JsriBgyAI9Ah7yLw=";
-
-        System.out.println(decrypt(encry, aesKey2));
-
+        String encry = "vpxlLlFpaWSDbdOaDnFTmdpGathZ+Mtf8z/guU845Pc=";
 
 
     }

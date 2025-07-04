@@ -32,11 +32,11 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("中意人寿", "test", "A001001");
+        Company company = CompanyData.buildCompany("人保寿险", "test", "A001001");
 
 
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "dev");
 
 
 
@@ -51,7 +51,7 @@ public class TKETest2 {
 
 
 //        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
-         String request = "birthday=1960/02/04;channel=3;channelName=网销业务;idAes=wJovHcS8MxjbF3BvdwJmZs1Vp5mWTkAs8uVjapHb3FE=;idMd5=241f1a72d2453a208ca57febcfe1cf53;insureProvince=11;nameAes=DqpB2cYgh8Z9Vfg2/Op3MQ==;nameMd5=ca01ccd050a8963ef864f010d85a297e;phoneAes=81S/eh447npiCbXMjZwAsw==;phoneMd5=645a8aca5a5b84527c57ee2f153f1946;productCode=20553;productName=20553;reqSerialNo=8c6b4b9a52df4fcba492c079beff7300;sex=1;timestamp=1715758410355;digest=05FE8C0C918C9607EB185C1C2EFD9316;authorAgreementUrl=https://mass.alipay.com/ins_claimportal/afts/imgmk/A*YilGSbet4ewAAAAAAAAAAAAACnh1AA/original?mk=t%2C5%2C80%2C%E4%B8%80%E8%9C%82%E7%A7%91%E6%8A%80%28%E5%B1%B1%E4%B8%9C%29-20240515%2CFFFFFF%2C40%2C7%2Cfalse%2C0&t=baYsfblCHNy8ZL_NAYzLDopPFugurKszy2lmfClAcckDBAAAZAAAdXhmRbbK;";
+         String request = "birthday=1977/05/24;insureProvince=11;aesVersion=v1;phoneMd5=9dcbf642c78137f656ba7c24381ac25b;idAes=XZCXL1z98f4nX6svo/U8/14Gsr3QI8jxAuEWO5N7D/8=;nameAes=tc3UO3TJJDuu7l4Y4zkmtA==;sex=0;channel=3;socialIdentity=0;productName=beetest;nameMd5=8aed3b83b9d855417621076f89efb784;securityYearsLimit=2;phoneAes=X/Sp5impuAdUM5SPD6/iFw==;payYearsLimit=4;idMd5=3c23ed1e24ec10e353ad40d8c7e9d7c0;digest=C8708D64C96C01F5F4138FCFD59EBA33;channelName=个险业务;insureCity=5101;modelNumber=PA;timestamp=1750129677144;";
 
 
 
@@ -60,8 +60,8 @@ public class TKETest2 {
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-        String json = "{\"birthday\":\"2024/06/25\",\"insureProvince\":61,\"authorContent\":\"投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。\",\"aesVersion\":\"v1\",\"phoneMd5\":\"248994286f583e0e356fd98d7938d222\",\"idAes\":\"M26jBmufkkSlhz/jv29oh93JM153u3vj4JL7n/ImdH8\",\"nameAes\":\"bgRFXEoZqGNFGI64vAfOzw\",\"sex\":0,\"reqSerialNo\":\"\",\"nameMd5\":\"75492c4994f9cbde4b5acc741b3abd0c\",\"phoneAes\":\"x6GRPac+SjKwrwbgcHkIng\",\"idMd5\":\"3631b7afde58dde7d8bd883ebd269bd1\",\"digest\":\"F8ED4FAD155BC8F4DF0F34AAFAE962CB\",\"modelNumber\":\"PA\",\"channelName\":\"GA\",\"insureCity\":6100,\"timestamp\":1729129635588}";
-        jsonObject = JSONUtil.parseObj(json);
+//        String json = "";
+//        jsonObject = JSONUtil.parseObj(json);
 //
         jsonObject.remove("digest");
 
@@ -71,7 +71,11 @@ public class TKETest2 {
         Arrays.sort(arr);
         for (Object key : arr) {
             if (StrUtil.isNotBlank(String.valueOf(jsonObject.get(key))) && !"timestamp".equals(key) && !"authorAgreementFile".equals(key)) {
-                stringBuilder.append(jsonObject.get(key)).append("_");
+                if (key.equals("insurePolicy")) {
+                    stringBuilder.append(jsonObject.getBigDecimal((String) key).toPlainString()).append("_");
+                }else{
+                    stringBuilder.append(jsonObject.get(key)).append("_");
+                }
             }
         }
         stringBuilder.append(jsonObject.get("timestamp")).append("_").append(company.getAppKey());

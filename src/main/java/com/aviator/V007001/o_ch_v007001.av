@@ -1,0 +1,443 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##金豆v3
+##零图v2
+##因数
+##四川-数联易康v2
+##重庆-海盛v3
+##乐约健康-使用V2-明细数据源
+##易联众-明细
+##百融云创-身份证而要素验证
+##百融云创-行为风险评分
+##百融云创-客户画像评
+############################################################################
+
+println(" start o_ch_v007001... ");
+
+
+fn randomScore(score){
+    return  score < 1 ? floor(rand()*9 + 1) : score;
+}
+
+
+###统一是按【医疗模型分数_3年内】和【医疗模型分数_10年内】转化后的分数为基础（不看数据源原始返回的值）：
+##
+##（一）带有疾病诊断的就医记录
+##费用评分：按照【附4-费用分数对应】中‘有诊断费用分数’评分
+##分数1=‘有诊断费用分数’+（次数-1）*3
+##
+##（二）所有就医记录
+##费用评分：按照【附4-费用分数对应】中‘合计费用分数’评分
+##分数2=‘合计费用分数’+（次数-1）*1
+fn calcScore(dsDetail){
+      if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+
+       ##带有疾病诊断的就医记录
+       let disData = filter(dsDetail, lambda(x) -> x.diagnosticName !=nil && x.diagnosticName != ''   end);
+       println("DsDetail has diagnosticName data：" + disData);
+
+       ###计算有诊断次数
+       let disCount = count(disData);
+       println("DsDetail has diagnosticName disCount：" + disCount);
+       ###计算有诊断费用
+       let disTotalFee = 0.0;
+       for x in disData {
+          if(x!= nil && x.cost!= nil && x.cost!= ''){
+            disTotalFee = disTotalFee + decimal(x.cost);
+          }
+       }
+       println("DsDetail has diagnosticName disTotalFee：" + disTotalFee);
+
+       let score1 =  feeConvert('huatai','v1',disTotalFee) + (disCount - 1) * 3;
+
+       println("DsDetail has diagnosticName score1：" + score1);
+
+
+       ##所有就医记录
+        ###计算有诊断次数
+        let allDisCount = count(dsDetail);
+        println("DsDetail  allDisCount：" + allDisCount);
+        ###计算有诊断费用
+        let totalFee = 0.0;
+        for x in dsDetail {
+           if(x!= nil && x.cost!= nil && x.cost!= ''){
+             totalFee = totalFee + decimal(x.cost);
+           }
+        }
+       println("DsDetail  totalFee：" + totalFee);
+
+       let score2 =  feeConvert('huatai','v2',disTotalFee) + (allDisCount - 1) * 1;
+
+       println("DsDetail  score2：" + score2);
+
+       return max(score1,score2) ;
+     }
+  return -1.0;
+}
+
+###调整金豆V3分数  x=0.9996，y=0.8896，z=0.8996
+let jd_icdx = -1.0;
+let jd_costy = -1.0;
+let jd_frez = -1.0;
+let jd_extra = -1.0;
+
+###调整金豆v3数据 取ICD评分
+if (jindou_v3 != nil) {
+  if(jindou_v3.DsDetail != nil && !is_empty(jindou_v3.DsDetail)){
+    let cusScore = calcScore(jindou_v3.DsDetail);
+    jd_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9996M;
+  }
+}
+println("jd_icdx = " + jd_icdx);
+println("jd_costy = " + jd_costy);
+println("jd_frez = " + jd_frez);
+println("jd_extra = " + jd_extra);
+
+### 调整零图v2分数 x=0.9993，y=0.8893，z=0.8993
+let lt_icdx = -1.0;
+let lt_costy = -1.0;
+let lt_frez = -1.0;
+let lt_extra = -1.0;
+if (lingtu_v2 != nil) {
+   if(lingtu_v2.DsDetail != nil && !is_empty(lingtu_v2.DsDetail)){
+       let cusScore = calcScore(lingtu_v2.DsDetail);
+       lt_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9993M;
+   }
+}
+println("lt_icdx = " + lt_icdx);
+println("lt_costy = " + lt_costy);
+println("lt_frez = " + lt_frez);
+println("lt_extra = " + lt_extra);
+
+
+### 调整零图v3分数 x=0.9993，y=0.8893，z=0.8993
+let ltv3_icdx = -1.0;
+let ltv3_costy = -1.0;
+let ltv3_frez = -1.0;
+let ltv3_extra = -1.0;
+if (lingtu_v3 != nil) {
+   if(lingtu_v3.DsDetail != nil && !is_empty(lingtu_v3.DsDetail)){
+       let cusScore = calcScore(lingtu_v3.DsDetail);
+       ltv3_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9993M;
+   }
+}
+println("ltv3_icdx = " + ltv3_icdx);
+println("ltv3_costy = " + ltv3_costy);
+println("ltv3_frez = " + ltv3_frez);
+println("ltv3_extra = " + ltv3_extra);
+
+###调整因数分数 x=0.9990，y=0.8890，z=0.8990
+let ys_icdx = -1.0;
+let ys_costy = -1.0;
+let ys_frez = -1.0;
+let ys_extra = -1.0;
+if (yinshu_v3 != nil) {
+   if(yinshu_v3.DsDetail != nil && !is_empty(yinshu_v3.DsDetail)){
+       let cusScore = calcScore(yinshu_v3.DsDetail);
+       ys_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9990M;
+   }
+}
+println("ys_icdx = " + ys_icdx);
+println("ys_costy = " + ys_costy);
+println("ys_frez = " + ys_frez);
+println("ys_extra = " + ys_extra);
+
+
+###调整海盛v3分数 x=0.9995，y=0.8895，z=0.8995
+let hs_icdx = -1.0;
+let hs_costy = -1.0;
+let hs_frez = -1.0;
+let hs_extra = -1.0;
+if (haisheng_v3 != nil) {
+   if(haisheng_v3.DsDetail != nil && !is_empty(haisheng_v3.DsDetail)){
+      let cusScore = calcScore(haisheng_v3.DsDetail);
+      hs_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9995M;
+   }
+}
+println("hs_icdx = " + hs_icdx);
+println("hs_costy = " + hs_costy);
+println("hs_frez = " + hs_frez);
+println("hs_extra = " + hs_extra);
+
+
+###调整易康v3分数 x=0.9998，y=0.8898，z=0.8998
+let ykv3_icdx = -1.0;
+let ykv3_costy = -1.0;
+let ykv3_frez = -1.0;
+let ykv3_extra = -1.0;
+
+if (yikang_v3 != nil) {
+      if(yikang_v3.DsDetail != nil && !is_empty(yikang_v3.DsDetail)){
+         let cusScore = calcScore(yikang_v3.DsDetail);
+         ykv3_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9998M;
+      }
+}
+
+println("ykv3_icdx = " +  ykv3_icdx);
+println("ykv3_costy = " + ykv3_costy);
+println("ykv3_frez = " +  ykv3_frez);
+println("ykv3_extra = " + ykv3_extra);
+
+
+###调整乐约v2分数 x=0.9991，y=0.8891，z=0.8991
+let ly_icdx = -1.0;
+let ly_costy = -1.0;
+let ly_frez = -1.0;
+let ly_extra = -1.0;
+if (leyue_v2 != nil) {
+   if(leyue_v2.DsDetail != nil && !is_empty(leyue_v2.DsDetail)){
+      let cusScore = calcScore(leyue_v2.DsDetail);
+      ly_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9991M;
+   }
+}
+println("ly_icdx = " + ly_icdx);
+println("ly_costy = " + ly_costy);
+println("ly_frez = " + ly_frez);
+println("ly_extra = " + ly_extra);
+
+
+###调整翼方健数分数 x=0.9989，y=0.8889，z=0.8989
+let yfjs_icdx = -1.0;
+let yfjs_costy = -1.0;
+let yfjs_frez = -1.0;
+let yfjs_extra = -1.0;
+if (yifangjs != nil) {
+      if(yifangjs.DsDetail != nil && !is_empty(yifangjs.DsDetail)){
+          let cusScore = calcScore(yifangjs.DsDetail);
+          yfjs_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9989M;
+      }
+}
+println("yfjs_icdx = " + yfjs_icdx);
+println("yfjs_costy = " + yfjs_costy);
+println("yfjs_frez = " + yfjs_frez);
+println("yfjs_extra = " + yfjs_extra);
+
+
+###调整易联众分数 x=0.9994，y=0.8894，z=0.8994
+let ylz_icdx = -1.0;
+let ylz_costy = -1.0;
+let ylz_frez = -1.0;
+let ylz_extra = -1.0;
+if (yilianzhong != nil) {
+   if(yilianzhong.DsDetail != nil && !is_empty(yilianzhong.DsDetail)){
+      let cusScore = calcScore(yilianzhong.DsDetail);
+      ylz_extra = (cusScore > 0 ? cusScore : floor(rand()*10 + 20))  +  0.9992M;
+   }
+}
+println("ylz_icdx = " + ylz_icdx);
+println("ylz_costy = " + ylz_costy);
+println("ylz_frez = " + ylz_frez);
+println("ylz_extra = " + ylz_extra);
+
+
+###调整百融-财务评分
+let br1 = -1.0;
+let br2 = -1.0;
+let br3 = -1.0;
+let br4 = -1.0;
+let br5 = -1.0;
+
+##行为分数
+let br6 = -1.0;
+##二要素分数
+let br7 = -1.0;
+
+##画像分数分数
+let br8 = -1.0;
+
+if (bairong_v2 != nil) {
+    ##bfscoreintegrated：当 bftl_id_m6_nbank_passnum 或者 bftl_cell_m6_nbank_passnum >=3 时，且96.9和97.9时，取bfscoreintegrated的值，其他情况取值为0，再加0.6659；
+    ##min(bftl_id_m6_nbank_passnum*2,80)，向下取整，再加0.6659
+    ##min(bftl_id_m6_nbank_passorg*3,80)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passnum*2,80)，向下取整，再加0.6659
+    ##min(bftl_cell_m6_nbank_passorg*3,80)，向下取整，再加0.6659
+    if(bairong_v2.bfscoreintegrated != nil){
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+           let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+           let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+
+           if(brScore == 95.0){
+              br6 = 49.4459;
+           }
+
+           if(id_nbank_passnum >= 3.0 || cell_nbank_passnum >= 3.0){
+             if(brScore == 96.9 || brScore == 97.9){
+                let br1_original = floor(brScore) + 0.6659M;
+                br1 = br1_original - 0.0;
+             }
+           }else{
+                br1 = 0;
+           }
+    }
+
+    if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
+          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 2) + 0.6659M;
+    }
+
+    if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 3) + 0.6659M;
+    }
+
+    if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
+           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*2) + 0.6659M;
+    }
+
+
+    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*3) + 0.6659M;
+    }
+
+    if br1 < 96.0 {
+       br1 = 0.0 + 0.6659M;
+    }
+    if br2 > 80.0 {
+       br2 = 80.0 + 0.6659M;
+    }
+    if br3 > 80.0 {
+       br3 = 80.0 + 0.6659M;
+    }
+    if br4 > 80.0 {
+       br4 = 80.0 + 0.6659M;
+    }
+    if br5 > 80.0 {
+       br5 = 80.0 + 0.6659M;
+    }
+
+
+    ## 身份证而要素验证
+    if(bairong_v2.id_check_result != nil){
+          br7 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 50.4459 : 0.0;
+    }
+
+    ##客户画像评分
+    ##1、初始值=max(bairong_v2_cpusereva_insA6^0.5,bairong_v2_cpusereva_insA18^0.5)
+    ##2、评分值=20-初始值/10, 取整数，但最大不超过19，最小不低于10
+    ##3、上述结果加上0.6659
+
+   let  cpusereva_insA6Val = 0.0;
+   let  cpusereva_insA18Val = 0.0;
+   if(bairong_v2.cpusereva_insA6 != nil && string.length(bairong_v2.cpusereva_insA6) != 0 && double(bairong_v2.cpusereva_insA6) > 1){
+      cpusereva_insA6Val = math.pow(double(bairong_v2.cpusereva_insA6),0.5);
+   }
+
+   if(bairong_v2.cpusereva_insA18 != nil && string.length(bairong_v2.cpusereva_insA18) != 0 && double(bairong_v2.cpusereva_insA18) > 1){
+      cpusereva_insA18Val = math.pow(double(bairong_v2.cpusereva_insA18),0.5);
+   }
+
+   if(cpusereva_insA6Val != 0.0 || cpusereva_insA18Val != 0.0){
+      let tempVal = floor(20.0 - (max(cpusereva_insA6Val,cpusereva_insA18Val)) / 10) ;
+
+      if(tempVal > 19){
+         br8 = 19.0 + 0.6659M;
+      }elsif(tempVal < 10){
+         br8 = 10.0 + 0.6659M;
+      }else{
+         br8 = tempVal + 0.6659M;
+      }
+   }
+
+}
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+println("br4 = " + br4);
+println("br5 = " + br5);
+println("br6 = " + br6);
+println("br7 = " + br7);
+println("br8 = " + br8);
+
+
+
+##计算结果1-医疗评分：
+  ##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
+  ##（2）计算结果1=纳入计算范畴的医疗各数据源的调整后的评分取最大值；如果没有任何数据符合计算范畴，取5
+let scorelist1 = seq.list(jd_icdx, jd_costy, jd_frez,jd_extra,lt_icdx, lt_costy, lt_frez, lt_extra,ys_icdx, ys_costy, ys_frez,ys_extra,
+ltv3_icdx, ltv3_costy, ltv3_frez, ltv3_extra,
+ykv3_icdx, ykv3_costy, ykv3_frez,ykv3_extra,
+hs_icdx, hs_costy, hs_frez,hs_extra,
+ly_icdx, ly_costy, ly_frez,ly_extra,
+yfjs_icdx, yfjs_costy, yfjs_frez,yfjs_extra,ylz_icdx, ylz_costy,ylz_frez,ylz_extra);
+
+println("score1 list = " + scorelist1);
+
+let tmpMax1 =  seq.max(scorelist1);
+let finalMedexScore = randomScore(tmpMax1);
+
+
+
+###计算结果2-财务行为评分financialScore 小数点后开始两位是66的评分：
+   ##（1）财务行为各数据源反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果2=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
+let scorelist2 = seq.list(br1, br2, br3, br4, br5,br8);
+
+println("score2 list = " + scorelist2);
+
+let tmpMax2 =  seq.max(scorelist2);
+
+let finalFinanceScore = randomScore(tmpMax2);
+
+
+###计算结果3-行为评分（behaviorScore）：
+   ##（1）行为各数据源（小数点后开始两位是44的评分），反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果3=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
+let scorelist3 = seq.list(br6,br7);
+println("score3 list = " + scorelist3);
+
+let tmpMax3 =  seq.max(scorelist3);
+let finalBehaviorScore = randomScore(tmpMax3);
+
+
+##计算结果3即为最终结果。但如果各数据源因任何原因无法反馈评分或计算结果3小于5，则按在5-28之间随机取分
+
+let scoreMap = seq.map();
+
+
+let riskScore = max(finalMedexScore,finalFinanceScore,finalBehaviorScore);
+
+println("finalMedexScore = " + finalMedexScore);
+println("finalFinanceScore = " + finalFinanceScore);
+println("finalBehaviorScore = " + finalBehaviorScore);
+println("finalriskScore = " + riskScore);
+
+
+seq.put(scoreMap,'healthScore',finalMedexScore);
+seq.put(scoreMap,'financialScore',finalFinanceScore);
+seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+seq.put(scoreMap,'riskScore',riskScore);
+
+
+### 投保人分数
+if (person != nil && person.type == 'policy' ){
+   return scoreMap;
+}
+
+### 被保人分数
+if (person  != nil &&  person.type == 'insured' ){
+   return scoreMap;
+}
+
+### 汇总分数
+if (summary != nil){
+   let summaryScoreMap = seq.map();
+
+   let policyHealthScore = summary.policy.healthScore;
+   let policyBehaviorScore = summary.policy.behaviorScore;
+   let policyFinancialScore = summary.policy.financialScore;
+
+   let insuredHealthScore = summary.insured.healthScore;
+   let insuredBehaviorScore = summary.insured.behaviorScore;
+   let insuredFinancialScore = summary.insured.financialScore;
+
+
+   let finalMedexScore = max(policyHealthScore,insuredHealthScore);
+   let finalBehaviorScore = max(policyBehaviorScore,insuredBehaviorScore);
+   let finalFinanceScore = max(policyFinancialScore,insuredFinancialScore);
+   let riskScore = max(finalMedexScore,finalFinanceScore,finalBehaviorScore);
+
+    seq.put(summaryScoreMap,'healthScore',finalMedexScore);
+    seq.put(summaryScoreMap,'financialScore',finalFinanceScore);
+    seq.put(summaryScoreMap,'behaviorScore',finalBehaviorScore);
+    seq.put(summaryScoreMap,'riskScore',riskScore);
+    return summaryScoreMap;
+}

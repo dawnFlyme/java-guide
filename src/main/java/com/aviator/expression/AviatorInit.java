@@ -1,6 +1,7 @@
 package com.aviator.expression;
 
 import com.aviator.V003002.icdconvert.ClaimConvertFunction;
+import com.aviator.V003002.icdconvert.CostConvertFunction;
 import com.aviator.V003002.icdconvert.HospitalConvertFunction;
 import com.googlecode.aviator.AviatorEvaluator;
 
@@ -32,6 +33,9 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new IcdNameConvertFunction());
         AviatorEvaluator.addFunction(new OccupationConvertFunction());
         AviatorEvaluator.addFunction(new DiffDateFunction());
+        AviatorEvaluator.addFunction(new CancerConvertFunction());
+        AviatorEvaluator.addFunction(new MappingConvertFunction());
+        AviatorEvaluator.addFunction(new CostConvertFunction());
 //        AviatorEvaluator.addFunction(new PlusFunction());
 //        AviatorEvaluator.addFunction(new MapFunction());
     }

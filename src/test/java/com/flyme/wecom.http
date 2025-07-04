@@ -1,0 +1,98 @@
+GET  https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=wwea8dbefe5bd6d098&corpsecret=snuROR40Wnfi9lPheIxAjKXK5mbGS1cn_T77Ok1UpcI
+
+
+
+### 获取客服账号列表
+https://qyapi.weixin.qq.com/cgi-bin/kf/account/list?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "offset": 0,
+  "limit": 100
+}
+
+#### 获取客服账号链接
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/add_contact_way?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA",
+  "scene": "wechat"
+}
+
+####获取成员ID列表
+POST https://qyapi.weixin.qq.com/cgi-bin/user/list_id?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+	"cursor": "xxxxxxx",
+	"limit": 10000
+}
+
+###添加接待人员
+
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/servicer/add?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+	"open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA",
+	"userid_list": ["FengDian"]
+}
+
+###获取回话状体
+
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/sync_msg?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "cursor": "HHFq49uYHoiCuZRv9Sz4",
+  "open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA"
+}
+
+### 获取会话状态
+
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/service_state/get?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "external_userid": "wmO4mDYQAA1Rv23sTbWAGZm8aznTUy-Q",
+  "open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA"
+}
+
+### 分配会话
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/service_state/trans?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA",
+  "external_userid": "wmO4mDYQAA1Rv23sTbWAGZm8aznTUy-Q",
+  "service_state": 3,
+  "servicer_userid": "FengDian"
+}
+
+###获取客户基础信息
+
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/customer/batchget?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "external_userid_list": [
+    "wmO4mDYQAAcizOFQ3OI3VnbcIeVbzCpQ"
+  ],
+  "need_enter_session_context": 1
+}
+
+
+### 发送消息
+
+POST https://qyapi.weixin.qq.com/cgi-bin/kf/send_msg?access_token=rTWDGPE-GPRk8Xs_8_cQP0JZR5FUfjZq5mBBjtWbGe5YNfA49WnHX7c7lV7OcKLpRTt1F1onJiJQJpQwlK9UG_NdH3w28-ypnTOEeXY2sZNPq20m3twVg5W-1T8m6ewqTv_5w_mzCr8WfHdzAUDavLKNl-bErdfjiFrhVmrqq-H_OI2rDx6sjQ2gTQDhnWshXdLA6mFeE2eTRg_ZKUiPzA
+Content-Type: application/json
+
+{
+  "touser" : "wmO4mDYQAA1Rv23sTbWAGZm8aznTUy-Q",
+  "open_kfid": "wkO4mDYQAAZqAvqqrXEE6ef5jjaI5DxA",
+  "msgtype" : "text",
+  "text" : {
+    "content" : "你购买的物品已发货，可点击链接查看物流状态http://work.weixin.qq.com/xxxxxx"
+  }
+}

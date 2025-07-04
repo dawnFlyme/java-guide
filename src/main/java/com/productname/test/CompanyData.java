@@ -360,7 +360,7 @@ public class CompanyData {
         companyMap.put("taibaojiankang_prod", taibaojianCompanyProd1);
 
 
-        final JSONObject jsonObject = JSONUtil.parseObj(FileUtil.readUtf8String("E:\\ALearn\\java-guide\\src\\main\\java\\com\\productname\\test\\company.json"));
+        final JSONObject jsonObject = JSONUtil.parseObj(FileUtil.readUtf8String("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/productname/test/company.json"));
 
 
         companyMapV2.put("test", JacksonUtil.parseList(jsonObject.get("test"),Company.class));

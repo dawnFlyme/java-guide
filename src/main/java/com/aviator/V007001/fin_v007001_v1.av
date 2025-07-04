@@ -21,22 +21,22 @@ if (bairong_v2 != nil) {
 
     ## 身份证而要素验证
     if(bairong_v2.id_check_result != nil){
-       br1 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 1.0 : 0.0;
+       br1 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 50.5 : 0.0;
     }
 
     if(bairong_v2.bfscoreintegrated != nil){
            let brScore = decimal(bairong_v2.bfscoreintegrated);
 
             ## (1)bfscoreintegrated:
-            ##当bfscoreintegrated=97.9时，评分为2；
-            ##当bfscoreintegrated=96.9时，评分为3；
-            ##当bfscoreintegrated=95时，评分为4。
+            ##当bfscoreintegrated=97.9时，评分为53.5；
+            ##当bfscoreintegrated=96.9时，评分为52.5；
+            ##当bfscoreintegrated=95时，评分为51.5。
            if(brScore == 97.9){
-                 br2 =  2.0;
+                 br2 =  53.5;
            }elsif(brScore == 96.9){
-                 br2 =  3.0;
+                 br2 =  52.5;
            }elsif(brScore == 95.0){
-                 br2 =  4.0;
+                 br2 =  51.5;
            }
 
            ## (2)借贷类:
@@ -77,8 +77,9 @@ if (bairong_v2 != nil) {
       cpusereva_insA19Val = math.pow(double(bairong_v2.cpusereva_insA19),0.5);
    }
 
-   let tmpBr4 = floor((cpusereva_insA1Val + cpusereva_insA2Val + cpusereva_insA18Val + cpusereva_insA19Val) / 4) * 10 ;
-   br4 = tmpBr4 > 100 ? 100 : tmpBr4;
+   let a = (cpusereva_insA1Val + cpusereva_insA2Val + cpusereva_insA18Val + cpusereva_insA19Val) / 4;
+   let b=floor((a - 1)/5+1)*5;
+   br4 = min(max(0,b),100) / 10;
 }
 println("br1 = " + br1);
 println("br2 = " + br2);
@@ -86,16 +87,9 @@ println("br3 = " + br3);
 println("br4 = " + br4);
 
 
-### bfscoreintegrated和借贷类评分取小
-let br5 = 0.0;
-if(br2 > 0 && br3 > 0 ){
-   br5 = min(br2,br3);
-}else{
-   br5 = max(br2,br3);
-}
-
 ### 身份证二要素验证和行为风险的评分取大
-let finalBehaviorScore = max(br1,br5);
+let finalBehaviorScore = randomScore(max(br1,br2,br3));
+
 
 ## 收入分数
 let finalFinanceScore = br4;

@@ -133,11 +133,10 @@ public class AesUtilsDemo {
     }
 
     public static void main(String[] args) throws Exception {
-        String aesKey2 = "a24RE6K_6TbUvJRe";
+        String aesKey2 = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         final String encrypt = encrypt("123456", aesKey2);
         System.out.println(encrypt);
-        System.out.println(decrypt("zfj2dkpcBxt3WlPCO+21eA==", aesKey2));
-
+        System.out.println(decrypt(encrypt, aesKey2));
     }
 
 

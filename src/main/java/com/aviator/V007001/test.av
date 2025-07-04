@@ -1,0 +1,13 @@
+println("age: " + age);
+println("dayOfMonth: " + dayOfMonth);
+if (age != nil && dayOfMonth != nil) {
+    if (age > 30) {
+        return true;
+    }
+    if (dayOfMonth % 2 != 0) {
+        return age % 2 != 0;
+    }else{
+        return age % 2 == 0;
+    }
+}
+return false;

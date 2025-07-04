@@ -22,6 +22,9 @@ public enum RuleSourceCodeV2 {
     CI_SUB_V2("ci_sub_v2", "国寿重疾次标分数对应"),
     LTC("ltc", "恒安护理模型分数对应"),
     MED_SUB("med_sub", "国寿医疗次标分数对应"),
+    CANCER_V7("ca_v7", "防癌v7版本分数规则"),
+    FOSUN_UHI_CI("fosun_uhi_ci", "复星联合重疾分数对应规则"),
+    ICBXAXA_CI("icbcaxa_ci", "工银安盛重疾分数对应规则"),
     ;
 
     private String code;

@@ -319,6 +319,12 @@
             <version>33.0.0-jre</version>
         </dependency>
 
+
+        <dependency>
+            <groupId>io.github.qixiangyun</groupId>
+            <artifactId>edf-agg-sdk</artifactId>
+            <version>1.0.14</version>
+        </dependency>
     </dependencies>
 
     <build>

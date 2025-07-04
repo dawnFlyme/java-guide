@@ -30,9 +30,9 @@ public class TkeTest {
         JSONArray params = new JSONArray();
 
 
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "a24RE6K_6TbUvJRe";
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
 
 
@@ -51,22 +51,36 @@ public class TkeTest {
                 .name("张十七").idCard("152222199704017260").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("11").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("张十六").idCard("152222199604010627").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("11").sex("1").build());
+
+        //百融财务行为
+        peopleList.add(People.builder()
+                .name("单珊").idCard("321084194506061672").phone("18331960177")
+                .birthday("1953/03/18").insureProvince("37").sex("1").build());
+
+
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("50").sex("1").build());
+                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
 
 
-        Company company = CompanyData.buildCompany("中邮人寿", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "dev");
+
+
+
+        Company company = CompanyData.buildCompany("一蜂科技", "prod", "A001001");
+
+        String Url = CompanyData.getUrl(company, "prod");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
             jsonObject.putOpt("modelNumber", "L");
-            jsonObject.putOpt("returnType", "3");
-//            jsonObject.putOpt("async", "1");
+//            jsonObject.putOpt("productNumber", "01");
+//            jsonObject.putOpt("needDetail", "1");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
@@ -77,8 +91,6 @@ public class TkeTest {
                 jsonObject.putOpt("nameAes", AesUtils.encrypt(people.getName(), aesKey));
                 jsonObject.putOpt("phoneAes", AesUtils.encrypt(people.getPhone(), aesKey));
 
-
-//                jsonObject.putOpt("aesVersion", "v1");
             } catch (Exception ignored) {
 
             }

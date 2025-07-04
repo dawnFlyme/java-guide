@@ -12,7 +12,13 @@ import java.util.Arrays;
 public class JsoTest2 {
     public static void main(String[] args) {
         try {
-            generatedigest();
+
+            String sql = "select dept.id as dept_id, dept.name as dept_name,dept.company_id,dept.company_name,dept.app_id," +
+                    " com.name_cn_all, com.name_cn_simple, com.name_en_simple from api_admin.department dept\n" +
+                    "left join api_admin.company com on dept.company_id = com.id where dept.deleted = 0 and dept.app_id= ?";
+
+            System.out.println(sql);
+//            generatedigest();
         } catch (Exception e) {
             e.printStackTrace();
         }

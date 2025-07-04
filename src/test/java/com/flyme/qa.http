@@ -1,0 +1,10 @@
+
+POST https://test-portal.bee-tech.cn/api-standalone/v5/AI/QA/chat/channel/stream
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyb2xlVHlwZSI6IjExIiwiZXhwIjozMzE3Njc3MDkzNSwidXNlcklkIjoiYzM5M2U1ZmE2ZDYzNDhjOGIyY2M3MzRkNjYyNjg0YjgifQ.8566jcaGHr7AIUjGi91jb5S-Lw1nrgZWtTDVrIsDGRg
+
+{
+  "user_id": "999",
+  "session_id": "sid1",
+  "message": "你好，我想问下居家设备这个烟感设备怎么不亮啊,"
+}

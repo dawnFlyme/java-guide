@@ -1,0 +1,40 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:in="http://www.newchinalife.com/common/header/in" xmlns:bd="http://www.newchinalife.com/service/bd" xmlns:hd="http://www.newchinalife.com/service/hd">
+    <soapenv:Header>
+        <in:sysHeader>
+            <in:msgId>123456</in:msgId>
+            <in:msgDate>2025-03-27</in:msgDate>
+            <in:msgTime>10:42:22</in:msgTime>
+            <in:servCd>001</in:servCd>
+            <in:sysCd>DEV</in:sysCd>
+            <in:bizId>10001</in:bizId>
+            <in:bizType>uw</in:bizType>
+            <in:orgCd>003</in:orgCd>
+            <in:resCd></in:resCd>
+            <in:resText></in:resText>
+            <in:bizResCd></in:bizResCd>
+            <in:bizResText></in:bizResText>
+            <in:ver>1.0</in:ver>
+        </in:sysHeader>
+    </soapenv:Header>
+    <soapenv:Body>
+        <bd:request>
+            <bd:bizHeader>
+                <hd:Operator>user001</hd:Operator>
+            </bd:bizHeader>
+            <bd:bizBody>
+                <bd:InputData>
+                    <bd:ApplyCode>75289112948421</bd:ApplyCode>
+                    <bd:AgentCode>18200208</bd:AgentCode>
+                    <bd:InFoList>
+                        <!--1 or more repetitions:-->
+                        <bd:InFoItem>
+                            <bd:ModelName>illness</bd:ModelName>
+                            <bd:InsuredNo>100012</bd:InsuredNo>
+                            <bd:RiskCode>00949000</bd:RiskCode>
+                        </bd:InFoItem>
+                    </bd:InFoList>
+                </bd:InputData>
+            </bd:bizBody>
+        </bd:request>
+    </soapenv:Body>
+</soapenv:Envelope>

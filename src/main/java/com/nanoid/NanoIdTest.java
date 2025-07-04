@@ -1,6 +1,7 @@
 package com.nanoid;
 
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.IdcardUtil;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.digest.MD5;
 import com.aventrix.jnanoid.jnanoid.NanoIdUtils;
@@ -38,6 +39,19 @@ public class NanoIdTest {
         System.out.println(sentence);
         System.out.println(SecureUtil.hmacSha1("123adad").digestHex("sssssda1312312312"));
 
+
+
+        IdcardUtil.Idcard idCardInfo = IdcardUtil.getIdcardInfo("413026199503180933");
+
+        Integer gender = idCardInfo.getGender();
+
+        String province = idCardInfo.getProvinceCode();
+
+
+        System.out.println(gender);
+        System.out.println(province);
+        System.out.println(idCardInfo.getBirthDate().toDateStr());
+        System.out.println(idCardInfo.getBirthDate().toString("yyyy/MM/dd"));
 
     }
 

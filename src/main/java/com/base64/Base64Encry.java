@@ -16,9 +16,9 @@ public class Base64Encry {
 
 
 
-        final File file = FileUtil.file("C:\\Users\\Administrator\\Desktop\\hospital_mapping.xlsx");
+        final File file = FileUtil.file("/Users/xiaofei.zhang/Desktop/青岛医院-编码规则.xlsx");
 
-        final List<ExcelBean> excelBeans = ExcelUtil.getReader(file).readAll(ExcelBean.class);
+        final List<ExcelBean> excelBeans = ExcelUtil.getReader(file,1).readAll(ExcelBean.class);
 
         System.out.println(excelBeans.size());
 

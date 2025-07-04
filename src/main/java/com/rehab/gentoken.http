@@ -1,0 +1,21 @@
+###
+POST https://yxz.bee-tech.cn/api/v10/oauth/login/3rdapp/access-token
+Content-Type: application/json
+x-app-id: IARj0dhz5cNP8Fdz
+
+{
+  "clientId": "FE81B5160F194ADD963D287EED6DCFED",
+  "timestamp": 1737704127584,
+  "digest": "44D1DE816D9EA2A80EA5FC6F9FB2F3B8"
+}
+
+###
+POST https://test-yxz.bee-tech.cn/api/v10/oauth/login/3rdapp/cardNo
+Content-Type: application/json
+x-app-id: IAsQ0QUB8IKz0ErN
+
+{
+  "cardNo": "ZSRHJYTEST01073",
+  "timestamp": 1739352012969,
+  "digest": "8346D46E40022130D5F4773E3DD3AD0B"
+}

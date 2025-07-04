@@ -140,24 +140,28 @@ public class AesUtils {
 
     public static void main(String[] args) throws Exception {
 
-        String key = "0123456789abcdef";
-
-        System.out.println(decrypt("MbwimpfF4YHen23xXjEV+w==", key));
+        String key = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 
 
-        final List<Model> models = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\zijieceshi.xlsx").readAll(Model.class);
 
-        final List<Model> collect = models.stream().peek(x -> {
-            try {
-                x.setIdCard(decrypt(x.getAesId(), key));
-                x.setName(decrypt(x.getAesName(), key));
-                x.setPhone(decrypt(x.getAesPhone(), key));
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }).collect(Collectors.toList());
+//        System.out.println(decrypt("O5XrBX7O79QWYd0yL3349p9vLeOk8XGYocBDlpq3VN8=", key));
+        System.out.println(decrypt("pCOvP1tzr25jIClRNA/Z/jiqovUuo63SIugB45dj0VA=", key));
 
-        ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\zijie_20241021.xlsx").write(collect).flush();
+        System.out.println("[\\\"com.beetech.yxz.model.oauth.User3rdLoginInfo\\\",{\\\"appId\\\":\\\"IAs6ax9m3B0B1DwY\\\",\\\"clientId\\\":\\\"6feb925ecb8d41f4b3149a89068650d0\\\",\\\"userId\\\":\\\"cabbfa34de294280924b494976d316a4\\\",\\\"roleType\\\":22,\\\"userType\\\":0,\\\"sha256HexSign\\\":\\\"3ac1550a820692fc7f4be8e366f946f96a7ba77972ab06361bdded09415dfe36\\\"}]");
+
+//        final List<Model> models = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\zijieceshi.xlsx").readAll(Model.class);
+//
+//        final List<Model> collect = models.stream().peek(x -> {
+//            try {
+//                x.setIdCard(decrypt(x.getAesId(), key));
+//                x.setName(decrypt(x.getAesName(), key));
+//                x.setPhone(decrypt(x.getAesPhone(), key));
+//            } catch (Exception e) {
+//                throw new RuntimeException(e);
+//            }
+//        }).collect(Collectors.toList());
+//
+//        ExcelUtil.getWriter("C:\\Users\\Administrator\\Desktop\\zijie_20241021.xlsx").write(collect).flush();
 
     }
 

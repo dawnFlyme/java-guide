@@ -1,0 +1,12 @@
+POST https://test.lingtuai.com/cpi/insure_risk/v1.0
+CONTENT-TYPE: application/json
+
+{"appKey":"v1fr1CV8UBtc","secretKey":"d25bbf8728e211ecb859b8599fe56493","batchNo":"20250319181704358-VE6QPG-z342R-0006","companyCode":"BeeTech","investigateArea":"860100","riskTemplateNo":"FZ_150001_03","requestTimestamp":"1742379424387","insuredName":"15fe1b735919abcd1a0a517996eda4bd","insuredCertNo":"ba35d55701910b9144baaa96cf272e5c","insuredCertType":"01","proposalNo":"20250319181704358-VE6QPG-z342R-0006","authorType":20,"authorAgreement":"具体见附件","authorAgreementUrl":"https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf","authorCode":"20250319181704358-VE6QPG-z342R-0006","productCode":"0030"}
+
+
+
+####
+POST http://test-chat.bee-tech.cn/api/beetech/api-standalone/v5/AI/QA/chat/channel/stream
+CONTENT-TYPE: application/json
+
+{"link_id":"4b0277115b9c4f738fea27a21c911b68","user_id":"4e7fba74eaa28d181e471fc6ff7cc26d","session_id":"m0trJCrSQP2pkzlQl4M5k","message":"4444","question_idx":""}

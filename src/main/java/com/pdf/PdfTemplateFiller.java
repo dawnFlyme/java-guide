@@ -15,7 +15,7 @@ import java.util.ArrayList;
 
 public class PdfTemplateFiller {
     public static void main(String[] args) {
-        String src = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\pdf\\home_care_service_template.pdf";  // 替换为你的 PDF 模板路径
+        String src = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/pdf/icbc-axa-authority.pdf";  // 替换为你的 PDF 模板路径
 
         try {
             PdfReader reader = new PdfReader(Files.newInputStream(new File(src).toPath()));
@@ -40,6 +40,12 @@ public class PdfTemplateFiller {
             fields.setField("idCard", "152222199804019087");
             fields.setField("deviceAddress", "北京市东城区侨福芳草地大厦C802");
             fields.setField("devicePhone", "15201243425");
+
+            fields.setField("nameMd5", "0c034322a36500a3510446e7668180cb");
+            fields.setField("idMd5", "0c034322a36500a3510446e7668180cb");
+            fields.setField("year", "2025");
+            fields.setField("month", "3");
+            fields.setField("day", "6");
 
             for (int i = 1; i <= 5; i++) {
                 fields.setField("emergencyName" + i, "京小东");

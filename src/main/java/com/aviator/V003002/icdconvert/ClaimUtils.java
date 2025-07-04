@@ -21,7 +21,7 @@ public class ClaimUtils {
         for (ClaimConvertEnum value : ClaimConvertEnum.values()) {
             String ruleCode = value.getCode();
 
-            String icdMapping = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V003002\\icdconvert\\"+ruleCode+"_score_convert.csv", StandardCharsets.UTF_8);
+            String icdMapping = FileUtil.readString("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V003002/icdconvert/"+ruleCode+"_score_convert.csv", StandardCharsets.UTF_8);
 
 
             String[] tmp = icdMapping.split("\n", -1);

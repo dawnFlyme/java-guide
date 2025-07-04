@@ -1,17 +1,17 @@
 package com.vavrtest;
 
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.IdcardUtil;
 
 class Cat extends Animal {
 
     public static void main(String[] args) {
-        String diagnosticCode = "000";
-        System.out.println(IdUtil.fastSimpleUUID());
 
-        for (int i = 1; i <= 345; i++) {
-            System.out.println(IdUtil.fastSimpleUUID());
+        IdcardUtil.Idcard idcardInfo = IdcardUtil.getIdcardInfo("413026199503180933");
 
-        }
+        System.out.println(idcardInfo.getProvince());
+        System.out.println(idcardInfo.getGender());
+        System.out.println(idcardInfo.getBirthDate());
     }
     // 子类 Cat 的代码
 }

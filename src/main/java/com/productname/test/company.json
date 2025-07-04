@@ -1,6 +1,54 @@
 {
   "test": [
     {
+      "name_cn_all": "海港人寿",
+      "name_en_simple": "海港人寿",
+      "name": "风控部门",
+      "app_id": "IA3L2XxxIAxceio6",
+      "app_secret_key": "tywaHys2vszoXZgygjddBJo2p8oUMNuc"
+    },    {
+      "name_cn_all": "光大永明",
+      "name_en_simple": "光大永明",
+      "name": "风控部门",
+      "app_id": "IA9lcHpqVbirLOkZ",
+      "app_secret_key": "jV7GtxHbsctgBKzjixTt0KDf3a4mqZp8"
+    },
+    {
+      "name_cn_all": "瑞众",
+      "name_en_simple": "瑞众",
+      "name": "风控部门",
+      "app_id": "IAguxco6KJwuUpjv",
+      "app_secret_key": "vMJOhh5iw9fKZ6MAshUOM73AbqCmJetO"
+    },
+    {
+      "name_cn_all": "京东安联",
+      "name_en_simple": "京东安联",
+      "name": "风控部门",
+      "app_id": "IArKYAmrf7YCp5HW",
+      "app_secret_key": "rq3gLjhlhIk6QKesaGGjjSq8gGKuDQn9"
+    },
+    {
+      "name_cn_all": "工银安盛",
+      "name_en_simple": "工银安盛",
+      "name": "风控部门",
+      "app_id": "IAsDcaTR5jyBssnn",
+      "app_secret_key": "B3rLUpKQ9CFpR0oH5ORSUzhENDnQccpW"
+    },
+    {
+      "name_cn_all": "平安科技",
+      "name_en_simple": "平安科技",
+      "name": "风控部门",
+      "app_id": "IADrLSauCGmV6adf",
+      "app_secret_key": "FGbwU8lJaTeSN7oQZK0oBxqGBnkMHAeZ"
+    },
+    {
+      "name_cn_all": "微保",
+      "name_en_simple": "微保",
+      "name": "风控部门",
+      "app_id": "IActLOan7tXgyC6z",
+      "app_secret_key": "Y8amOWwDNAQAe5bJBHnSuBYcArQbLhhI"
+    },
+    {
       "name_cn_all": "复星联合",
       "name_en_simple": "复星联合",
       "name": "风控部门",
@@ -344,7 +392,7 @@
       "app_secret_key": "334PECYZAmWa6yKnaDAUyE4uO2KMG0gp"
     },
     {
-      "name_cn_all": "bee tech",
+      "name_cn_all": "BeeTech",
       "name_en_simple": "bee",
       "name": "Innovation",
       "app_id": "IAd5113cf0",
@@ -352,6 +400,62 @@
     }
   ],
   "prod": [
+    {
+      "name_cn_all": "光大永明",
+      "name_en_simple": "光大永明",
+      "name": "风控部门",
+      "app_id": "IAtUEGxKGpGOt45Y",
+      "app_secret_key": "vf7BQW9JROW6KgZFso1iURbjOpvRyYqC"
+    },
+    {
+      "name_cn_all": "京东安联",
+      "name_en_simple": "京东安联",
+      "name": "风控部门",
+      "app_id": "IAp0lFH5NmV3Qzjd",
+      "app_secret_key": "i2a2jETNFOhJr3zZQM5mkNmYbW2C2Y3f"
+    },
+    {
+      "name_cn_all": "众惠人寿",
+      "name_en_simple": "众惠人寿",
+      "name": "风控部门",
+      "app_id": "IAEzu9FqleqoqKt5",
+      "app_secret_key": "tT6JoTloPbFxEU0cSudqK3Wvw3WfVK6b"
+    },
+    {
+      "name_cn_all": "平安科技",
+      "name_en_simple": "平安科技",
+      "name": "风控部门",
+      "app_id": "IACI93nn49b4SWgE",
+      "app_secret_key": "Rhf5Wx4KRNNF1gGAabVMHg3fcDhSvpiO"
+    },
+    {
+      "name_cn_all": "工银安盛",
+      "name_en_simple": "工银安盛",
+      "name": "风控部门",
+      "app_id": "IApaMIFKEjBi8YZv",
+      "app_secret_key": "2wK2zY9XkL7URMbJAjsD4Fxoh3CgwebA"
+    },
+    {
+      "name_cn_all": "复星联合",
+      "name_en_simple": "复星联合",
+      "name": "风控部门",
+      "app_id": "IAFys0iA6294M1JF",
+      "app_secret_key": "G5wvOspbSTgcE3ZPTYrrJ673pqx2FcKs"
+    },
+    {
+      "name_cn_all": "微保",
+      "name_en_simple": "微保",
+      "name": "风控部门",
+      "app_id": "IAPJbHnDeyWiAeAC",
+      "app_secret_key": "oIAkVw0ytcRiz2MBX3a1wMVvBiUXXttO"
+    },
+    {
+      "name_cn_all": "平安科技",
+      "name_en_simple": "平安科技",
+      "name": "风控部门",
+      "app_id": "IACI93nn49b4SWgE",
+      "app_secret_key": "Rhf5Wx4KRNNF1gGAabVMHg3fcDhSvpiO"
+    },
     {
       "name_cn_all": "中意人寿",
       "name_en_simple": "中意",

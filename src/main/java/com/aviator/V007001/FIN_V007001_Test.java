@@ -18,7 +18,7 @@ public class FIN_V007001_Test {
     public static void main(String[] args) {
 
 
-        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V007001\\fin_v007001_v1.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V007001/fin_v007001_v1.av";
 
 
         AviatorInit.Init();
@@ -27,7 +27,7 @@ public class FIN_V007001_Test {
         Expression compile1 = AviatorEvaluator.compile(FileUtil.readUtf8String(avPath));
 
 
-        final List<FinData> finData = ExcelUtil.getReader("C:\\Users\\Administrator\\Desktop\\br.xlsx").readAll(FinData.class);
+        final List<FinData> finData = ExcelUtil.getReader("/Users/xiaofei.zhang/Desktop/brv2.xlsx").readAll(FinData.class);
 
         for (FinData finDatum : finData) {
             Map<String, Map<String, Object>> insuredMap = new HashMap<>();

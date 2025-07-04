@@ -1,5 +1,6 @@
 package com.productname.test;
 
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
@@ -7,6 +8,8 @@ import org.apache.commons.codec.digest.DigestUtils;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 
 public class EngineTest2 {
@@ -34,9 +37,9 @@ public class EngineTest2 {
         JSONObject jsonObject=  new JSONObject();
 
 
-        String json = "{\"birthday\":\"2024/06/25\",\"insureProvince\":61,\"authorContent\":\"投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。\",\"aesVersion\":\"v1\",\"phoneMd5\":\"248994286f583e0e356fd98d7938d222\",\"idAes\":\"M26jBmufkkSlhz/jv29oh93JM153u3vj4JL7n/ImdH8\",\"nameAes\":\"bgRFXEoZqGNFGI64vAfOzw\",\"sex\":0,\"reqSerialNo\":\"\",\"nameMd5\":\"75492c4994f9cbde4b5acc741b3abd0c\",\"phoneAes\":\"x6GRPac+SjKwrwbgcHkIng\",\"idMd5\":\"3631b7afde58dde7d8bd883ebd269bd1\",\"digest\":\"F8ED4FAD155BC8F4DF0F34AAFAE962CB\",\"modelNumber\":\"PA\",\"channelName\":\"GA\",\"insureCity\":6100,\"timestamp\":1729129635588}";
+        String json = FileUtil.readString("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/productname/TkEngineParam.txt", StandardCharsets.UTF_8);
 //
-        jsonObject.putOpt("reportName","test");
+        jsonObject.putOpt("reportName","test"+ LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
         jsonObject.putOpt("reportContent",json);
         jsonObject.putOpt("timestamp",""+System.currentTimeMillis());
         jsonObject.putOpt("digest","");
@@ -52,6 +55,7 @@ public class EngineTest2 {
         }
         stringBuilder.append(jsonObject.get("timestamp")).append("_").append(company.getAppKey());
 
+        System.out.println(stringBuilder);
         String signByMd5 = DigestUtils.md5Hex(stringBuilder.toString()).toUpperCase();
 
         jsonObject.putOpt("digest", signByMd5);

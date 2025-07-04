@@ -32,11 +32,13 @@ public class DsDetailDealUtil {
         //处理特殊ICD 以及特殊疾病
         dealSpecialIcd(unifiedDetailList);
 
+        List<String> icdCodeAll = new ArrayList<>();
         List<String> icdsAll = new ArrayList<>();
         List<String> costsAll = new ArrayList<>();
         List<String> hospitalsAll = new ArrayList<>();
         List<String> hospitalFrequency = new ArrayList<>();
 
+        List<String> outpatientIcdCodeAll = new ArrayList<>();
         List<String> outpatientIcdsAll = new ArrayList<>();
         List<String> outpatientCostsAll = new ArrayList<>();
         List<String> outpatientHospitalsAll = new ArrayList<>();
@@ -47,9 +49,11 @@ public class DsDetailDealUtil {
             int finalYear = year;
             List<Double> costs = new ArrayList<>();
             List<String> icds = new ArrayList<>();
+            List<String> icdCodeList = new ArrayList<>();
 
             List<Double> outpatientCosts = new ArrayList<>();
             List<String> outpatientIcds = new ArrayList<>();
+            List<String> outpatientIcdCodeList = new ArrayList<>();
             final List<DsUnifiedDetail> yearDetails = unifiedDetailList.stream()
                     .filter(s -> isCurrentYear(now, finalYear, s.getClinicDate()))
                     .collect(Collectors.toList());
@@ -57,8 +61,10 @@ public class DsDetailDealUtil {
             yearDetails.forEach(s -> {
                 if ("住院".equals(s.getMedicalType())) {
                     icds.add(s.getDiagnosticScore());
+                    icdCodeList.add(s.getDiagnosticCode());
                     hospitalsAll.add(StringUtils.isNotBlank(s.getHospitalName()) ? s.getHospitalName() : s.getHospitalCode());
                 } else if ("门诊".equals(s.getMedicalType())) {
+                    outpatientIcdCodeList.add(s.getDiagnosticCode());
                     outpatientIcds.add(s.getDiagnosticScore());
                     outpatientCosts.add(s.getCost());
                     outpatientHospitalsAll.add(StringUtils.isNotBlank(s.getHospitalName()) ? s.getHospitalName() : s.getHospitalCode());
@@ -97,29 +103,35 @@ public class DsDetailDealUtil {
 
 
             final String icd = icds.stream().filter(StringUtils::isNotBlank).distinct().collect(Collectors.joining("/"));
+            final String icdCode = icdCodeList.stream().filter(StringUtils::isNotBlank).distinct().collect(Collectors.joining("/"));
 
             final double sumHospitalCost = costs.stream().filter(Objects::nonNull).mapToDouble(x -> x).sum();
 
             final String cost = String.valueOf(sumHospitalCost);
 
+            final String outpatientIcdCode = outpatientIcdCodeList.stream().filter(StringUtils::isNotBlank).distinct().collect(Collectors.joining("/"));
             final String outpatientIcd = outpatientIcds.stream().filter(StringUtils::isNotBlank).distinct().collect(Collectors.joining("/"));
 
             final double sumOutpatientCost = outpatientCosts.stream().filter(Objects::nonNull).mapToDouble(x -> x).sum();
 
             final String outpatientCost = String.valueOf(sumOutpatientCost);
 
+            icdCodeAll.add(icdCode);
             icdsAll.add(icd);
             costsAll.add(cost);
 
+            outpatientIcdCodeAll.add(outpatientIcdCode);
             outpatientIcdsAll.add(outpatientIcd);
             outpatientCostsAll.add(outpatientCost);
         }
 
         DsV3UnifiedRuleParam unifiedRuleParam = new DsV3UnifiedRuleParam();
+        unifiedRuleParam.setHospitalIcd(String.join("|", icdCodeAll));
         unifiedRuleParam.setHospitalIcdScore(String.join("|", icdsAll));
         unifiedRuleParam.setHospitalCostScore(String.join("/", costsAll));
         unifiedRuleParam.setHospitalHospitalScore(hospitalsAll.stream().distinct().collect(Collectors.joining("/")));
         unifiedRuleParam.setHospitalFrequencyScore(String.join("/", hospitalFrequency));
+        unifiedRuleParam.setOutpatientIcd(String.join("|", outpatientIcdCodeAll));
         unifiedRuleParam.setOutpatientIcdScore(String.join("|", outpatientIcdsAll));
         unifiedRuleParam.setOutpatientCostScore(String.join("/", outpatientCostsAll));
         unifiedRuleParam.setOutpatientHospitalScore(outpatientHospitalsAll.stream().distinct().collect(Collectors.joining("/")));
@@ -182,11 +194,13 @@ public class DsDetailDealUtil {
 
 
     public static class DsV3UnifiedRuleParam {
+        private String hospitalIcd;
         private String hospitalIcdScore;
         private String hospitalCostScore;
         private String hospitalHospitalScore;
         private String hospitalFrequencyScore;
 
+        private String outpatientIcd;
         private String outpatientIcdScore;
         private String outpatientCostScore;
         private String outpatientHospitalScore;
@@ -256,12 +270,28 @@ public class DsDetailDealUtil {
         public void setOutpatientFrequencyScore(String outpatientFrequencyScore) {
             this.outpatientFrequencyScore = outpatientFrequencyScore;
         }
+
+        public String getOutpatientIcd() {
+            return outpatientIcd;
+        }
+
+        public void setOutpatientIcd(String outpatientIcd) {
+            this.outpatientIcd = outpatientIcd;
+        }
+
+        public String getHospitalIcd() {
+            return hospitalIcd;
+        }
+
+        public void setHospitalIcd(String hospitalIcd) {
+            this.hospitalIcd = hospitalIcd;
+        }
     }
 
 
-    public static void main(String[] args) {
-        String str = "[{\"clinicDate\":\"2024-10-01\",\"dischDate\":\"2024-10-07\",\"medicalType\":\"住院\",\"diagnosticName\":\"睡眠障碍\",\"diagnosticCode\":\"G47.900\",\"diagnosticScore\":\"74.005\",\"hospitalName\":\"四川大学华西医院\",\"hospitalCode\":null,\"cost\":1200.9}]";
 
+    public static void main(String[] args) {
+        String str = "[{\"clinicDate\":\"2014-09-25\",\"dischDate\":\"2014-09-29\",\"medicalType\":\"住院\",\"diagnosticName\":\"背部良性肿瘤/背部肿物\",\"diagnosticCode\":\"D36.705/R22.205\",\"diagnosticScore\":\"93.027/30.022\",\"hospitalName\":\"衡水市哈励逊国际和平医院\",\"cost\":3058.19}]";
 
         List<DsUnifiedDetail> list = JacksonUtil.parseList(str, DsUnifiedDetail.class);
         final DsV3UnifiedRuleParam unifiedRuleParam = buildUnifiedRuleParam(list);
