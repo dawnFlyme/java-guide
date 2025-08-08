@@ -30,9 +30,9 @@ public class TkeTest {
         JSONArray params = new JSONArray();
 
 
-        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "a24RE6K_6TbUvJRe";
-//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
 
 
@@ -66,19 +66,18 @@ public class TkeTest {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("支靳").idCard("375339197408273955").phone("19903829749")
+                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
 
+        Company company = CompanyData.buildCompany("众惠财险", "test", "A001001");
 
-
-
-
-        Company company = CompanyData.buildCompany("一蜂科技", "prod", "A001001");
-
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "L");
+            jsonObject.putOpt("modelNumber", "PA");
 //            jsonObject.putOpt("productNumber", "01");
 //            jsonObject.putOpt("needDetail", "1");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
@@ -111,6 +110,8 @@ public class TkeTest {
 //            jsonObject.putOpt("authorAgreementUrl", "P6pNY6uPotONTqjGZ9aWGV9Rwz3acheir73B0kApqoZaveExhpZNRnO5uMIMc5APyJI6kLke8JS6fVrHhIP7ETCxEgOLekuOm1tJTKXb4ZBlDQ/azfxTteLNGZIZsxNNr4hH3UCACvdBFLh4r//J7skKOyT5AAp2i7eaUugp53mG631IjPULO0ZjxEkDxDKBo/AQyjTYrwLlMcbfovHN9iEoy19wv3IlT3x8cZwFIn50Xzd+UzFySUTMpIP70ZLgF/v63ENkfNXToOaFL/HIx2qAFrio/O3hM+En77G/0frDS6YEK1c8BCxXK40F2W1HQZWkZjTVqpX6qh8hgpMHVaNpBYawsYY+ecGLUZusDZNQWN/LKlX00YTWivsejH4TuaZV9TZBmDkCZ5fzj9tX4lNg5lfWCOhELup7c9nHirvugcvly8rj5p3Be1uvZIVyJ9XbVfVBKVMaHyMqrS5G5Ehg5Zw5mBx64ikx344FhryswWQmriywTVka6bcWKc9bKLEp999rv8vmobKDW7vlZtsn3l1bPV90WlPAgeCaJQRPhfNytPpnRs59IDFclN9Jy/MJ7QUNr06Z8zat57IQtSXEMcJcqNQqTtvPhZ8DFJRC/dwC85NZsaBmwK6OZp0nkf8Xoc+i2vqkIRTrBFBCVLBAVJlZ6jYD7hB3QjPUPLg=");
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
             jsonObject.putOpt("insureCity", people.getInsureCity());
+            jsonObject.putOpt("insurePolicy", 100);
+
 
             StringBuilder stringBuilder = new StringBuilder();
             Object[] arr = jsonObject.keySet().toArray();

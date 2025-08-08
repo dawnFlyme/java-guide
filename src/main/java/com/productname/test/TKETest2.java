@@ -32,11 +32,11 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("人保寿险", "test", "A001001");
+        Company company = CompanyData.buildCompany("东吴人寿", "test", "A001001");
 
 
 
-        String Url = CompanyData.getUrl(company, "dev");
+        String Url = CompanyData.getUrl(company, "real_test");
 
 
 
@@ -60,8 +60,25 @@ public class TKETest2 {
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-//        String json = "";
-//        jsonObject = JSONUtil.parseObj(json);
+        String json = "{\n" +
+                "    \"birthday\": \"1972/03/28\",\n" +
+                "    \"insureProvince\": \"32\",\n" +
+                "    \"phoneMd5\": \"de549e4420faf47336f6df738df36f15\",\n" +
+                "    \"idAes\": \"0aSK8LaAbawVAnyL0ilej3rn7dSO3lKr/y7IDinM9fc=\",\n" +
+                "    \"authorAgreementUrl\": \"https://www.baidu.com\",\n" +
+                "    \"channel\": \"3\",\n" +
+                "    \"productName\": \"东吴精英尊享医疗保险（互联网）\",\n" +
+                "    \"nameMd5\": \"b66e8e7c966eae4b224a804da2b3fb02\",\n" +
+                "    \"idMd5\": \"d2252bafffd93e742c33d6bbf566d6ac\",\n" +
+                "    \"digest\": \"79438BD556147016E0601F681DD43185\",\n" +
+                "    \"insureCity\": \"3205\",\n" +
+                "    \"timestamp\": \"1754548777362\",\n" +
+                "    \"nameAes\": \"yQAIOSNCT4Mb+EpnsKLFog==\",\n" +
+                "    \"sex\": \"0\",\n" +
+                "    \"phoneAes\": \"8dfHh8kv6FAzcHeFM5dWJw==\",\n" +
+                "    \"modelNumber\": \"M\"\n" +
+                "}";
+        jsonObject = JSONUtil.parseObj(json);
 //
         jsonObject.remove("digest");
 

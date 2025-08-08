@@ -4,7 +4,6 @@ package com.productname.test;
 import cn.hutool.json.JSONObject;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.google.gson.JsonObject;
 import lombok.Data;
 
 import java.io.Serializable;

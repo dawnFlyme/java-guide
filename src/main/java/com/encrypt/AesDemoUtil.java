@@ -106,7 +106,6 @@ public class AesDemoUtil {
 
         String string="123456";
 
-//        String string="{\"modelNumber\":\"PA\",\"corpName\":\"北京一蜂科技有限公司\",\"corpUsCreditCode\":\"xxxxx\",\"corpOwnerName\":\"xxxxx\",\"corpOwnerIdCard\":\"xxxxx\",\"corpOwnerPhone\":\"xxxxx\",\"insureProvince\":41,\"insureCity\":4152,\"insuredNum\":2,\"staffNum\":20,\"channelName\":\"团体业务\",\"productName\":\"团体健康险\",\"insurePremium\":100000.00,\"insureDate\":\"2025-04-18\",\"industryType\":\"01\",\"authorAgreementUrl\":\"http:xxxx.com/1.pdf\",\"insuredList\":[{\"idMd5\":\"913d3b24c52a9a5363ecb8c4e6abf0b3\",\"nameMd5\":\"ec2d1a8f403d84e91cd59aeb188dd3ce\",\"phoneMd5\":\"53c838286eb7bd4d1d0d8a45c4aedb29\",\"idAes\":\"fHrAuh0SzCkpesKXrjyrTwEduCMp/JJLaUuMekb/L8o=\",\"nameAes\":\"xWw4kNtf12VYISr1BBEbyg==\",\"phoneAes\":\"qPuhaQ0nnTWt4eXL9aLpJw==\",\"insureProvince\":41,\"insureCity\":4152,\"authorAgreementUrl\":\"https://xxxx.com/1.pdf\"},{\"idMd5\":\"29cfa3ddc01ea724dd4812acfadca019\",\"nameMd5\":\"9e3041cf4570d13cc86de44391006557\",\"phoneMd5\":\"53c838286eb7bd4d1d0d8a45c4aedb29\",\"idAes\":\"i2adzTHinkpdLUs6DmiT4grfI3pLIKVJZRQU0tt1vWo=\",\"nameAes\":\"b5gekwva2ICSTX/Psrp4JQ==\",\"phoneAes\":\"qPuhaQ0nnTWt4eXL9aLpJw==\",\"insureProvince\":41,\"insureCity\":4152,\"authorAgreementUrl\":\"https://xxxx.com/1.pdf\"}]}";
 
         System.out.println(encrypt(string, aesKey2));
 

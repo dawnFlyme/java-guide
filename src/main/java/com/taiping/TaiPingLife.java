@@ -1,5 +1,6 @@
 package com.taiping;
 
+import cn.hutool.core.lang.Pair;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.poi.excel.ExcelReader;
@@ -8,7 +9,6 @@ import cn.hutool.poi.excel.ExcelWriter;
 import com.aviator.V003002.TkeRiskDetailInfo;
 import com.google.common.collect.Lists;
 import com.util.JacksonUtil;
-import javafx.util.Pair;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 

@@ -26,14 +26,14 @@ public class NanoIdTest {
 
         System.out.println(beeTech);
 
-        final char[] ALPHABET = ("0123456789").toCharArray();
+        final char[] ALPHABET = ("0123456789abcdefghijklmnopqrstuvwxyz").toCharArray();
 
 
         List<String> sentence = Collections.synchronizedList(new ArrayList<>());
 
 
         IntStream.range(0,10)
-                .forEach(x -> sentence.add(NanoIdUtils.randomNanoId(NanoIdUtils.DEFAULT_NUMBER_GENERATOR,ALPHABET,12)));
+                .forEach(x -> sentence.add(NanoIdUtils.randomNanoId(NanoIdUtils.DEFAULT_NUMBER_GENERATOR,ALPHABET,32)));
 
 
         System.out.println(sentence);
@@ -41,17 +41,6 @@ public class NanoIdTest {
 
 
 
-        IdcardUtil.Idcard idCardInfo = IdcardUtil.getIdcardInfo("413026199503180933");
-
-        Integer gender = idCardInfo.getGender();
-
-        String province = idCardInfo.getProvinceCode();
-
-
-        System.out.println(gender);
-        System.out.println(province);
-        System.out.println(idCardInfo.getBirthDate().toDateStr());
-        System.out.println(idCardInfo.getBirthDate().toString("yyyy/MM/dd"));
 
     }
 

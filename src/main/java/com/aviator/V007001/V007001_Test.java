@@ -16,7 +16,7 @@ public class V007001_Test {
     public static void main(String[] args) {
 
 
-        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V007001/apa_v006001_v3.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V007001/apa_rs_v007002.av";
 
 
         AviatorInit.Init();
@@ -31,7 +31,8 @@ public class V007001_Test {
 
 
 
-        String syr ="{\"jindou_v2\":{\"icdScore\":\"||||98.013/36.047\",\"costScore\":\"0.0/0.0/0.0/0.0/46.0\",\"hospitalScore\":\"9641.000038\",\"frequencyScore\":\"0/0/0/0/2\"},\"bairong_v2\":{\"bfscoreintegrated\":\"0\",\"bftl_cell_eletail_num\":\"1\",\"bftl_cell_eletail_org\":\"1\",\"bftl_cell_eletail_lasttime\":\"2024-10-29\",\"bftl_cell_eletail_lasttype\":\"h\",\"bftl_cell_m6_nbank_passnum\":\"2\",\"bftl_cell_m6_nbank_passorg\":\"2\",\"bftl_cell_m6_nbank_passlendamt\":\"40\"}}";
+//        String syr ="{\"jindou_v2\":{\"icdScore\":\"||||98.013/36.047\",\"costScore\":\"0.0/0.0/0.0/0.0/46.0\",\"hospitalScore\":\"9641.000038\",\"frequencyScore\":\"0/0/0/0/2\"},\"bairong_v2\":{\"bfscoreintegrated\":\"0\",\"bftl_cell_eletail_num\":\"1\",\"bftl_cell_eletail_org\":\"1\",\"bftl_cell_eletail_lasttime\":\"2024-10-29\",\"bftl_cell_eletail_lasttype\":\"h\",\"bftl_cell_m6_nbank_passnum\":\"2\",\"bftl_cell_m6_nbank_passorg\":\"2\",\"bftl_cell_m6_nbank_passlendamt\":\"40\"}}";
+        String syr ="{\"lingtu_v2\":{\"hospitalIcd\":\"|||||||||\",\"hospitalIcdScore\":\"|||||||||\",\"hospitalCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"hospitalHospitalScore\":\"\",\"hospitalFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0\",\"outpatientIcd\":\"|||||||||\",\"outpatientIcdScore\":\"|||||||||\",\"outpatientCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0\",\"DsDetail\":[]},\"bairong_v2_portrait\":{\"FraudRelation_g\":{\"list_level\":\"10\",\"group_num\":\"a\"}},\"bairong_v2\":{},\"bairong_v2_insurance\":{\"error\":\"100002\"}}";
         insuredMap  = JacksonUtil.parseObject(syr,Map.class);
 
 

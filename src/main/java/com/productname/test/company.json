@@ -1,6 +1,20 @@
 {
   "test": [
     {
+      "name_cn_all": "东吴人寿",
+      "name_en_simple": "东吴人寿",
+      "name": "风控部门",
+      "app_id": "IAuQcDYn9FrOUjsz",
+      "app_secret_key": "EAGhKbjcFgI6VXJ3X30IqdAz3DuzPL8K"
+    },
+    {
+      "name_cn_all": "融盛保险",
+      "name_en_simple": "融盛保险",
+      "name": "风控部门",
+      "app_id": "IACpbqG4HumiJ0h1",
+      "app_secret_key": "o9knocFfvAc2acbLX43tm9IAupFlpmLZ"
+    },
+    {
       "name_cn_all": "海港人寿",
       "name_en_simple": "海港人寿",
       "name": "风控部门",
@@ -161,7 +175,7 @@
       "app_secret_key": "lSipgy19x3Ki1O3XAbAZQWuHjHdSLp32"
     },
     {
-      "name_cn_all": "众惠人寿",
+      "name_cn_all": "众惠财险",
       "name_en_simple": "Zhonghui",
       "name": "风控部门",
       "app_id": "IAvZcu4SCDiC0SD5",

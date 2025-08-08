@@ -28,20 +28,6 @@ public class RequestDemo {
         }
     }
 
-
-    public void requestA() {
-        // 设置请求头
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("host", "test-yxz.bee-tech.cn");
-
-        HttpRequest request = HttpRequest.post("https://121.89.200.217/api/v10/YXZ/policy/center/insurance-channel/unionlife/policy-no");
-        request.header(headers);
-        request.body("");
-        HttpResponse execute = request.execute();
-        System.out.println(execute);
-    }
-
     public void requestB() {
         try {
 //            System.setProperty("sun.net.http.allowRestrictedHeaders", "true");
