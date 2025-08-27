@@ -415,6 +415,13 @@
   ],
   "prod": [
     {
+      "name_cn_all": "融盛财险",
+      "name_en_simple": "融盛财险",
+      "name": "风控部门",
+      "app_id": "IAAQdUNvDKloAeaq",
+      "app_secret_key": "RulbKh3UdZ25RuvWpL2FMHN6ygOzBEVr"
+    },
+    {
       "name_cn_all": "光大永明",
       "name_en_simple": "光大永明",
       "name": "风控部门",

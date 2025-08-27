@@ -75,6 +75,9 @@ public class TkeEBChinaTest {
             JSONObject jsonObject = new JSONObject(true);
 
             jsonObject.putOpt("modelNumber", "M");
+
+
+
 //            jsonObject.putOpt("productNumber", "01");
 //            jsonObject.putOpt("returnType", "3");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));

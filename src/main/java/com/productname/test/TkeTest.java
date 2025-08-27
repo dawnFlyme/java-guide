@@ -30,9 +30,9 @@ public class TkeTest {
         JSONArray params = new JSONArray();
 
 
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "a24RE6K_6TbUvJRe";
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
 
 
@@ -70,10 +70,15 @@ public class TkeTest {
                 .name("支靳").idCard("375339197408273955").phone("19903829749")
                 .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("张晓飞").idCard("413026199503180933").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("11").insureCity("4205").sex("1").build());
 
-        Company company = CompanyData.buildCompany("众惠财险", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "test");
+
+        Company company = CompanyData.buildCompany("融盛财险", "prod", "A001001");
+
+        String Url = CompanyData.getUrl(company, "prod");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
