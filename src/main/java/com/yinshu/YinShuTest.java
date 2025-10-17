@@ -1,4 +1,4 @@
-package com.util;
+package com.yinshu;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.codec.binary.Base64;

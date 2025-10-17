@@ -1,6 +1,13 @@
 {
   "test": [
     {
+      "name_cn_all": "泰乐保险",
+      "name_en_simple": "泰乐保险",
+      "name": "风控部门",
+      "app_id": "IA8FJ5Poq59eA7YA",
+      "app_secret_key": "KCpENNc8LJjicamKg5ci1684g0fa8mSO"
+    },
+    {
       "name_cn_all": "东吴人寿",
       "name_en_simple": "东吴人寿",
       "name": "风控部门",

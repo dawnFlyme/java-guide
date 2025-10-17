@@ -30,8 +30,8 @@ import java.util.stream.Collectors;
 public class ExcelJsonHandlerV2 {
 
     public static void main(String[] args) {
-        String inputFilePath = "/Users/xiaofei.zhang/Desktop/中意发票数据.202508261045.xlsx";  // 输入文件路径
-        String outputFilePath = "/Users/xiaofei.zhang/Desktop/output_with_details.xlsx";  // 输出文件路径
+        String inputFilePath = "/Users/xiaofei.zhang/Desktop/中意.20250915.202509151709_first.xlsx";  // 输入文件路径
+        String outputFilePath = "/Users/xiaofei.zhang/Desktop/output_with_details0915.xlsx";  // 输出文件路径
 
         try {
             // 1. 读取Excel中的所有数据
@@ -72,7 +72,7 @@ public class ExcelJsonHandlerV2 {
 
 
         //读取清单明细数据
-        String inputFilePath2 = "/Users/xiaofei.zhang/Desktop/中意明细发票.202508261046_v2.xlsx";  // 输入文件路径
+        String inputFilePath2 = "/Users/xiaofei.zhang/Desktop/中意.20250915.202509151720_second.xlsx";  // 输入文件路径
         List<ExcelRowData> secondPjRowData = ExcelUtil.getReader(inputFilePath2).readAll(ExcelRowData.class);
         List<String>  unmatchCheckId = new ArrayList<>();
 
@@ -181,6 +181,7 @@ public class ExcelJsonHandlerV2 {
                     pjFlatData.setSecond_dw(secondPjList.get(j).getSecond_dw());
                     pjFlatData.setSecond_sl(secondPjList.get(j).getSecond_sl());
                     pjFlatData.setSecond_dw(secondPjList.get(j).getSecond_dw());
+                    pjFlatData.setSecond_bz(secondPjList.get(j).getSecond_bz());
                 }
 
                 pjFlatDataList.add(pjFlatData);

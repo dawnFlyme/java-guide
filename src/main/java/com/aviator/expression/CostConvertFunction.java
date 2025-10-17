@@ -1,6 +1,8 @@
-package com.aviator.V003002.icdconvert;
+package com.aviator.expression;
 
 import cn.hutool.core.util.StrUtil;
+import com.aviator.V003002.icdconvert.HuaTaiCostConvert;
+import com.aviator.V003002.mapping.CostConvertUtils;
 import com.googlecode.aviator.runtime.function.AbstractFunction;
 import com.googlecode.aviator.runtime.function.FunctionUtils;
 import com.googlecode.aviator.runtime.type.AviatorDouble;
@@ -39,7 +41,8 @@ public class CostConvertFunction extends AbstractFunction {
                 mappingVal = VERSION1.equals(version) ? HuaTaiCostConvert.convertToScoreV1(key.doubleValue()) : HuaTaiCostConvert.convertToScoreV2(key.doubleValue());
                 break;
             default:
-
+                mappingVal = CostConvertUtils.convertToScore(mapFlag, version, key.doubleValue());
+                break;
         }
         logger.info("CostConvertFunction call code: {},version: {},key:{} ,mappingVal:{}", mapFlag, version, key, mappingVal);
 

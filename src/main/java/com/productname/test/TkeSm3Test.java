@@ -7,14 +7,19 @@ import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
 import com.encrypt.AesUtils;
 import com.encrypt.Sm3Util;
+import com.google.common.collect.Lists;
+import com.util.JacksonUtil;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TkeSm3Test {
     public static void main(String[] args) {
@@ -49,13 +54,36 @@ public class TkeSm3Test {
                 .name("张十七").idCard("152222199704017260").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("11").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
+
         Company company = CompanyData.buildCompany("平安科技", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "CA");
+//            jsonObject.putOpt("modelNumber", "L,CI");
+
+
+            JSONObject insure1 = new JSONObject();
+            insure1.putOpt("insuranceCode","001");
+            insure1.putOpt("productNumber","8");
+
+            JSONObject insure2 = new JSONObject();
+            insure2.putOpt("insuranceCode","002");
+            insure2.putOpt("productNumber","2");
+
+            List objects = Lists.newArrayList();
+
+            objects.add(insure1);
+            objects.add(insure2);
+
+
+            jsonObject.putOpt("insuranceInfo", JacksonUtil.toJsonStr(objects));
+
+
             jsonObject.putOpt("needDetail", "1");
 //            jsonObject.putOpt("async", "1");
             jsonObject.putOpt("idSm3", SmUtil.sm3().digestHex(people.getIdCard()));

@@ -122,21 +122,12 @@ public class AesUtilsDemo {
         return cipher.doFinal(encryptBytes);
     }
 
-    @Data
-    public class Model {
-        private String aesId;
-        private String aesName;
-        private String aesPhone;
-        private String idCard;
-        private String name;
-        private String phone;
-    }
 
     public static void main(String[] args) throws Exception {
         String aesKey2 = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         final String encrypt = encrypt("123456", aesKey2);
         System.out.println(encrypt);
-        System.out.println(decrypt(encrypt, aesKey2));
+        System.out.println(decrypt("GLiXaVFZdNLPTjXWY16wtmhuRm6kMjDC27fbLqTba4I=", aesKey2));
     }
 
 

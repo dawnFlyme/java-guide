@@ -42,6 +42,8 @@ public class DsUnifiedDetail {
      */
     private String hospitalCode;
 
+    private String department;
+
 
     /**
      * 花费
@@ -121,18 +123,11 @@ public class DsUnifiedDetail {
         this.cost = cost;
     }
 
-    @Override
-    public String toString() {
-        return "DsUnifiedDetail{" +
-                "clinicDate='" + clinicDate + '\'' +
-                ", dischDate='" + dischDate + '\'' +
-                ", medicalType='" + medicalType + '\'' +
-                ", diagnosticName='" + diagnosticName + '\'' +
-                ", diagnosticCode='" + diagnosticCode + '\'' +
-                ", diagnosticScore='" + diagnosticScore + '\'' +
-                ", hospitalName='" + hospitalName + '\'' +
-                ", hospitalCode='" + hospitalCode + '\'' +
-                ", cost=" + cost +
-                '}';
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 }

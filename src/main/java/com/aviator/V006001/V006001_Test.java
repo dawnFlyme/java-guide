@@ -3,6 +3,7 @@ package com.aviator.V006001;
 import cn.hutool.core.io.FileUtil;
 import com.aviator.V003002.TkeRiskLevelInfo;
 import com.aviator.expression.AviatorInit;
+import com.dsjson.DataSourceCode;
 import com.googlecode.aviator.AviatorEvaluator;
 import com.googlecode.aviator.Expression;
 import com.util.JacksonUtil;
@@ -14,7 +15,7 @@ public class V006001_Test {
     public static void main(String[] args) {
 
 
-        String avPath = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V006001\\taiping_pa_v003001.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V006001/medex_v006001_v2.av";
 
 
         AviatorInit.Init();
@@ -25,14 +26,14 @@ public class V006001_Test {
 
         Map<String, Map<String, Object>> insuredMap = new HashMap<>();
 
-        String syr = "{\"yikang_v2\":{\"icdScore\": \"0.0|0.0|78.52|88.003/88.005|88.003/88.005\",\"hospitalIcdScore\":\"74.005|74.005|74.005|74.005|74.005|74.005|74.005|74.005|74.005|74.005\",\"hospitalCostScore\":\"1200.9/1200.9/1200.9/1200.9/1200.9/1200.9/1200.9/1200.9/1200.9/1200.9\",\"hospitalHospitalScore\":\"四川大学华西医院\",\"hospitalFrequencyScore\":\"1/1/1/1/1/1/1/1/1/1\",\"outpatientIcdScore\":\"|||||||||\",\"outpatientCostScore\":\"20000.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0\",\"DsDetail\":[{\"clinicDate\":\"2024-10-01\",\"dischDate\":\"2024-10-07\",\"medicalType\":\"住院\",\"diagnosticName\":\"睡眠障碍\",\"diagnosticCode\":\"G47.900\",\"diagnosticScore\":\"74.005\",\"hospitalName\":\"四川大学华西医院\",\"cost\":1200.9}]}}";
+        String syr = "{\"hospitalIcd\":\"||||K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17\",\"hospitalIcdScore\":\"||||45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013\",\"hospitalCostScore\":\"0.0/0.0/0.0/0.0/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68\",\"hospitalHospitalScore\":\"南通大学附属医院\",\"hospitalFrequencyScore\":\"0/0/0/0/2/2/2/2/2/2/2/2/2/2/2\",\"outpatientIcd\":\"||||||||||||||\",\"outpatientIcdScore\":\"||||||||||||||\",\"outpatientCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0/0/0/0/0/0\",\"diagnosticCodes\":[\"K63\",\"A17\"],\"diagnosticNames\":[\"肠的其他疾病\",\"神经系统的结核\"],\"hospitals\":[\"南通大学附属医院\"],\"departments\":[]}";
 
 
 
-         insuredMap  = JacksonUtil.parseObject(syr,Map.class);
+        Map<String,   Object>  dsParam  = JacksonUtil.parseObject(syr,Map.class);
 
-
-        System.out.println(JacksonUtil.toJsonStrWithFormat(insuredMap));
+        insuredMap.put(DataSourceCode.SHGSISHUO.getCode(), dsParam);
+        System.out.println(JacksonUtil.toJsonStrWithFormat(dsParam));
 
 
         Object execute1 = compile1.execute(toEnvMap(insuredMap));
@@ -42,12 +43,12 @@ public class V006001_Test {
 
     }
 
-    public static Map<String, Object> toEnvMap(Map<String, Map<String, Object>> inMap) {
-        Map<String, Object> outMap = new HashMap<>();
-        inMap.forEach((key, value) -> {
-            outMap.put(key, value.isEmpty() ? null : value);
+    public static Map<String, Object> toEnvMap(Map<String, Map<String, Object>> inmap) {
+        Map<String, Object> outmap = new HashMap<>();
+        inmap.forEach((key, value) -> {
+            outmap.put(key, value);
         });
-        return outMap;
+        return outmap;
     }
 
 

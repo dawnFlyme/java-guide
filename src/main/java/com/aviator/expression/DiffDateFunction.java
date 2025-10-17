@@ -22,7 +22,6 @@ public class DiffDateFunction extends AbstractFunction {
 
     @Override
     public AviatorObject call(Map<String, Object> env, AviatorObject arg1, AviatorObject arg2) {
-        System.out.println("diff_date function call !");
 
         //格式 yyyy-MM-dd
         String dateStr1 = FunctionUtils.getStringValue(arg1, env);
@@ -37,7 +36,7 @@ public class DiffDateFunction extends AbstractFunction {
 
             long days = date2.toEpochDay() - date1.toEpochDay();
 
-            System.out.println(date1+ "~" + date2 + "相差：" +days +"天");
+//            System.out.println(date1+ "~" + date2 + "相差：" +days +"天");
 
             return new AviatorBigInt(days);
         }catch (Exception e) {

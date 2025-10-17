@@ -24,14 +24,8 @@ public class Sm3Util {
 
         //e53690d362cb91d395b889d8bc7694298ed1f7ce928da394cbad395658c37973
 
-        System.out.println(SmUtil.sm3().digestHex("张三"));
-        System.out.println(SmUtil.sm3().digestHex("430621197506066610"));
-
-
-        System.out.println(LocalDate.of(2023,8,2).plusDays(120));
-
-
-        System.out.println(LocalDate.now().isEqual(LocalDate.of(2023,8,3)));
+        System.out.println(SmUtil.sm3().digestHex("440105199103146628"));
+        System.out.println(SmUtil.sm3().digestHex("林丽音"));
 
 
     }

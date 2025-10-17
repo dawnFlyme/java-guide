@@ -70,7 +70,7 @@ public class TkeEBChinaTest {
 
         Company company = CompanyData.buildCompany("光大永明", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "real_test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 

@@ -37,6 +37,7 @@ public class IcdConvertUtilsV2 {
                 }
             }
         }
+        System.out.println(INSURANCE_ICD_MAP.rowKeySet());
         LOGGER.info("[IcdConvertUtilsV2] rowKeySet is {}, map size is {}", INSURANCE_ICD_MAP.rowKeySet(), INSURANCE_ICD_MAP.size());
     }
 

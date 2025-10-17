@@ -1,20 +1,17 @@
 package com.datasource.util;
 
 import com.datasource.DsUnifiedDetail;
-import com.dsjson.DataSourceCode;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Lists;
-import com.util.JacksonUtil;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -26,6 +23,10 @@ public class DsDetailDealUtil {
 
 
     public static DsV3UnifiedRuleParam buildUnifiedRuleParam(List<DsUnifiedDetail> unifiedDetailList) {
+
+        //数据去重
+        unifiedDetailList = unifiedDetailList.stream().distinct().collect(Collectors.toList());
+
         //组装五年内数据
         final LocalDate now = LocalDate.now();
 
@@ -45,7 +46,7 @@ public class DsDetailDealUtil {
         List<String> outpatientFrequency = new ArrayList<>();
 
 
-        for (int year = 1; year <= 10; year++) {
+        for (int year = 1; year <= 15; year++) {
             int finalYear = year;
             List<Double> costs = new ArrayList<>();
             List<String> icds = new ArrayList<>();
@@ -137,6 +138,24 @@ public class DsDetailDealUtil {
         unifiedRuleParam.setOutpatientHospitalScore(outpatientHospitalsAll.stream().distinct().collect(Collectors.joining("/")));
         unifiedRuleParam.setOutpatientFrequencyScore(String.join("/", outpatientFrequency));
 
+        //汇总疾病名称以及诊断编码
+        List<String> diagnosticCodes = unifiedDetailList.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank)
+                .flatMap(x -> Arrays.stream(x.split("/"))).distinct().collect(Collectors.toList());
+        unifiedRuleParam.setDiagnosticCodes(diagnosticCodes);
+
+        List<String> diagnosticNames = unifiedDetailList.stream().map(DsUnifiedDetail::getDiagnosticName).filter(StringUtils::isNotBlank)
+                .flatMap(x -> Arrays.stream(x.split("/"))).distinct().collect(Collectors.toList());
+
+        unifiedRuleParam.setDiagnosticNames(diagnosticNames);
+
+        List<String> hospitals = unifiedDetailList.stream().map(DsUnifiedDetail::getHospitalName).filter(StringUtils::isNotBlank)
+                .flatMap(x -> Arrays.stream(x.split("/"))).distinct().collect(Collectors.toList());
+        unifiedRuleParam.setHospitals(hospitals);
+
+        List<String> departments = unifiedDetailList.stream().map(DsUnifiedDetail::getDepartment).filter(StringUtils::isNotBlank)
+                .flatMap(x -> Arrays.stream(x.split("/"))).distinct().collect(Collectors.toList());
+        unifiedRuleParam.setDepartments(departments);
+
         return unifiedRuleParam;
 
     }
@@ -205,6 +224,11 @@ public class DsDetailDealUtil {
         private String outpatientCostScore;
         private String outpatientHospitalScore;
         private String outpatientFrequencyScore;
+
+        private List<String> diagnosticCodes;
+        private List<String> diagnosticNames;
+        private List<String> hospitals;
+        private List<String> departments;
 
 
         public String getHospitalIcdScore() {
@@ -286,24 +310,39 @@ public class DsDetailDealUtil {
         public void setHospitalIcd(String hospitalIcd) {
             this.hospitalIcd = hospitalIcd;
         }
-    }
+
+        public List<String> getDiagnosticNames() {
+            return diagnosticNames;
+        }
+
+        public void setDiagnosticNames(List<String> diagnosticNames) {
+            this.diagnosticNames = diagnosticNames;
+        }
+
+        public List<String> getDiagnosticCodes() {
+            return diagnosticCodes;
+        }
+
+        public void setDiagnosticCodes(List<String> diagnosticCodes) {
+            this.diagnosticCodes = diagnosticCodes;
+        }
 
 
+        public List<String> getHospitals() {
+            return hospitals;
+        }
 
-    public static void main(String[] args) {
-        String str = "[{\"clinicDate\":\"2014-09-25\",\"dischDate\":\"2014-09-29\",\"medicalType\":\"住院\",\"diagnosticName\":\"背部良性肿瘤/背部肿物\",\"diagnosticCode\":\"D36.705/R22.205\",\"diagnosticScore\":\"93.027/30.022\",\"hospitalName\":\"衡水市哈励逊国际和平医院\",\"cost\":3058.19}]";
+        public void setHospitals(List<String> hospitals) {
+            this.hospitals = hospitals;
+        }
 
-        List<DsUnifiedDetail> list = JacksonUtil.parseList(str, DsUnifiedDetail.class);
-        final DsV3UnifiedRuleParam unifiedRuleParam = buildUnifiedRuleParam(list);
+        public List<String> getDepartments() {
+            return departments;
+        }
 
-        final Map map = JacksonUtil.parseObject(unifiedRuleParam, Map.class);
-        map.put("DsDetail", list);
-
-        final Map hashMap = new HashMap<>();
-        hashMap.put("lingtu_v3", map);
-
-        System.out.println(JacksonUtil.toJsonStr(hashMap));
-
+        public void setDepartments(List<String> departments) {
+            this.departments = departments;
+        }
     }
 
 }

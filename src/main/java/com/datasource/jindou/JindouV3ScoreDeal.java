@@ -70,8 +70,6 @@ public class JindouV3ScoreDeal {
                 "]";
 
 
-        List<DataV3> yiLianZhongScores = JacksonUtil.parseList(str, DataV3.class);
-
 
         final List<DsUnifiedDetail> unifiedDetailList = JacksonUtil.parseList(str, DsUnifiedDetail.class) ;//buildDsUnifiedDetail(yiLianZhongScores);
 
