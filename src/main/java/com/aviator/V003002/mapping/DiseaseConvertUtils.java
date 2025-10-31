@@ -32,12 +32,25 @@ public class DiseaseConvertUtils {
             String strMapping = FileUtil.readString("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V003002/disease/"+fileName, StandardCharsets.UTF_8);
 
             String[] tmp = strMapping.split("\n", -1);
-            for (String s : tmp) {
-                List<String> icdList = Arrays.stream(s.split("\t")).map(DiseaseConvertUtils::cleanStr).collect(Collectors.toList());
-                DISEASE_MAP.put(ruleCode, icdList.get(0), icdList.get(1));
+            List<String> headerList = Arrays.stream(tmp[0].split("\t")).map(DiseaseConvertUtils::cleanStr).skip(1).collect(Collectors.toList());
+
+            for (int i = 1; i < tmp.length; i++) {
+                List<String> diseaseList = Arrays.stream(tmp[i].split("\t")).map(DiseaseConvertUtils::cleanStr).collect(Collectors.toList());
+                //需要mapping的列
+                final int total = diseaseList.size() - 1;
+                for (int j = 0; j < total; j++) {
+                    final String header = headerList.size() > j ? "_" + headerList.get(j) : "";
+                    //第一列为icd key,其余列为mapping的值
+                    DISEASE_MAP.put(ruleCode + header, diseaseList.get(0), diseaseList.get(j + 1));
+                }
             }
         }
         LOGGER.info("[DiseaseConvertUtils] rowKeySet is {}, map size is {}", DISEASE_MAP.rowKeySet(), DISEASE_MAP.size());
+    }
+
+    public static void main(String[] args) {
+        System.out.println(convertToScore("fosun_uhi_me_ten", "恶性肿瘤"));
+        System.out.println(convertToScore("fosun_uhi_me_tag", "恶性肿瘤"));
     }
 
     static String cleanStr(String str) {

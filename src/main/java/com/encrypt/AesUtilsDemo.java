@@ -127,7 +127,6 @@ public class AesUtilsDemo {
         String aesKey2 = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
         final String encrypt = encrypt("123456", aesKey2);
         System.out.println(encrypt);
-        System.out.println(decrypt("GLiXaVFZdNLPTjXWY16wtmhuRm6kMjDC27fbLqTba4I=", aesKey2));
     }
 
 

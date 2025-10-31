@@ -1,5 +1,7 @@
 package com.datasource;
 
+import java.util.Objects;
+
 public class DsUnifiedDetail {
 
     /**
@@ -129,5 +131,28 @@ public class DsUnifiedDetail {
 
     public void setDepartment(String department) {
         this.department = department;
+    }
+
+    @Override
+    public final boolean equals(Object o) {
+        if (!(o instanceof DsUnifiedDetail)) return false;
+
+        DsUnifiedDetail that = (DsUnifiedDetail) o;
+        return Objects.equals(clinicDate, that.clinicDate) && Objects.equals(dischDate, that.dischDate) && Objects.equals(medicalType, that.medicalType) && Objects.equals(diagnosticName, that.diagnosticName) && Objects.equals(diagnosticCode, that.diagnosticCode) && Objects.equals(diagnosticScore, that.diagnosticScore) && Objects.equals(hospitalName, that.hospitalName) && Objects.equals(hospitalCode, that.hospitalCode) && Objects.equals(department, that.department) && Objects.equals(cost, that.cost);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hashCode(clinicDate);
+        result = 31 * result + Objects.hashCode(dischDate);
+        result = 31 * result + Objects.hashCode(medicalType);
+        result = 31 * result + Objects.hashCode(diagnosticName);
+        result = 31 * result + Objects.hashCode(diagnosticCode);
+        result = 31 * result + Objects.hashCode(diagnosticScore);
+        result = 31 * result + Objects.hashCode(hospitalName);
+        result = 31 * result + Objects.hashCode(hospitalCode);
+        result = 31 * result + Objects.hashCode(department);
+        result = 31 * result + Objects.hashCode(cost);
+        return result;
     }
 }

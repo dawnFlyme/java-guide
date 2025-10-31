@@ -1,5 +1,6 @@
 package com.productname.test;
 
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.crypto.digest.MD5;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
@@ -9,6 +10,9 @@ import org.apache.commons.codec.digest.DigestUtils;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -62,8 +66,6 @@ public class TkeTest {
 
 
 
-
-
         //乐约
         peopleList.add(People.builder()
                 .name("付货款").idCard("120101202206195718").phone("15201243425")
@@ -78,16 +80,17 @@ public class TkeTest {
                 .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
 
-        Company company = CompanyData.buildCompany("京东安联", "test", "A001001");
+        Company company = CompanyData.buildCompany("中意人寿", "test", "A001001");
 
         String Url = CompanyData.getUrl(company, "real_test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "MM");
+            jsonObject.putOpt("modelNumber", "L");
             jsonObject.putOpt("productNumber", "01");
 //            jsonObject.putOpt("needDetail", "1");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
+
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
 
@@ -152,8 +155,6 @@ public class TkeTest {
 
             System.out.println("curl -k " + curStr + " " + Url + "/Base");
             System.out.println("--------------------");
-
-//            params.add(jsonObject);
 
 
 //            System.out.println(DigestUtils.md5Hex("https://dev.allianz.com.cn/portal/Interface/iPad/AuthorizedUrl?transId=1&partner=AZCL&sign=D69C3605EEDEE207CF639658B4CE7249_2022/01/25_6_37269193726919_Vtz22Fcjv+jZbxw9gpHtpj0KuDEI3UsM5CjuV1Wtetc=_3e4fdafded4b4dd3a8c4e8c409ec3c18_3706_CMhpe4zhoSdipKEXKABEnw==_c4d4fdde10ba638089329d49d6865591_ftXpWwFLrJ9Y4PkLXMxIzw==_2c39367707dadeeb4fc1f2999dfbbfe2_NKmmAwC4ECVBqsOpiQ65Rg==_dcfd4c0b123dad164c9a9b071baebebe_37_0Q5GW0rmiDcsE+1vFitIyA==_621caeca95224ae897509bfd15ff9118_NKmmAwC4ECVBqsOpiQ65Rg==_dcfd4c0b123dad164c9a9b071baebebe_安联附加安心常伴少儿重大疾病保险_1_1658476220933_s1nzYAiqTh2mjdn9AliiCggxUxDYVvw2").toUpperCase());

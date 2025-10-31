@@ -32,11 +32,11 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("京东安联", "prod", "CL006001");
+        Company company = CompanyData.buildCompany("中意人寿", "test", "CL006001");
 
 
 
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "test");
 
 
 
@@ -52,14 +52,14 @@ public class TKETest2 {
 
 //        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
 
-        String request = "birthday=1972/12/07;insureProvince=50;idAes=rC3L0LLxbNwJ/lqCoXvcGFJ2rjxSJKYyLEyK8bnU1Zc=;phoneMd5=d41d8cd98f00b204e9800998ecf8427e;nameAes=7QhAtRyarZ1dYIJ6Zyd0FQ==;sex=0;reqSerialNo=1091fc75-dd07-4e73-8c32-4dcc995291e9;nameMd5=cfa611d245400bfa8541aca9f8bcac1f;phoneAes=lo+ag/B+IKo9TyCOF6ODRQ==;idMd5=1a263beca5225541ace0f75d6f49577a;digest=6E0AB0CE75E1161C12AF0103EA99976D;timestamp=1758695061606;authorAgreementUrl=https://img.jdallianz.com/h5img/app/ImgView/getImgFile?vkey=ZmNoeC15eC1wcm9kQC9leHBvcnQvZGF0YS9pbWdkYXRhL2ltZ3Jvb3QvQ0wvMjAyNS8wOS8xNC8xOS84NjExLTAtUDA5MDAwMi0yNS1CMDAxNzAwNDIvNUE1MERGQ0NDNDI0NEY3MDhDNDVBNzdCQjkwQkU5OUEucGRmQFMzSkQ=";
+        String request = "birthday=1990/01/01;insureProvince=37;authorContent=投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。;aesVersion=v1;phoneMd5=469c8289146321743d41b272a5776c55;idAes=KBbjxPB9xuL1iAyyI8aq0M9UumVnkE7JYuBmSokOnFo=;nameAes=sxrRSfwzvD80WePlAX2dxA==;sex=1;reqSerialNo=;productName=中意臻享一生（恒护版）终身寿险;nameMd5=cbd44c3de1e3a573b8ad26d7c8cca2af;phoneAes=BNoPPiiKoIZ4ecehV1E9Mg==;productCode=NC72;idMd5=a6fe2f40e4fd6b1ff5bd0b38143a3ec7;digest=0A8B9D5BDB0B351C3ED4201DF43F0A03;modelNumber=L;channelName=KA;insureCity=3700;returnType=null;timestamp=1761880100743;";
 
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-        jsonObject.putOpt("modelNumber", "MM");
-        jsonObject.putOpt("modelNumber", "MM");
-//        String json = "{\"idAes\": \"tI+U7zqXGmFmha8R3QowljBB66dHaW9W2ivOF6NuvWc=\", \"idMd5\": \"3390307a5f38f0ad444cdef3ba1eb66f\", \"digest\": \"FC31B96067124CD28533FCDB3F208A95\", \"nameAes\": \"vnR2qv2dW5uyFe8qiI/61Q==\", \"nameMd5\": \"cd421007e8b516e03dbcd7eb66802bdd\", \"phoneAes\": \"EDRdKz4b6suWIgS+foz7CA==\", \"phoneMd5\": \"1c0274f11e863175c5e724f88c166e98\", \"timestamp\": \"1754903517077\", \"modelNumber\": \"CI\"}";
+//        jsonObject.putOpt("modelNumber", "MM");
+//        jsonObject.putOpt("modelNumber", "MM");
+//        String json = "{\"sex\": \"1\", \"idAes\": \"KBbjxPB9xuL1iAyyI8aq0M9UumVnkE7JYuBmSokOnFo=\", \"idMd5\": \"a6fe2f40e4fd6b1ff5bd0b38143a3ec7\", \"digest\": \"0A8B9D5BDB0B351C3ED4201DF43F0A03\", \"nameAes\": \"sxrRSfwzvD80WePlAX2dxA==\", \"nameMd5\": \"cbd44c3de1e3a573b8ad26d7c8cca2af\", \"birthday\": \"1990/01/01\", \"phoneAes\": \"BNoPPiiKoIZ4ecehV1E9Mg==\", \"phoneMd5\": \"469c8289146321743d41b272a5776c55\", \"timestamp\": \"1761880100743\", \"aesVersion\": \"v1\", \"insureCity\": \"3700\", \"returnType\": \"null\", \"channelName\": \"KA\", \"modelNumber\": \"L\", \"productCode\": \"NC72\", \"productName\": \"中意臻享一生（恒护版）终身寿险\", \"reqSerialNo\": \"\", \"authorContent\": \"投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。\", \"insureProvince\": \"37\"}";
 //        jsonObject = JSONUtil.parseObj(json);
 ////
         jsonObject.remove("digest");

@@ -32,6 +32,7 @@ public enum RuleSourceCodeV2 {
     PAH("pah", "高额意外分数对应表"),
     CI_V8("ci_v8", "重疾V8分数对应"),
     PAM("pah", "综合意外分数对应表"),
+    FOSUN_UHI_ME("fosun_uhi_me", "复星联合医疗分数对应规则"),
     ;
 
     private String code;

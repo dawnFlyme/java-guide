@@ -7,8 +7,8 @@ import java.io.File;
 public class ImageRatio {
     public static void main(String[] args) {
 
-        ImgUtil.scale(new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\image\\1.png"),
-                new File("E:\\ALearn\\java-guide\\src\\main\\java\\com\\image\\2.png"),0.5f);
+        ImgUtil.scale(new File("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/image/lasheng.png"),
+                new File("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/image/lasheng-new.png"),0.5f);
 
 
 

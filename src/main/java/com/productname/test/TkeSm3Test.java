@@ -58,6 +58,10 @@ public class TkeSm3Test {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
+       peopleList.add(People.builder()
+                .name("蜂测壹").idCard("251881199608229058").phone("15201243425")
+                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
+
         Company company = CompanyData.buildCompany("平安科技", "test", "A001001");
 
         String Url = CompanyData.getUrl(company, "test");
@@ -80,6 +84,8 @@ public class TkeSm3Test {
             objects.add(insure1);
             objects.add(insure2);
 
+
+            System.out.println(JacksonUtil.toJsonStr(objects));
 
             jsonObject.putOpt("insuranceInfo", JacksonUtil.toJsonStr(objects));
 
