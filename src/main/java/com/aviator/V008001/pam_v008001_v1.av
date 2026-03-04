@@ -28,8 +28,10 @@ fn getMaxIcdScore(icdScore) {
            }
         }
 
-          ## 解析15年
-          let icdFive = icdArr[count(icdArr) - 1];
+          ## 解析5年
+          let maxYearIndex = count(icdArr) - 1;
+          let index = min(maxYearIndex,4);
+          let icdFive = icdArr[index];
           if(icdFive != nil){
               let icds = string.split(icdFive,"/",-1);
               for x in icds {
@@ -154,8 +156,8 @@ fn calcFrequencyScore(dsDetail){
        let score2 =  50.0 +  (twoYearFrequency - 2) * 6.0;
 
        let oneYearMatchData = filter(hplData, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 * 1)   end);
-       let oneYearFrequency = count(threeYearMatchData);
-       let score3 =  50.0 +  (threeYearFrequency - 1) * 8.0;
+       let oneYearFrequency = count(oneYearMatchData);
+       let score3 =  50.0 +  (oneYearFrequency - 1) * 8.0;
 
        let maxS = max(score1,score2,score3);
        return min(maxS,99.0);
@@ -542,7 +544,7 @@ if(br4 > 50.0 || br5 > 50.0){
      br6 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 60.44 : 0.0;
      if(br6 > 0.0){
          seq.add(behaviorLabelList, '姓名，证件号不匹配');
-      }
+     }
   }
 
 }
@@ -555,6 +557,17 @@ println("br3 = " + br3);
 println("br4 = " + br4);
 println("br5 = " + br5);
 println("br6 = " + br6);
+
+##新增融信二要素
+let rx1 = -1.0;
+if(rongxin_IdCardTwoCheck != nil){
+   rx1 = (rongxin_IdCardTwoCheck.id_check_result == 2) ? 60.44 : 0.0;
+   if(rx1 > 0.0){
+      seq.add(behaviorLabelList, '姓名，证件号不匹配');
+   }
+}
+println("rx1 = " + rx1);
+
 
 let br7 = -1.0;
 let br8 = -1.0;
@@ -637,7 +650,7 @@ let finalFinanceScore = randomScore(tmpMax2);
 ###计算结果3-行为评分（behaviorScore）：
    ##（1）行为各数据源（小数点后开始两位是44的评分），反馈的评分超过标准（含），纳入计算范畴
    ##（2）计算结果3=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
-let scorelist3 = seq.list(br6,br7,br8,br9);
+let scorelist3 = seq.list(br6,br7,br8,br9,rx1);
 println("score3 list = " + scorelist3);
 
 let tmpMax3 =  seq.max(scorelist3);

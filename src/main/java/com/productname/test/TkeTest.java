@@ -59,11 +59,6 @@ public class TkeTest {
                 .name("张十六").idCard("152222199604010627").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("11").sex("1").build());
 
-        //百融财务行为
-        peopleList.add(People.builder()
-                .name("单珊").idCard("321084194506061672").phone("18331960177")
-                .birthday("1953/03/18").insureProvince("37").sex("1").build());
-
 
 
         //乐约
@@ -77,22 +72,34 @@ public class TkeTest {
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
+                .birthday("1954/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("蜂测壹").idCard("230227195303215591").phone("15201243425")
+                .birthday("1952/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
-        Company company = CompanyData.buildCompany("中意人寿", "test", "A001001");
+        peopleList.add(People.builder()
+                .name("郑映红").idCard("350582198210090285").phone("15201243425")
+                .birthday("1952/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        //百融财务行为
+        peopleList.add(People.builder()
+                .name("单珊").idCard("321084194506061672").phone("18331960177")
+                .birthday("1953/03/18").insureProvince("37").sex("1").build());
+
+        Company company = CompanyData.buildCompany("京东安联", "test", "A001001");
+
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "L");
+            jsonObject.putOpt("modelNumber", "ME");
             jsonObject.putOpt("productNumber", "01");
-//            jsonObject.putOpt("needDetail", "1");
+//            jsonObject.putOpt("returnType", "3");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
 
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
-            jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
+//            jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
 
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
             try {

@@ -58,13 +58,9 @@ public class TkeSm3Test {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
 
-       peopleList.add(People.builder()
-                .name("蜂测壹").idCard("251881199608229058").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("37").insureCity("4205").sex("1").build());
+        Company company = CompanyData.buildCompany("平安科技", "prod", "A001001");
 
-        Company company = CompanyData.buildCompany("平安科技", "test", "A001001");
-
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "prod");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
@@ -73,16 +69,14 @@ public class TkeSm3Test {
 
             JSONObject insure1 = new JSONObject();
             insure1.putOpt("insuranceCode","001");
-            insure1.putOpt("productNumber","8");
+            insure1.putOpt("productNumber","1_A19");
 
-            JSONObject insure2 = new JSONObject();
-            insure2.putOpt("insuranceCode","002");
-            insure2.putOpt("productNumber","2");
+
+
 
             List objects = Lists.newArrayList();
 
             objects.add(insure1);
-            objects.add(insure2);
 
 
             System.out.println(JacksonUtil.toJsonStr(objects));

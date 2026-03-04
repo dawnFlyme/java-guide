@@ -42,19 +42,19 @@ public class TkeCHTest {
                 .birthday("1953/03/18").insureProvince("37").sex("1").build());
 
         peopleList.add(People.builder()
-                .name("张晓飞").idCard("423026199503180933").phone("15201243425")
-                .insuredName("蜂测壹").insuredIdCard("120223201309210094").insuredPhone("15201243425")
+                .name("单珊").idCard("321084194506061672").phone("18331960177")
+                .insuredName("蜂测壹").insuredIdCard("350582198210090285").insuredPhone("15201243425")
                 .birthday("1953/03/18").insureProvince("37").sex("1").build());
 
 
 
-        Company company = CompanyData.buildCompany("华泰财险", "prod", "A001001");
+        Company company = CompanyData.buildCompany("京东安联", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "local");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "O_CH");
+            jsonObject.putOpt("modelNumber", "MM_CH");
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
             jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
@@ -63,9 +63,6 @@ public class TkeCHTest {
             jsonObject.putOpt("insuredNameMd5", MD5.create().digestHex(people.getInsuredName()));
             jsonObject.putOpt("insuredPhoneMd5", MD5.create().digestHex(people.getInsuredPhone()));
 
-            jsonObject.putOpt("insuredIdMd5", "e04b37323af908e1c59387e1eb8ed462");
-            jsonObject.putOpt("insuredNameMd5", "605670b93832a81b3868bf1bb510d916");
-            jsonObject.putOpt("insuredPhoneMd5", MD5.create().digestHex(people.getInsuredPhone()));
 
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
             try {

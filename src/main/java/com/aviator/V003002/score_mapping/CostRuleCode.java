@@ -8,6 +8,11 @@ public enum CostRuleCode {
     PAM("pam", "综合意外费用分数对应规则"),
     LIFE_LT("lt", "定寿费用分数对应规则"),
     CI("ci", "重疾费用分数对应规则"),
+    LIFE_LW("lw", "非定寿费用分数对应规则"),
+    CA("ca", "防癌费用分数对应规则"),
+    MEDEX_MZ("mz", "零免赔医疗费用分数对应规则"),
+    MEDEX_V8("medex_v8", "一般医疗v8费用分数对应规则"),
+    PAA("paa", "意外津贴费用分数对应规则"),
     ;
 
     private String code;

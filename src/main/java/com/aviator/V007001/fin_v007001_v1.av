@@ -45,6 +45,15 @@ if (bairong_v2 != nil) {
            let  id_m6_nbank_passorg = bairong_v2.bftl_id_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passorg) : 0;
            let  cell_m6_nbank_passorg = bairong_v2.bftl_cell_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passorg) : 0;
 
+           ###20250417调整 拒保率太高
+           if(id_m6_nbank_passorg >= 3.0){
+              id_m6_nbank_passorg = id_m6_nbank_passorg - 3.0;
+           }
+
+           if(cell_m6_nbank_passorg >= 3.0){
+              cell_m6_nbank_passorg = cell_m6_nbank_passorg - 3.0;
+           }
+
            let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
            let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
 
@@ -101,6 +110,7 @@ println("finalBehaviorScore = " + finalBehaviorScore);
 
 seq.put(scoreMap,'financialScore',finalFinanceScore);
 seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+seq.put(scoreMap,'healthScore',0.0);
 
 
 return scoreMap;

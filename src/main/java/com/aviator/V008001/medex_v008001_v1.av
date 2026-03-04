@@ -1,0 +1,668 @@
+############################################################################
+### 使用汇总医疗数据
+############################################################################
+
+println(" start medex_v008001_v1 ");
+
+## 1~19随机分
+fn randomScore(score){
+    return  score < 1 ? floor(rand()*18 + 1) : score;
+}
+
+##1、ICD评分（不区分住院、门诊）：按ICD进行评分，取最大值
+fn getMaxIcdScore(icdScore) {
+    let icdConverts = seq.set();
+    if(icdScore!=nil){
+      let  icdArr = string.split(icdScore,"\\|",-1);
+      if(icdArr != nil){
+        ## 解析三年的Icd
+        let  icdThree = icdArr[2];
+        if(icdThree != nil){
+           let icds = string.split(icdThree,"/",-1);
+           for x in icds {
+               if(x != nil && string.length(x) != 0){
+                let convertScore = icdConvert('medex_mm_three',x);
+                seq.add(icdConverts,decimal(convertScore));
+               }
+           }
+        }
+
+          ## 解析10年的Icd 由于存在数据源只有五年数据则取icdArr最大长度减1为索引
+          let maxYearIndex = count(icdArr) - 1;
+          let index = min(maxYearIndex,9);
+          let icdFive = icdArr[index];
+          if(icdFive != nil){
+              let icds = string.split(icdFive,"/",-1);
+              for x in icds {
+                 if(x != nil && string.length(x) != 0){
+                 let convertScore = icdConvert('medex_mm_ten',x);
+                 seq.add(icdConverts,decimal(convertScore));
+              }
+           }
+        }
+      }
+    }
+   let max = seq.max(icdConverts) != nil ? seq.max(icdConverts) : -1.0;
+   return max > 0 ? floor(max) : 0.0 ;
+}
+
+
+###2、疾病名称（不区分住院、门诊）：按疾病名称对应分数进行评分，取最大值
+fn getMaxDiseaseScore(diseaseNames) {
+  let diseaseConverts = seq.set();
+  if(diseaseNames != nil && count(diseaseNames) != 0){
+     for x in diseaseNames {
+        if(x != nil && string.length(x) != 0){
+          let convertScore = diseaseConvert('mm',x);
+          seq.add(diseaseConverts,decimal(convertScore));
+        }
+     }
+  }
+  let max = seq.max(diseaseConverts) != nil ? seq.max(diseaseConverts) : -1.0;
+  return max > 0 ? floor(max) : 0.0 ;
+}
+
+
+###3、费用评分-住院（只考虑住院）：
+   ##（1）扣除ICD首位字母是O,P,V的疾病，过去3年内住院费用评分按“Medex-费用*0.9"评分
+   ##（2）扣除ICD首位字母是O,P,V的疾病，过去2年内住院费用评分按“Medex-费用"评分*1，向下取整数
+   ##（3）扣除ICD首位字母是O,P,V的疾病，过去1年内住院费用评分按“Medex-费用"评分*1.1，向下取整数
+   ##  ——上述三项计算结果取最大值
+fn calcHospitalCostScore(dsDetail){
+      if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+       let now = date_to_string(sysdate(),'yyyy-MM-dd');
+
+       ## 筛选出三年内的住院数据
+       let threeYearMatchData = filter(dsDetail, lambda(x) -> x.medicalType == '住院' && diff_date(x.clinicDate,now) <= (365 * 3)   end);
+       let threeYearTotalCost = calcTotalFee(threeYearMatchData);
+
+       ##住院 费用转换
+       let score1 =  feeConvert('mm','hpl',threeYearTotalCost);
+           score1 = floor(score1 * 0.9);
+
+
+       ## 筛选出二年内的住院数据
+       let twoYearMatchData = filter(dsDetail, lambda(x) -> x.medicalType == '住院' && diff_date(x.clinicDate,now) <= (365 * 2)   end);
+       let twoYearTotalCost = calcTotalFee(twoYearMatchData);
+
+       let score2 =  feeConvert('mm','hpl',twoYearTotalCost);
+           score2 = floor(score2 * 1.0);
+
+
+       ## 筛选出一年内的住院数据
+       let oneYearMatchData = filter(dsDetail, lambda(x) -> x.medicalType == '住院' && diff_date(x.clinicDate,now) <= (365 * 1)   end);
+       let oneYearTotalCost = calcTotalFee(oneYearMatchData);
+
+       let score3 =  feeConvert('mm','hpl',oneYearTotalCost);
+           score3 = floor(score3 * 1.1);
+
+       let maxS = max(score1,score2,score3);
+       return min(maxS,99.0);
+     }
+  return 0.0;
+}
+
+
+##3.2、费用评分-门诊（只考虑门诊）按【免健告医疗-门诊】：
+  ##（1）扣除ICD首位字母是O,P,V的疾病，过去1年内门诊费用评分x=按“Medex-费用"评分
+  ##（2）扣除ICD首位字母是O,P,V的疾病，过去180天年内门诊费用评分y=按“Medex-费用"评分
+  ##  ——门诊评分=x+（1/3）*y
+fn calcOutpatientCostScore(dsDetail){
+  if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+       let now = date_to_string(sysdate(),'yyyy-MM-dd');
+       ## 筛选出一年内的门诊数据
+       let oneYearMatchData = filter(dsDetail, lambda(x) -> x.medicalType == '门诊' && diff_date(x.clinicDate,now) <= (365 * 1)   end);
+
+       let oneYearTotalCost = calcTotalFee(oneYearMatchData);
+
+       let score1 =  feeConvert('mm','opa',oneYearTotalCost);
+
+       ## 筛选出180天的门诊数据
+       let oezdMatchData = filter(dsDetail, lambda(x) -> x.medicalType == '门诊' && diff_date(x.clinicDate,now) <= 180   end);
+       let oezdTotalCost = calcTotalFee(oezdMatchData);
+
+       ##免费用转换
+       let score2 =  feeConvert('mm','opa',oezdTotalCost);
+
+       let score3 = score1 + floor(score2 / 3.0);
+       return min(score3,99.0);
+  }
+  return 0.0;
+}
+
+
+##4、频次评分（只考虑住院）：
+  ##（1）扣除ICD首位字母是O,P的疾病，过去3年内频次评分=20+(次数-5）*1
+  ##（2）扣除ICD首位字母是O,P的疾病，过去2年内频次评分=50+(次数-3）*1
+  ##（3）扣除ICD首位字母是O,P的疾病，过去1年内频次评分=50+(次数-2）*3
+  ## ——上述三项计算结果取最大值
+fn calcFrequencyScore(dsDetail){
+  if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+       ##过滤住院数据
+       let hplData = filter(dsDetail, lambda(x) -> x.medicalType == '住院' end);
+       if(is_empty(hplData)){
+            return 0.0;
+       }
+
+       let now = date_to_string(sysdate(),'yyyy-MM-dd');
+
+       let threeYearMatchData = filter(hplData, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 * 3)   end);
+       let threeYearFrequency = count(threeYearMatchData);
+       let score1 =  20.0 +  (threeYearFrequency - 5) * 1.0;
+
+       let twoYearMatchData = filter(hplData, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 * 2)   end);
+       let twoYearFrequency = count(twoYearMatchData);
+       let score2 =  50.0 +  (twoYearFrequency - 3) * 1.0;
+
+       let oneYearMatchData = filter(hplData, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 * 1)   end);
+       let oneYearFrequency = count(oneYearMatchData);
+       let score3 =  50.0 +  (oneYearFrequency - 2) * 3.0;
+
+       let maxS = max(score1,score2,score3);
+       return min(maxS,99.0);
+  }
+  return 0.0;
+}
+
+##5、医院评分（不区分住院、门诊）按【免健告医疗】：
+  ##（1）最近3年内，就诊医院评分=基础医院评分+（次数-2）*3
+  ##（2）最近2年内，就诊医院评分=基础医院评分+（次数-1）*5
+  ##（3）最近1年内，就诊医院评分=基础医院评分+（次数-0）*15
+  ##——如果一个人有多个医院，基础医院评分按医院表取最大评分；次数计算时，只要医院在表中，一次就医算一次。上述三个计算结果取最大值
+fn calcHospitalScore(dsDetail){
+  let hospitalBaseScore = 0.0;
+  if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+       let now = date_to_string(sysdate(),'yyyy-MM-dd');
+
+       let nzdMatchData = filter(dsDetail, lambda(x) -> diff_date(x.clinicDate,now) <= (365 * 3)    end);
+
+       hospitalBaseScore = getHospitalBaseScore(nzdMatchData);
+       println("hospitalBaseScore="+ hospitalBaseScore);
+
+
+       let nzdNum = calcHospitalNum(nzdMatchData);
+
+       let score1 =  hospitalBaseScore +  (nzdNum - 2) * 3.0;
+
+       let szdMatchData = filter(dsDetail, lambda(x) -> diff_date(x.clinicDate,now) <= (365 * 2)    end);
+
+       let szdNum = calcHospitalNum(szdMatchData);
+       let score2 =  hospitalBaseScore +  (szdNum - 1) * 5.0;
+
+       let tzdMatchData = filter(dsDetail, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 * 1)    end);
+
+       let tzdNum = calcHospitalNum(tzdMatchData);
+       let score3 =  hospitalBaseScore +  (tzdNum) * 15.0;
+
+       let maxScore = max(score1,score2,score3);
+
+       return maxScore > 0.0 ? min(maxScore,99.0) : 0.0;
+  }
+  return 0.0;
+}
+
+
+##医院科室评分（不区分住院、门诊）按【免健告医疗】：
+  ##（1）最近3年内，就诊科室评分=基础科室评分+（次数-2）*3
+  ##（2）最近2年内，就诊科室评分=基础科室评分+（次数-1）*5
+  ##（3）最近1年内，就诊科室评分=基础科室评分+（次数-0）*15
+  ##——如果一个人有多个科室，基础科室评分按医院科室表取最大评分；次数计算时，只要科室在表中，一次就医算一次。上述三个计算结果取最大值
+fn calcDepartmentScore(dsDetail){
+  let deptBaseScore = 0.0;
+  if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+       let now = date_to_string(sysdate(),'yyyy-MM-dd');
+
+       let nzdMatchData = filter(dsDetail, lambda(x) -> diff_date(x.clinicDate,now) <= (365 * 3)    end);
+
+       ###计算3年内的科室基础分
+       deptBaseScore = getDepartmentBaseScore(nzdMatchData);
+       println("deptBaseScore="+ deptBaseScore);
+
+       let nzdNum = calcDepartmentNum(nzdMatchData);
+       let score1 =  deptBaseScore +  (nzdNum - 2) * 3.0;
+
+       let szdMatchData = filter(dsDetail, lambda(x) -> diff_date(x.clinicDate,now) <= (365 * 2)    end);
+       let szdNum = calcDepartmentNum(szdMatchData);
+       let score2 =  deptBaseScore +  (szdNum - 1) * 5.0;
+
+       let tzdMatchData = filter(dsDetail, lambda(x) ->  diff_date(x.clinicDate,now) <= (365 *1)    end);
+       let tzdNum = calcDepartmentNum(tzdMatchData);
+       let score3 =  deptBaseScore +  (tzdNum) * 15.0;
+
+       let maxS = max(score1,score2,score3);
+       return maxS > 0.0 ? min(maxS,99.0) : 0.0;
+  }
+  return 0.0;
+}
+
+
+###7、医院个数评分（只考虑住院）：
+   ##（1）过去1年内，涉及住院的不同医院个数评分=50+（个数-2）*5
+   ##——如果同一家医院多次就医，算作是1个医院
+fn calcHospitalNumScore(dsDetail){
+  if(dsDetail != nil && type(dsDetail) != 'function' && !is_empty(dsDetail)){
+      let now = date_to_string(sysdate(),'yyyy-MM-dd');
+
+      let oneYearMatchData = filter(dsDetail, lambda(x) ->  x.medicalType == '住院' && diff_date(x.clinicDate,now) <= 365   end);
+
+      ##住院数据为空直接返回
+      if(is_empty(oneYearMatchData)){
+          return 0.0;
+      }
+
+      let hosConverts = seq.set();
+      if(oneYearMatchData != nil && type(oneYearMatchData) != 'function'){
+          for x in oneYearMatchData {
+            if(x!= nil && x.hospitalName!= nil && x.hospitalName!= ''){
+               seq.add(hosConverts,x.hospitalName);
+            }
+         }
+      }
+
+      let num = count(hosConverts);
+      let score =  50.0 +  (num - 2) * 5.0;
+
+      return score > 0.0 ? min(score,99.0) : 0.0;
+  }
+  return 0.0;
+}
+
+
+###计算科室名称基础评分
+fn getDepartmentBaseScore(matchData) {
+ let deptConverts = seq.set();
+ let depts = seq.set();
+ if(matchData != nil && type(matchData) != 'function' && !is_empty(matchData)){
+      for x in matchData {
+        if(x!= nil && x.department!= nil && string.length(x.department) != 0){
+           seq.add(depts,x.department);
+        }
+     }
+     if(!is_empty(depts)){
+         for x in depts {
+           let convertScore = deptConvert('mm',x);
+           seq.add(deptConverts,decimal(convertScore));
+        }
+     }
+  }
+  let max = seq.max(deptConverts) != nil ? seq.max(deptConverts) : -1.0;
+  return max > 0 ? max : 0.0 ;
+}
+
+###计算医院名称基础评分
+fn getHospitalBaseScore(matchData) {
+ let hospitalConverts = seq.set();
+ let hos = seq.set();
+ if(matchData != nil && type(matchData) != 'function' && !is_empty(matchData)){
+      for x in matchData {
+        if(x!= nil && x.hospitalName!= nil && string.length(x.hospitalName) != 0){
+           seq.add(hos,x.hospitalName);
+        }
+      }
+      if(!is_empty(hos)){
+          for x in hos {
+            let convertScore = hospitalConvertV2('mm',x);
+            seq.add(hospitalConverts,decimal(convertScore));
+         }
+      }
+  }
+  let max = seq.max(hospitalConverts) != nil ? seq.max(hospitalConverts) : -1.0;
+  return max > 0 ? floor(max) : 0.0 ;
+}
+
+
+###计算科室命中次数
+fn calcDepartmentNum(matchData){
+  let num = 0 ;
+  if(matchData != nil && type(matchData) != 'function' && !is_empty(matchData)){
+      for x in matchData {
+        if(x!= nil && x.department!= nil && x.department!= ''){
+          let convertScore = deptConvert('mm',x.department);
+          if(decimal(convertScore) > 0.0){
+            num = num + 1;
+          }
+        }
+     }
+     return num;
+  }
+  return num;
+}
+
+###计算医院命中次数
+fn calcHospitalNum(matchData){
+  let num = 0 ;
+  if(matchData != nil && type(matchData) != 'function' && !is_empty(matchData)){
+      for x in matchData {
+        if(x!= nil && x.hospitalName!= nil && x.hospitalName!= ''){
+          let convertScore = hospitalConvertV2('mm',x.hospitalName);
+          if(decimal(convertScore) > 0.0){
+            num = num + 1;
+          }
+        }
+     }
+     return num;
+  }
+  return num;
+}
+
+
+###计算费用累加
+fn calcTotalFee(matchData){
+  let totalFee = 0.0;
+  if(matchData != nil && type(matchData) != 'function' && !is_empty(matchData)){
+      for x in matchData {
+        if(x!= nil && x.cost!= nil && x.cost!= '' && x.cost!= 'null'){
+           totalFee = totalFee + decimal(x.cost);
+        }
+     }
+     return totalFee;
+  }
+  return totalFee;
+}
+
+###扣除ICD首位字母是O,P,V的疾病
+fn icdNotInclude(icdCode){
+ if(icdCode != nil && type(icdCode) != 'function'){
+    let icds = string.split(icdCode,"/",-1);
+    for x in icds {
+      if(x != nil && string.length(x) != 0){
+          if(string.startsWith(x, 'O') || string.startsWith(x, 'P')  || string.startsWith(x, 'V')){
+             return false;
+          }
+      }
+    }
+ }
+ return true;
+}
+
+###扣除ICD首位字母是O,P的疾病
+fn icdNotIncludeOP(icdCode){
+ if(icdCode != nil && type(icdCode) != 'function'){
+    let icds = string.split(icdCode,"/",-1);
+    for x in icds {
+      if(x != nil && string.length(x) != 0){
+          if(string.startsWith(x, 'O') || string.startsWith(x, 'P')){
+             return false;
+          }
+      }
+    }
+ }
+ return true;
+}
+
+##计算风险等级
+fn calcRiskLevel(score) {
+       ## /**
+       ####  * 0-0-20分
+       ##  * 1-20-30分
+       ##  * 2-30-50分
+       ##  * 3-50-60分
+       ## * 4-60-80分
+       ##  * 5-80-100分
+       ##  */
+        if (score >= 20.0 && score < 30.0) {
+            return "1";
+        } elsif (score >= 30.0 && score < 50.0) {
+            return "2";
+        } elsif (score >= 50.0 && score < 60.0) {
+            return "3";
+        } elsif (score >= 60.0 && score < 80.0) {
+            return "4";
+        } elsif (score >= 80.0) {
+            return "5";
+        }
+        return "0";
+}
+
+###调整汇总分数  x=0.9996，y=0.8896，z=0.8996
+let icdCodeScore = -1.0;
+let icdNameScore = -1.0;
+let costScore = -1.0;
+let freScore = -1.0;
+let hospitalScore = -1.0;
+let deptScore = -1.0;
+let hplNumScore = -1.0;
+let extraScore = -1.0;
+###医疗评分计算
+if (medicalSummary != nil) {
+   println("开始计算");
+
+   ###住院icd计算
+   let hplIcdScore = getMaxIcdScore(medicalSummary.hospitalIcdScore);
+   println("hplIcdScore="+ hplIcdScore);
+
+   ###门诊icd计算
+   let opIcdScore = getMaxIcdScore(medicalSummary.outpatientIcdScore);
+   println("opIcdScore="+ opIcdScore);
+
+   icdCodeScore = max(hplIcdScore,opIcdScore) + 0.99M;
+
+   icdNameScore = getMaxDiseaseScore(medicalSummary.diagnosticNames) + 0.99M;
+
+   println("icdNameScore="+ icdNameScore);
+
+
+  ###处理疾病明细
+  if(medicalSummary.DsDetail != nil && !is_empty(medicalSummary.DsDetail)){
+
+     ##随机数
+     extraScore =  floor(rand()*10 + 20)  +  0.99M;
+
+     ##过滤掉 O P V 开头的 icd编码
+     let excludeOPVData = filter(medicalSummary.DsDetail, lambda(x) -> icdNotInclude(x.diagnosticCode)  end);
+
+     let hplCostScore = calcHospitalCostScore(excludeOPVData);
+     println("hplCostScore="+ hplCostScore);
+
+     let opCostScore  = calcOutpatientCostScore(excludeOPVData);
+
+     println("opCostScore="+ opCostScore);
+
+     costScore = max(hplCostScore,opCostScore) + 0.88M;
+
+     ##过滤掉 O P 开头的 icd编码
+     let excludeOPData = filter(medicalSummary.DsDetail, lambda(x) -> icdNotIncludeOP(x.diagnosticCode)  end);
+     freScore = calcFrequencyScore(excludeOPData) + 0.89M;
+
+     println("freScore="+ freScore);
+
+     hospitalScore = calcHospitalScore(medicalSummary.DsDetail) + 0.87M;
+     println("hospitalScore="+ hospitalScore);
+
+     deptScore = calcDepartmentScore(medicalSummary.DsDetail) + 0.86M;
+     println("deptScore="+ deptScore);
+
+     hplNumScore = calcHospitalNumScore(medicalSummary.DsDetail) + 0.87M;
+     println("hplNumScore="+ hplNumScore);
+  }
+}
+println("icdCodeScore = " + icdCodeScore);
+println("icdNameScore = " + icdNameScore);
+println("costScore = " + costScore);
+println("freScore = " + freScore);
+println("hospitalScore = " + hospitalScore);
+println("deptScore = " + deptScore);
+println("hplNumScore = " + hplNumScore);
+println("extraScore = " + extraScore);
+
+
+###调整百融-财务评分
+let br1 = -1.0;
+let br0 = -1.0;
+let br2 = -1.0;
+let br3 = -1.0;
+let br4 = -1.0;
+let br5 = -1.0;
+let br6 = -1.0;
+
+if (bairong_v2 != nil) {
+    ##bfscoreintegrated：当 bftl_id_m6_nbank_passnum 或者 bftl_cell_m6_nbank_passnum >=3时，且96.9和97.9时，取bfscoreintegrated的值，其他情况取值为0，再加0.66；
+    ##min(bftl_id_m6_nbank_passnum*2,65)，向下取整，再加0.66
+    ##min(bftl_id_m6_nbank_passorg*3,65)，向下取整，再加0.66
+    ##min(bftl_cell_m6_nbank_passnum*2,65)，向下取整，再加0.66
+    ##min(bftl_cell_m6_nbank_passorg*3,65)，向下取整，再加0.66
+    if(bairong_v2.bfscoreintegrated != nil){
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+           let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+           let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+           if(id_nbank_passnum >= 1.0 || cell_nbank_passnum >= 1.0){
+             if(brScore == 96.9){
+               br0 = 80.0 + 0.66M;
+             }
+
+             if(brScore == 97.9){
+               br1 = 70.0 + 0.66M;
+             }
+
+             if(brScore == 95.0){
+                 br6 = 60.0 + 0.44M;
+             }
+           }
+    }
+
+    if(bairong_v2.bftl_id_m6_nbank_passnum != nil){
+          br2 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passnum) * 2) + 0.66M;
+    }
+
+    if(bairong_v2.bftl_id_m6_nbank_passorg != nil){
+          br3 = floor(decimal(bairong_v2.bftl_id_m6_nbank_passorg) * 6) + 0.66M;
+    }
+
+    if(bairong_v2.bftl_cell_m6_nbank_passnum != nil){
+           br4 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passnum)*2) + 0.66M;
+    }
+
+    if(bairong_v2.bftl_cell_m6_nbank_passorg != nil){
+           br5 = floor(decimal(bairong_v2.bftl_cell_m6_nbank_passorg)*6) + 0.66M;
+    }
+
+    if br2 > 80.0 {
+       br2 = 80.0 + 0.66M;
+    }
+    if br3 > 80.0 {
+       br3 = 80.0 + 0.66M;
+    }
+    if br4 > 80.0 {
+       br4 = 80.0 + 0.66M;
+    }
+    if br5 > 80.0 {
+       br5 = 80.0 + 0.66M;
+    }
+
+    ## 身份证而要素验证
+    if(bairong_v2.id_check_result != nil){
+          br7 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 70.44 : 0.0;
+    }
+}
+println("br0 = " + br0);
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+println("br4 = " + br4);
+println("br5 = " + br5);
+
+let br7 = -1.0;
+let br8 = -1.0;
+###2、职业风险等级：
+##1）OccupationalRiskGradation_occupationalriskgrade=E时，评分=60；D时，评分=45；其他=35
+##2）OccupationalRiskGradation_industryriskgrade=7或8时，评分=65；其他=35
+if(bairong_v2_insurance != nil && bairong_v2_insurance.OccupationalRiskGradation != nil){
+  ###{"occupationalriskgrade":"E","bus_type":"5011","industryriskgrade":"5","ind_cate2":"50","ind_cate1":"E"}
+  let industryriskgrade = bairong_v2_insurance.OccupationalRiskGradation.industryriskgrade;
+  if(industryriskgrade != nil && industryriskgrade != ''){
+      let industryriskgradeVal = decimal(industryriskgrade);
+      ##1-6对应分数分别是：35、40、45、49、65、75，再加0.44
+      if(industryriskgradeVal == 7.0 || industryriskgradeVal == 8.0){
+          br7 = 65.0 + 0.44M;
+      }else{
+          br7 = 35.0 + 0.44M;
+      }
+  }
+
+  let occupationalriskgrade = bairong_v2_insurance.OccupationalRiskGradation.occupationalriskgrade;
+  if(occupationalriskgrade != nil && occupationalriskgrade != ''){
+      if(occupationalriskgrade == 'E'){
+          br8 = 60.0 + 0.44M;
+      }elsif(occupationalriskgrade == 'D'){
+          br8 = 45.0 + 0.44M;
+      }else{
+          br8 = 35.0 + 0.44M;
+      }
+  }
+}
+
+println("br7 = " + br7);
+println("br8 = " + br8);
+
+let br9 = -1.0;
+###获取团伙欺诈
+###等级3、涉赌涉诈：
+##1）评分=frg_list_level*5
+if(bairong_v2_portrait != nil && bairong_v2_portrait.FraudRelation_g != nil){
+    let frg_list_level = bairong_v2_portrait.FraudRelation_g.list_level;
+    if(frg_list_level != nil && frg_list_level != ''){
+       let frg_list_levelVal = decimal(frg_list_level);
+       br9 = frg_list_levelVal * 5.0 + 0.44M;
+    }
+}
+
+println("br9 = " + br9);
+
+
+##计算结果1-医疗评分：
+  ##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
+  ##（2）计算结果1=纳入计算范畴的医疗各数据源的调整后的评分取最大值；如果没有任何数据符合计算范畴，取5
+let medexScoreList = seq.list(icdCodeScore,icdNameScore,costScore,freScore,hospitalScore,deptScore,hplNumScore,extraScore);
+
+println("medexScoreList = " + medexScoreList);
+
+let tmpMax1 =  seq.max(medexScoreList);
+let finalMedexScore = randomScore(tmpMax1);
+
+
+###计算结果2-财务行为评分finalFinanceScore 小数点后开始两位是66的评分：
+   ##（1）财务行为各数据源反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果2=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
+let scorelist2 = seq.list(br0,br1,br2,br3,br4,br5);
+println("score2 list = " + scorelist2);
+
+let tmpMax2 =  seq.max(scorelist2);
+
+let finalFinanceScore = randomScore(tmpMax2);
+
+
+###计算结果3-行为评分（behaviorScore）：
+   ##（1）行为各数据源（小数点后开始两位是44的评分），反馈的评分超过标准（含），纳入计算范畴
+   ##（2）计算结果3=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
+let scorelist3 = seq.list(br6,br7,br8,br9);
+println("score3 list = " + scorelist3);
+
+let tmpMax3 =  seq.max(scorelist3);
+
+let finalBehaviorScore = randomScore(tmpMax3);
+
+
+##计算结果3即为最终结果。但如果各数据源因任何原因无法反馈评分或计算结果3小于5，则按在5-28之间随机取分
+
+let scoreMap = seq.map();
+
+let riskScore = max(finalMedexScore,finalFinanceScore,finalBehaviorScore);
+
+println("finalMedexScore = " + finalMedexScore);
+println("finalFinanceScore = " + finalFinanceScore);
+println("finalBehaviorScore = " + finalBehaviorScore);
+println("finalriskScore = " + riskScore);
+
+seq.put(scoreMap,'healthScore',finalMedexScore);
+seq.put(scoreMap,'financialScore',finalFinanceScore);
+seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+seq.put(scoreMap,'riskScore',riskScore);
+
+
+let riskLevel = calcRiskLevel(riskScore);
+println('riskLevel='+riskLevel);
+
+seq.put(scoreMap,'riskLevel',riskLevel);
+
+return scoreMap;

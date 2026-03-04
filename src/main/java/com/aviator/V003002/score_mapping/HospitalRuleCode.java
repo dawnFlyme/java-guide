@@ -8,6 +8,11 @@ public enum HospitalRuleCode {
     PAM("pam", "综合意外医院名称分数对应规则"),
     LIFE_LT("lt", "定寿医院名称分数对应规则"),
     CI("ci", "重疾医院名称分数对应规则"),
+    CA("ca", "防癌医院名称分数对应规则"),
+    LIFE_LW("lw", "非定寿医院名称分数对应规则"),
+    MEDEX_MZ("mz", "零免赔医疗医院名称分数对应规则"),
+    MEDEX_V8("medex_v8", "一般医疗v8医院名称分数对应规则"),
+    PAA("paa", "意外津贴医院名称分数对应规则"),
     ;
 
     private String code;

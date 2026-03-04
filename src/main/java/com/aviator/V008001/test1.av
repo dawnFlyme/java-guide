@@ -1,0 +1,17 @@
+###零图v2规则1：云南省、吉林省、四川省、天津市、山东省、江西省、海南省、甘肃省、福建省，其他地区年龄3，5，7，9
+let provinceList = seq.list(53,22,51,12,37,36,46,62,35);
+if (insureProvince != nil) {
+     let isInclude = include(provinceList, insureProvince);
+     if (isInclude) {
+         return true;
+     }
+}
+
+###不包含北京市、湖南省、西藏自治区
+let unProvinceList = seq.list(11,43,54);
+let ageList = seq.list(3,5,9);
+if (age != nil && insureProvince != nil) {
+    let ageDigit = age % 10;
+     return include(ageList, ageDigit) && !include(unProvinceList, insureProvince);
+}
+return false;

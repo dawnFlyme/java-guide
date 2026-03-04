@@ -17,7 +17,7 @@ public class YIFangjsHospital {
 
         final File file = FileUtil.file("/Users/xiaofei.zhang/Desktop/翼方健数医院.xlsx");
 
-        final List<ExcelBean> excelBeans = ExcelUtil.getReader(file,2).readAll(ExcelBean.class);
+        final List<ExcelBean> excelBeans = ExcelUtil.getReader(file,4).readAll(ExcelBean.class);
 
         System.out.println(excelBeans.size());
 

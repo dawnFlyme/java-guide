@@ -4,10 +4,15 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import org.apache.commons.codec.digest.DigestUtils;
+import org.springframework.util.StringUtils;
 
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class TKETest2 {
     public static void main(String[] args) {
@@ -36,7 +41,7 @@ public class TKETest2 {
 
 
 
-        String Url = CompanyData.getUrl(company, "test");
+        String Url = CompanyData.getUrl(company, "real_test");
 
 
 
@@ -52,16 +57,11 @@ public class TKETest2 {
 
 //        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
 
-        String request = "birthday=1990/01/01;insureProvince=37;authorContent=投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。;aesVersion=v1;phoneMd5=469c8289146321743d41b272a5776c55;idAes=KBbjxPB9xuL1iAyyI8aq0M9UumVnkE7JYuBmSokOnFo=;nameAes=sxrRSfwzvD80WePlAX2dxA==;sex=1;reqSerialNo=;productName=中意臻享一生（恒护版）终身寿险;nameMd5=cbd44c3de1e3a573b8ad26d7c8cca2af;phoneAes=BNoPPiiKoIZ4ecehV1E9Mg==;productCode=NC72;idMd5=a6fe2f40e4fd6b1ff5bd0b38143a3ec7;digest=0A8B9D5BDB0B351C3ED4201DF43F0A03;modelNumber=L;channelName=KA;insureCity=3700;returnType=null;timestamp=1761880100743;";
+        String request = "birthday=2000/01/01;insureProvince=11;authorContent=本人因向中意人寿申请理赔业务，特向中意人寿授权如下:个人信息本人同意并授权中意人寿在本人理赔业务申请阶段及业务存续期间，基于本人理赔业务审查审核与后续管理的目的,向本人或中意人寿必要的合作伙伴及第三方机构收集有关本人的非敏感个人信息。中意人寿有权出于办理理赔业务的需要，就收集到的本人的非敏感个人信息开展处理活动。非敏感个人信息包括但不限于：本人的姓名、性别、国籍、职业、联系地址、联系方式、工作单位、有效身份证件（类型、号码和有效期 限）等信息。处理活动包括：存储、使用、加工、传输、提供、删除等行为。敏感个人信息本人同意并授权中意人寿在本人理赔业务申请阶段及业务存续期间，基于本人理赔业务审查审核与后续管理的目的,向本人或中意人寿必要的合 作伙伴及第三方机构收集有关本人的敏感个人信息。中意人寿有权出于办理理赔业务的需要，就收集到的本人的敏感个人信息开展处理活动。敏感个人信息包括但不限于：本人的生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等，以及不满十四周岁未成年人的个人 信息。处理活动包括：存储、使用、加工、传输、提供、删除等行为。;aesVersion=v1;phoneMd5=7609af77436539e819cf20056e6729a7;idAes=GhpgHnosuaAboGe7F9KIBb6HeNOiis8EfPUgLEXTNYY=;nameAes=aFA2/tS8Ei/pz/+DHpGBQw==;sex=1;channel=6;reqSerialNo=;productName=中意守护挚爱2.0定期寿险（互联网专属）;nameMd5=8d9f0be2bc28644dd6385ea7d4f2b572;phoneAes=NIepsP8RBrzdbs5aDaMqQg==;productCode=Z047;idMd5=f5d0f7b5b339e9413c7a6b75e522ba63;digest=102606BD228598284CFD4B2E345D0AD8;modelNumber=L;channelName=专业保险中介;insureCity=1100;returnType=1;timestamp=1768789987655;";
 
         JSONObject jsonObject = dealLogAccessDetail(request);
 
 
-//        jsonObject.putOpt("modelNumber", "MM");
-//        jsonObject.putOpt("modelNumber", "MM");
-//        String json = "{\"sex\": \"1\", \"idAes\": \"KBbjxPB9xuL1iAyyI8aq0M9UumVnkE7JYuBmSokOnFo=\", \"idMd5\": \"a6fe2f40e4fd6b1ff5bd0b38143a3ec7\", \"digest\": \"0A8B9D5BDB0B351C3ED4201DF43F0A03\", \"nameAes\": \"sxrRSfwzvD80WePlAX2dxA==\", \"nameMd5\": \"cbd44c3de1e3a573b8ad26d7c8cca2af\", \"birthday\": \"1990/01/01\", \"phoneAes\": \"BNoPPiiKoIZ4ecehV1E9Mg==\", \"phoneMd5\": \"469c8289146321743d41b272a5776c55\", \"timestamp\": \"1761880100743\", \"aesVersion\": \"v1\", \"insureCity\": \"3700\", \"returnType\": \"null\", \"channelName\": \"KA\", \"modelNumber\": \"L\", \"productCode\": \"NC72\", \"productName\": \"中意臻享一生（恒护版）终身寿险\", \"reqSerialNo\": \"\", \"authorContent\": \"投保人及所有被保险人声明与授权：本人授权贵公司基于为本人提供服务的需要及其他合法理由，处理上述已获得的本人个人信息，包括但不限于向保险、再保险、贵公司关联方和合作方提供本人个人信息用于数据处理及分析等事宜。为确保信息安全，贵公司及其合作机构应采取有效措施并承担保密义务。\", \"insureProvince\": \"37\"}";
-//        jsonObject = JSONUtil.parseObj(json);
-////
         jsonObject.remove("digest");
 
 
@@ -81,6 +81,8 @@ public class TKETest2 {
 
         System.out.println(stringBuilder.toString());
         String signByMd5 = DigestUtils.md5Hex(stringBuilder.toString()).toUpperCase();
+
+        getDigest(jsonObject,company);
 
         jsonObject.putOpt("digest", signByMd5);
 
@@ -124,5 +126,31 @@ public class TKETest2 {
 //        System.out.println(params);
     }
 
+
+    public static String getDigest(JSONObject reqJson,Company company) throws UnsupportedEncodingException {
+        if (reqJson != null) {
+            List<String> sortKey = new ArrayList<String>();
+            sortKey.addAll(reqJson.keySet());
+            Collections.sort(sortKey);
+            String sortValue = "";
+            for (int i = 0; i < sortKey.size(); i++) {
+                if (!StringUtils.hasLength(reqJson.getStr(sortKey.get(i)))) continue;
+
+                if (!"authFileBase64".equalsIgnoreCase(sortKey.get(i)) && !"timestamp".equalsIgnoreCase(sortKey.get(i))) {
+                    if (!StringUtils.hasLength(sortValue)) {
+                        sortValue = reqJson.getStr(sortKey.get(i));
+                    } else {
+                        sortValue += "_" + reqJson.getStr(sortKey.get(i));
+                    }
+                }
+            }
+            sortValue += "_" + reqJson.get("timestamp") + "_" + company.getAppKey();
+            System.out.println(sortValue);
+            String signByMd5 = DigestUtils.md5Hex((sortValue).getBytes(StandardCharsets.UTF_8)).toUpperCase();
+            System.out.println(signByMd5);
+            return signByMd5;
+        }
+        return "";
+    }
 
 }

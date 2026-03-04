@@ -59,12 +59,12 @@ public class HospitalConvertV2Utils {
         }
 
         //未匹配到将 将row中的key拆开为单个字符串 再进行contains匹配
-        for (String dKey : hospitalKey) {
-            List<String> singleCharList = dKey.chars().mapToObj(c -> String.valueOf((char) c)).collect(Collectors.toList());
-            if (singleCharList.stream().allMatch(hospitalName::contains)) {
-                return row.get(dKey);
-            }
-        }
+//        for (String dKey : hospitalKey) {
+//            List<String> singleCharList = dKey.chars().mapToObj(c -> String.valueOf((char) c)).collect(Collectors.toList());
+//            if (singleCharList.stream().allMatch(hospitalName::contains)) {
+//                return row.get(dKey);
+//            }
+//        }
         return defaultScore;
     }
 

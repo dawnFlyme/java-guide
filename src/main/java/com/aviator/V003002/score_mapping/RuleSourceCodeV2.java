@@ -31,8 +31,14 @@ public enum RuleSourceCodeV2 {
     LIFE_LT("life_lt", "定寿分数对应表"),
     PAH("pah", "高额意外分数对应表"),
     CI_V8("ci_v8", "重疾V8分数对应"),
-    PAM("pah", "综合意外分数对应表"),
+    PAM("pam", "综合意外分数对应表"),
     FOSUN_UHI_ME("fosun_uhi_me", "复星联合医疗分数对应规则"),
+    CANCER_V8("ca_v8", "防癌v8版本分数规则"),
+    LIFE_LW("life_lw", "非定寿分数对应表"),
+    PAA("paa", "意外津贴分数对应表"),
+    MEDEX_MZ("medex_mz", "零免赔医疗分数对应表"),
+    DJBX_LIFE("djbx_life", "大家保险寿险分数对应规则"),
+    MEDEX_V8("medex_v8", "一般医疗V8分数对应表"),
     ;
 
     private String code;

@@ -1,6 +1,12 @@
 {
   "test": [
     {
+      "name_cn_all": "慧择保险",
+      "name_en_simple": "慧择保险",
+      "name": "风控部门",
+      "app_id": "IAM85YCYgiakc1sq",
+      "app_secret_key": "eNXtnrpqUVO89tpC8adzfAIo4LdRsnNR"
+    },    {
       "name_cn_all": "泰乐保险",
       "name_en_simple": "泰乐保险",
       "name": "风控部门",
@@ -421,6 +427,13 @@
     }
   ],
   "prod": [
+    {
+      "name_cn_all": "大家人寿",
+      "name_en_simple": "大家",
+      "name": "风控部门",
+      "app_id": "IA8aTwIJrPjtYpCa",
+      "app_secret_key": "ffWWQ20Yv6LVJrNL5xcUEYLZ8vy3F0oR"
+    },
     {
       "name_cn_all": "融盛财险",
       "name_en_simple": "融盛财险",

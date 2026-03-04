@@ -15,7 +15,7 @@ public class V006001_Test {
     public static void main(String[] args) {
 
 
-        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V006001/medex_v006001_v2.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V006001/重疾v6.1.2十年icdCIV006001_v6.av";
 
 
         AviatorInit.Init();
@@ -26,17 +26,15 @@ public class V006001_Test {
 
         Map<String, Map<String, Object>> insuredMap = new HashMap<>();
 
-        String syr = "{\"hospitalIcd\":\"||||K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17|K63/A17\",\"hospitalIcdScore\":\"||||45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013|45.009/49.013\",\"hospitalCostScore\":\"0.0/0.0/0.0/0.0/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68/11811.68\",\"hospitalHospitalScore\":\"南通大学附属医院\",\"hospitalFrequencyScore\":\"0/0/0/0/2/2/2/2/2/2/2/2/2/2/2\",\"outpatientIcd\":\"||||||||||||||\",\"outpatientIcdScore\":\"||||||||||||||\",\"outpatientCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0/0/0/0/0/0\",\"diagnosticCodes\":[\"K63\",\"A17\"],\"diagnosticNames\":[\"肠的其他疾病\",\"神经系统的结核\"],\"hospitals\":[\"南通大学附属医院\"],\"departments\":[]}";
+
+        String syr = "{\"tkeParam\":{\"insurePolicy\":1000000},\"yifangjs\":{\"DsDetail\":[{\"cost\":2000,\"dischDate\":\"2023-05-12\",\"clinicDate\":\"2023-05-10\",\"medicalType\":\"住院\",\"hospitalName\":\"贵州茅台医院\",\"diagnosticCode\":\"P59.9\",\"diagnosticName\":\"未特指的新生儿黄疸\",\"diagnosticScore\":\"39.039\"}],\"hospitals\":[\"贵州茅台医院\"],\"departments\":[],\"hospitalIcd\":\"||P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9\",\"outpatientIcd\":\"||||||||||||||\",\"diagnosticCodes\":[\"P59.9\"],\"diagnosticNames\":[\"未特指的新生儿黄疸\"],\"hospitalIcdScore\":\"||39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039\",\"hospitalCostScore\":\"0.0/0.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0\",\"outpatientIcdScore\":\"||||||||||||||\",\"outpatientCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"hospitalHospitalScore\":\"贵州茅台医院\",\"hospitalFrequencyScore\":\"0/0/1/1/1/1/1/1/1/1/1/1/1/1/1\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0/0/0/0/0/0\"},\"medicalSummary\":{\"DsDetail\":[{\"cost\":2000,\"dischDate\":\"2023-05-12\",\"clinicDate\":\"2023-05-10\",\"medicalType\":\"住院\",\"hospitalName\":\"贵州茅台医院\",\"diagnosticCode\":\"P59.9\",\"diagnosticName\":\"未特指的新生儿黄疸\",\"diagnosticScore\":\"39.039\"}],\"hospitals\":[\"贵州茅台医院\"],\"departments\":[],\"hospitalIcd\":\"||P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9|P59.9\",\"outpatientIcd\":\"||||||||||||||\",\"diagnosticCodes\":[\"P59.9\"],\"diagnosticNames\":[\"未特指的新生儿黄疸\"],\"hospitalIcdScore\":\"||39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039|39.039\",\"hospitalCostScore\":\"0.0/0.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0/2000.0\",\"outpatientIcdScore\":\"||||||||||||||\",\"outpatientCostScore\":\"0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0/0.0\",\"hospitalHospitalScore\":\"贵州茅台医院\",\"hospitalFrequencyScore\":\"0/0/1/1/1/1/1/1/1/1/1/1/1/1/1\",\"outpatientHospitalScore\":\"\",\"outpatientFrequencyScore\":\"0/0/0/0/0/0/0/0/0/0/0/0/0/0/0\"}}";
+
+        System.out.println(syr);
+
+        Map<String, Map<String, Object>> dsParam  = JacksonUtil.parseObject(syr,Map.class);
 
 
-
-        Map<String,   Object>  dsParam  = JacksonUtil.parseObject(syr,Map.class);
-
-        insuredMap.put(DataSourceCode.SHGSISHUO.getCode(), dsParam);
-        System.out.println(JacksonUtil.toJsonStrWithFormat(dsParam));
-
-
-        Object execute1 = compile1.execute(toEnvMap(insuredMap));
+        Object execute1 = compile1.execute(toEnvMap(dsParam));
 
 
         System.out.println(execute1);

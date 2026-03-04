@@ -8,6 +8,12 @@ public enum DepartmentRuleCode {
     PAM("pam", "综合意外科室分数对应规则"),
     LIFE_LT("lt", "定寿科室分数对应规则"),
     CI("ci", "重疾科室分数对应规则"),
+    CA("ca", "防癌科室分数对应规则"),
+    LIFE_LW("lw", "非定寿科室分数对应规则"),
+    MEDEX_MZ("mz", "零免赔科室分数对应规则"),
+    MEDEX_V8("medex_v8", "一般医疗v8科室名称分数对应规则"),
+    PAA("paa", "意外津贴科室分数对应规则"),
+    DJBX_LIFE_LT("djbx_lt", "大家定寿科室分数对应规则"),
     ;
 
     private String code;

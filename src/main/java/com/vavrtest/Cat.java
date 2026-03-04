@@ -11,7 +11,7 @@ class Cat extends Animal {
 
         System.out.println(idcardInfo.getProvince());
         System.out.println(idcardInfo.getGender());
-        System.out.println(idcardInfo.getBirthDate());
+        System.out.println(IdcardUtil.getBirthDate("413026199503180933").toDateStr());
     }
     // 子类 Cat 的代码
 }

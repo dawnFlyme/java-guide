@@ -9,8 +9,11 @@ public enum DiseaseRuleCode {
     PAH("pah", "高额意外疾病名称分数对应规则"),
     PAM("pam", "综合意外疾病名称分数对应规则"),
     FOSUN_UHI_ME("fosun_uhi_me", "复星联合免健告医疗"),
-
-
+    LIFE_LW("lw", "非定寿疾病名称分数对应规则"),
+    CA("ca", "防癌疾病名称分数对应规则"),
+    MEDEX_MZ("mz", "零免赔医疗疾病名称分数对应规则"),
+    MEDEX_V8("medex_v8", "一般医疗v8疾病名称分数对应规则"),
+    PAA("paa", "意外津贴疾病名称分数对应规则"),
     ;
 
     private String code;

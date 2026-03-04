@@ -1,5 +1,6 @@
 package com.pdf;
 
+import cn.hutool.core.io.FileUtil;
 import org.apache.commons.io.IOUtils;
 
 import java.io.File;
@@ -13,9 +14,11 @@ import java.util.concurrent.ExecutionException;
 public class PdfToBase64 {
 
     public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-        byte[] bytes = readFileToByteArray(new File("test.pdf"));
+        byte[] bytes = readFileToByteArray(new File("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/pdf/测试病历1.pdf"));
         String pdfBase64 = new String(Base64.getEncoder().encode(bytes), StandardCharsets.UTF_8);
         System.out.println(pdfBase64);
+
+        FileUtil.writeUtf8String(pdfBase64, "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/pdf/pdfBase64.txt");
     }
 
     public static byte[] readFileToByteArray(File file) throws IOException {

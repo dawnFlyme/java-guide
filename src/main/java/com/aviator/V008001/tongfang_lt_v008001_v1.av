@@ -173,8 +173,8 @@ fn calcFrequencyScore(dsDetail){
        let score2 =  50.0 +  (twoYearFrequency - 5) * 5.0;
 
        let oneYearMatchData = filter(hplData, lambda(x) -> diff_date(x.clinicDate,now) <= (365 * 1)   end);
-       let oneYearFrequency = count(threeYearMatchData);
-       let score3 =  50.0 +  (threeYearFrequency - 4) * 6.0;
+       let oneYearFrequency = count(oneYearMatchData);
+       let score3 =  50.0 +  (oneYearFrequency - 4) * 6.0;
 
        let maxS = max(score1,score2,score3);
        return min(maxS,99.0);

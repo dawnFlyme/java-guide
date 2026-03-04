@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +53,9 @@ public class DiseaseConvertUtils {
     public static void main(String[] args) {
         System.out.println(convertToScore("fosun_uhi_me_ten", "恶性肿瘤"));
         System.out.println(convertToScore("fosun_uhi_me_tag", "恶性肿瘤"));
+
+        LocalDateTime parse = LocalDateTime.parse("2025-11-03 10:00", DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        System.out.println(parse);
     }
 
     static String cleanStr(String str) {
@@ -68,16 +73,17 @@ public class DiseaseConvertUtils {
         //按疾病名称模糊匹配
         String value = diseaseKey.stream().filter(diseaseName::contains).findFirst().map(row::get).orElse(null);
         if (value != null){
+            System.out.println("diseaseName:"+value);
             return value;
         }
 
         //未匹配到将 将row中的key拆开为单个字符串 再进行contains匹配
-        for (String dKey : diseaseKey) {
-            List<String> singleCharList = dKey.chars().mapToObj(c -> String.valueOf((char) c)).collect(Collectors.toList());
-            if (singleCharList.stream().allMatch(diseaseName::contains)) {
-                return row.get(dKey);
-            }
-        }
+//        for (String dKey : diseaseKey) {
+//            List<String> singleCharList = dKey.chars().mapToObj(c -> String.valueOf((char) c)).collect(Collectors.toList());
+//            if (singleCharList.stream().allMatch(diseaseName::contains)) {
+//                return row.get(dKey);
+//            }
+//        }
         return defaultScore;
     }
 }

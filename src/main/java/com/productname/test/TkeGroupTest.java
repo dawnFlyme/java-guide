@@ -38,9 +38,9 @@ public class TkeGroupTest {
 
 //        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 
-//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
-        String aesKey = "a24RE6K_6TbUvJRe";
+//        String aesKey = "a24RE6K_6TbUvJRe";
 //        String aesKey = "fq4Swlq_sTkvmZYJ";
 
 
@@ -72,14 +72,13 @@ public class TkeGroupTest {
 
         peopleList.add(People.builder()
                 .name("单珊").idCard("321084194506061672").phone("18331960177")
-                .birthday("1913/03/18").insureProvince("35").insureCity("3707").sex("1").build());
+                .birthday("1953/03/18").insureProvince("37").insureCity("3707").sex("1").build());
 
 
 
+        Company company = CompanyData.buildCompany("众惠财险", "test", "G001001");
 
-        Company company = CompanyData.buildCompany("众惠人寿", "prod", "G001001");
-
-        String Url = CompanyData.getUrl(company, "prod");
+        String Url = CompanyData.getUrl(company, "local");
 
         List<JSONObject> jsonObjects = new ArrayList<>();
         peopleList.forEach(people -> {
@@ -87,13 +86,13 @@ public class TkeGroupTest {
 
             jsonObject.putOpt("idMd5", MD5.create().digestHex(people.getIdCard()));
             jsonObject.putOpt("nameMd5", MD5.create().digestHex(people.getName()));
-            jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
+//            jsonObject.putOpt("phoneMd5", MD5.create().digestHex(people.getPhone()));
 
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
             try {
                 jsonObject.putOpt("idAes", AesUtils.encrypt(people.getIdCard(), aesKey));
                 jsonObject.putOpt("nameAes", AesUtils.encrypt(people.getName(), aesKey));
-                jsonObject.putOpt("phoneAes", AesUtils.encrypt(people.getPhone(), aesKey));
+//                jsonObject.putOpt("phoneAes", AesUtils.encrypt(people.getPhone(), aesKey));
             } catch (Exception ignored) {
 
             }
@@ -141,7 +140,7 @@ public class TkeGroupTest {
         tkeGroupRequestParam.setDigest(IdUtil.fastSimpleUUID().toUpperCase());
         tkeGroupRequestParam.setBizContent(AesUtils.encrypt(jsonStr, aesKey));
         tkeGroupRequestParam.setVersion("1.0");
-        tkeGroupRequestParam.setAesVersion("v1");
+        tkeGroupRequestParam.setAesVersion("v0");
 
 
         System.out.println("请求参数：" + jsonStr);
