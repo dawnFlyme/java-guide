@@ -1,0 +1,174 @@
+############################################################################
+### 如果没有查询该数据源，则变量为 nil;
+##百融云创-身份证而要素验证
+##百融云创-行为风险评分
+############################################################################
+
+println(" start fin_v008001_v1... ");
+
+## 1~19随机分
+fn randomScore(score){
+    return  score < 1 ? floor(rand()*18 + 1) : score;
+}
+
+###调整百融-财务评分
+let br1 = 0.0;
+let br2 = 0.0;
+let br3 =  0.0;
+let br4 =  0.0;
+
+##是否财务行为高风险  财务行为高风险标签
+let financialLabelList = seq.set();
+if (bairong_v2 != nil) {
+
+    ## 身份证而要素验证
+    if(bairong_v2.id_check_result != nil){
+       br1 = (bairong_v2.id_check_result == '2' || bairong_v2.id_check_result == 2) ? 50.44 : 0.0;
+       if(br1 > 50.0){
+          seq.add(financialLabelList, '姓名，证件号不匹配');
+       }
+    }
+
+    if(bairong_v2.bfscoreintegrated != nil){
+           let brScore = decimal(bairong_v2.bfscoreintegrated);
+
+            ## (1)bfscoreintegrated:
+            ##当bfscoreintegrated=97.9时，评分为53.5；
+            ##当bfscoreintegrated=96.9时，评分为52.5；
+            ##当bfscoreintegrated=95时，评分为51.5。
+           if(brScore == 97.9){
+              br2 =  53.0 + 0.66M;
+              seq.add(financialLabelList, '失信被执行人');
+           }elsif(brScore == 96.9){
+              br2 =  52.0 + 0.66M;
+              seq.add(financialLabelList, '限制消费人员');
+           }elsif(brScore == 95.0){
+              br2 =  51.0 + 0.66M;
+              seq.add(financialLabelList, '金融机构黑名单');
+           }
+
+           ## (2)借贷类:
+           ##min(max(bftl_id_m6_nbank_passorg, bftl_cell_m6_nbank_passorg), 9)*10 + min(max(bftl_id_m6_nbank_passnum, bftl_cell_m6_nbank_passnum), 9)
+           ##bfscoreintegrated和借贷类评分取小
+           let  id_m6_nbank_passorg = bairong_v2.bftl_id_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passorg) : 0;
+           let  cell_m6_nbank_passorg = bairong_v2.bftl_cell_m6_nbank_passorg != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passorg) : 0;
+
+           ###20250417调整 拒保率太高
+           if(id_m6_nbank_passorg >= 3.0){
+              id_m6_nbank_passorg = id_m6_nbank_passorg - 3.0;
+           }
+
+           if(cell_m6_nbank_passorg >= 3.0){
+              cell_m6_nbank_passorg = cell_m6_nbank_passorg - 3.0;
+           }
+
+           let  id_nbank_passnum = bairong_v2.bftl_id_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_id_m6_nbank_passnum) : 0;
+           let  cell_nbank_passnum = bairong_v2.bftl_cell_m6_nbank_passnum != nil ? decimal(bairong_v2.bftl_cell_m6_nbank_passnum) : 0;
+
+           br3 = min(max(id_m6_nbank_passorg, cell_m6_nbank_passorg), 9)*10 +  min(max(id_nbank_passnum, cell_nbank_passnum), 9) + 0.66M;
+
+
+           let maxNum = max(id_nbank_passnum, cell_nbank_passnum);
+           let maxOrg = max(id_m6_nbank_passorg, cell_m6_nbank_passorg);
+           if(br3 > 50.0){
+              let label = '半年内在'+maxOrg+'家非银行机构借贷'+maxNum+'次';
+              seq.add(financialLabelList, label);
+           }
+    }
+
+}
+
+
+println("br1 = " + br1);
+println("br2 = " + br2);
+println("br3 = " + br3);
+
+##新增融信二要素
+let rx1 = -1.0;
+if(rongxin_IdCardTwoCheck != nil){
+   rx1 = (rongxin_IdCardTwoCheck.id_check_result == 2) ? 50.44 : 0.0;
+   if(rx1 > 50.0){
+      seq.add(financialLabelList, '姓名，证件号不匹配');
+   }
+}
+
+println("rx1 = " + rx1);
+
+
+
+
+let br7 = -1.0;
+let br8 = -1.0;
+
+##是否职业高风险 高风险职业名称
+###2、职业风险等级：如下两者取大
+   ##1）职业评分=OccupationalRiskGradation_occupationalriskgrade=E时，评分=45；D时，评分=40；其他=25
+   ##2）行业评分=max(55+(OccupationalRiskGradation_industryriskgrade-7)*8,25)
+if(bairong_v2_insurance != nil && bairong_v2_insurance.OccupationalRiskGradation != nil){
+  ###{"occupationalriskgrade":"E","bus_type":"5011","industryriskgrade":"5","ind_cate2":"50","ind_cate1":"E"}
+  let industryriskgrade = bairong_v2_insurance.OccupationalRiskGradation.industryriskgrade;
+  if(industryriskgrade != nil && industryriskgrade != ''){
+      let industryriskgradeVal = decimal(industryriskgrade);
+      br7 = 55.0 + (industryriskgradeVal - 7.0) * 8.0;
+      br7 = max(br7,25.0) + 0.44M;
+  }
+
+  let occupationalriskgrade = bairong_v2_insurance.OccupationalRiskGradation.occupationalriskgrade;
+  if(occupationalriskgrade != nil && occupationalriskgrade != ''){
+      if(occupationalriskgrade == 'E'){
+          br8 = 45.0 + 0.44M;
+      }elsif(occupationalriskgrade == 'D'){
+          br8 = 40.0 + 0.44M;
+      }else{
+          br8 = 25.0 + 0.44M;
+      }
+  }
+
+  if(br7 > 50.0 || br8 > 50.0){
+      if(bairong_v2_insurance.OccupationalRiskGradation.bus_type != nil){
+         highOccupRiskLabel = occupationConvertV2('OccupationalRiskGradation',bairong_v2_insurance.OccupationalRiskGradation.bus_type);
+         seq.add(financialLabelList, highOccupRiskLabel);
+      }
+   }
+}
+
+println("br7 = " + br7);
+println("br8 = " + br8);
+
+
+let br9 = -1.0;
+###获取团伙欺诈
+###等级3、涉赌涉诈：
+##1）评分=frg_list_level*5
+if(bairong_v2_portrait != nil && bairong_v2_portrait.FraudRelation_g != nil){
+    let frg_list_level = bairong_v2_portrait.FraudRelation_g.list_level;
+    if(frg_list_level != nil && frg_list_level != ''){
+       let frg_list_levelVal = decimal(frg_list_level);
+       br9 = frg_list_levelVal * 5.0 + 0.44M;
+       if(br9 >= 50.0){
+           seq.add(financialLabelList, '涉赌涉诈');
+       }
+    }
+}
+println("br9 = " + br9);
+
+let finalFinanceScore = randomScore(max(br2,br3,br4));
+
+### 身份证二要素验证和行为风险的评分取大
+let finalBehaviorScore  = randomScore(max(br1,rx1,br7,br8,br9));
+
+let scoreMap = seq.map();
+
+println("finalFinanceScore = " + finalFinanceScore);
+println("finalBehaviorScore = " + finalBehaviorScore);
+
+seq.put(scoreMap,'financialScore',finalFinanceScore);
+seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+seq.put(scoreMap,'healthScore',0.0);
+
+###额外属性
+let riskLabel = string.join(financialLabelList,';');
+println('riskLabel='+riskLabel);
+seq.put(scoreMap,'riskLabel',riskLabel);
+
+return scoreMap;
