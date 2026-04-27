@@ -37,7 +37,7 @@ public class HospitalConvertV2Utils {
                 HOSPITAL_MAP.put(ruleCode, icdList.get(0), icdList.get(1));
             }
         }
-        LOGGER.info("[HospitalConvertV2Utils] rowKeySet is {}, map size is {}", HOSPITAL_MAP.rowKeySet(), HOSPITAL_MAP.size());
+        System.out.println(String.format("[HospitalConvertV2Utils] rowKeySet is %s, map size is %d", HOSPITAL_MAP.rowKeySet(), HOSPITAL_MAP.size()));
     }
 
     static String cleanStr(String str) {
@@ -52,8 +52,10 @@ public class HospitalConvertV2Utils {
         Map<String, String> row = HOSPITAL_MAP.row(ruleSourceCode);
         Set<String> hospitalKey = row.keySet();
 
+
         //按医院名称模糊匹配
         String value = hospitalKey.stream().filter(hospitalName::contains).findFirst().map(row::get).orElse(null);
+
         if (value != null){
             return value;
         }

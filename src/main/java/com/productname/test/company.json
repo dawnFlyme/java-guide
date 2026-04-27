@@ -1,12 +1,27 @@
 {
   "test": [
     {
+      "name_cn_all": "前海人寿",
+      "name_en_simple": "前海人寿",
+      "name": "风控部门",
+      "app_id": "IAx3WeYfdyXi5sHY",
+      "app_secret_key": "KIsKdSCfhAEJ2DhVQulT1oypyHnmMVzq"
+    },
+    {
+      "name_cn_all": "海峡保险",
+      "name_en_simple": "海峡保险",
+      "name": "风控部门",
+      "app_id": "IAybcP3trAUHkvHZ",
+      "app_secret_key": "B2YcIaduDOH47UaJJlIztZh3jV5jDD4L"
+    },
+    {
       "name_cn_all": "慧择保险",
       "name_en_simple": "慧择保险",
       "name": "风控部门",
       "app_id": "IAM85YCYgiakc1sq",
       "app_secret_key": "eNXtnrpqUVO89tpC8adzfAIo4LdRsnNR"
-    },    {
+    },
+    {
       "name_cn_all": "泰乐保险",
       "name_en_simple": "泰乐保险",
       "name": "风控部门",
@@ -427,6 +442,27 @@
     }
   ],
   "prod": [
+    {
+      "name_cn_all": "海峡保险",
+      "name_en_simple": "海峡保险",
+      "name": "风控部门",
+      "app_id": "IApHtJwtWqUHoLEJ",
+      "app_secret_key": "IAGNIfey8LEq0j0XfIOutgiAFe6zSqvf"
+    },
+    {
+      "name_cn_all": "亚太财险",
+      "name_en_simple": "亚太财险",
+      "name": "风控部门",
+      "app_id": "IAFEOJ79SgW7p7eK",
+      "app_secret_key": "71b2tXZbkUASTb4xt4a9pQrPLMjt08qo"
+    },
+    {
+      "name_cn_all": "金慧数科",
+      "name_en_simple": "金慧数科",
+      "name": "风控部门",
+      "app_id": "IAnzB7oYTQg5tUb9",
+      "app_secret_key": "36KoLDFyeiwRMMtY5ciEXOam7yhDIjMt"
+    },
     {
       "name_cn_all": "大家人寿",
       "name_en_simple": "大家",

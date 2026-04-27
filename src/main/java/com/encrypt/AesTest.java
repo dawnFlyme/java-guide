@@ -10,38 +10,7 @@ import java.util.Random;
 
 public class AesTest {
     public static void main(String[] args) throws UnsupportedEncodingException {
-        byte[] skData = new byte[16];
-        Random rand = new SecureRandom();
-        rand.nextBytes(skData);
-        String plainSk = DatatypeConverter.printBase64Binary(skData);
-
-
-        byte[] bytes = DatatypeConverter.parseBase64Binary(plainSk);
-
-        String s = new String(bytes, StandardCharsets.UTF_8);
-
-
-        int len = 32;
-        int f =0;
-        char[] pwd = new char[len];
-        for(int i = 0 ; i<len;i++){
-            //随机生成0，1，2三个数中的一个f，作为判断条件
-            f = (int)(Math.random()*3);
-            //System.out.println(f);
-            if(f==0){
-                //生成0-9之间的随机数字
-                pwd[i] = (char)('0'+Math.random()*10);
-            }else if(f==1){
-                //随机生成一个小写字母
-                pwd[i] = (char)('a'+ Math.random()*26);
-            }else
-                //随机生成一个大写字母
-                pwd[i] =(char)('A'+Math.random()*26);
-
-        }
-        String str = new String(pwd);
-        System.out.print(Base64Decoder.decodeStr(str).substring(0,16));
-//        System.out.print(getCode(16));
+        System.out.println(buildFzSyncCompanySql("IAljTHZvqCrcpsII", "2026-03-12", "2026-04-13"));
 
     }
 
@@ -63,5 +32,11 @@ public class AesTest {
         return new String(arr);
     }
 
+    public static String buildFzSyncCompanySql(String appIdIn, String startDate, String endDate) {
+        String sql = "INSERT INTO log_fz_api_call  SELECT  *  FROM log_api_call where\n" +
+                "app_id in (" + appIdIn + ") and api_type_name !='理赔' and to_char(create_date,'YYYY-MM-DD') between  '" + startDate + "' and '" + endDate + "' or (app_id ='IAljTHZvqCrcpsII' and to_char(create_date,'YYYY-MM-DD') between  '" + startDate + "' and '" + endDate + "' and api_type_name !='理赔'   and product_code in ('40378','43105','43101','44002','46289','47498','50377'))\n" +
+                "ON CONFLICT(serial_no,api_no) DO NOTHING;";
+         return sql;
+    }
 
 }

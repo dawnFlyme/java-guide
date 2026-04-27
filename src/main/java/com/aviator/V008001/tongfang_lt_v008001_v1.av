@@ -645,6 +645,16 @@ if(bairong_v2_portrait != nil && bairong_v2_portrait.FraudRelation_g != nil){
 println("br9 = " + br9);
 
 
+##新增融信二要素
+let rx1 = -1.0;
+if(rongxin_IdCardTwoCheck != nil){
+   rx1 = (rongxin_IdCardTwoCheck.id_check_result == 2) ? 60.44 : 0.0;
+   if(rx1 > 50.0){
+      seq.add(behaviorLabelList, '姓名，证件号不匹配');
+   }
+}
+println("rx1 = " + rx1);
+
 ##计算结果1-医疗评分：
   ##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
   ##（2）计算结果1=纳入计算范畴的医疗各数据源的调整后的评分取最大值；如果没有任何数据符合计算范畴，取5
@@ -670,7 +680,7 @@ let finalFinanceScore = randomScore(tmpMax2);
 ###计算结果3-行为评分（behaviorScore）：
    ##（1）行为各数据源（小数点后开始两位是44的评分），反馈的评分超过标准（含），纳入计算范畴
    ##（2）计算结果3=纳入计算范畴的财务行为各数据源的调整后的评分取最大；如果没有任何数据符合计算范畴，取5；
-let scorelist3 = seq.list(br6,br7,br8,br9);
+let scorelist3 = seq.list(br6,br7,br8,br9,rx1);
 println("score3 list = " + scorelist3);
 
 let tmpMax3 =  seq.max(scorelist3);

@@ -108,6 +108,7 @@ public class AesDemoUtil {
 
 
         System.out.println(encrypt(string, aesKey2));
+        System.out.println(decrypt("fHrAuh0SzCkpesKXrjyrTwEduCMp/JJLaUuMekb/L8o=", aesKey2));
 
     }
 

@@ -28,9 +28,9 @@ public class ChinaLifeTest {
         List<People> peopleList = new ArrayList<>();
 
 
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 //        String aesKey = "a24RE6K_6TbUvJRe";
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
         peopleList.add(People.builder()
                 .name("张晓飞").idCard("413026199503180933").phone("15201243425")
@@ -40,11 +40,15 @@ public class ChinaLifeTest {
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
                 .birthday("1953/03/18").insureProvince("50").sex("1").build());
 
+        peopleList.add(People.builder()
+                .name("曾明").idCard("320124197212073221").phone("13913361408")
+                .birthday("1972/12/07").insureProvince("32").sex("1").build());
 
-        Company company = CompanyData.buildCompany("中国人寿", "test", "A001001");
+
+        Company company = CompanyData.buildCompany("中国人寿", "prod", "A001001");
 
 
-        String Url = CompanyData.getUrl(company, "dev");
+        String Url = CompanyData.getUrl(company, "prod");
 
         String str = "authorContent=本人同意中国人寿保险股份有限公司向医疗机构、行政司法机关、单位和个人检索、调阅、摘抄、复印或其他方式获取任何本人或被保险人与投保申请相关的资料。\n" +
                 "本人谨此授权凡知道或拥有任何有关本人健康及其他情况的任何医疗机构、行政司法机关、单位或个人，均可将有关资料提供给中国人寿保险股份有限公司。本人愿意承担由此产生的一切\n" +
@@ -91,7 +95,8 @@ public class ChinaLifeTest {
             jsonObject.putOpt("productName", "beetest");
             jsonObject.putOpt("productCode", "bee001");
             jsonObject.putOpt("channelName", "bee");
-            jsonObject.putOpt("authorContent", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
+//            jsonObject.putOpt("authorContent", "https://web.bee-tech.cn/baoxiangongsi/yangguang/yszc.pdf");
+            jsonObject.putOpt("authorAgreementUrl", "https://yxz.bee-tech.cn/static-oss/oss/region/za/object/location/tke/chinalife/pdf/20260410/4194ec3bed2049a5b645f9379735c8df.pdf?md5=RO_N37xQgcWCi-kjj3Yh3Q&expires=2091170096");
             jsonObject.putOpt("occupationName", "police");
             jsonObject.putOpt("occupationGrade", "6");
             jsonObject.putOpt("insureProvince", people.getInsureProvince());
@@ -101,7 +106,7 @@ public class ChinaLifeTest {
             jsonObject.remove("digest");
 
 
-            jsonObject.putOpt("productNumber", "TKE3011,TKE5001");
+            jsonObject.putOpt("productNumber", "TKE3011");
 
 
             List<String> unSin = new ArrayList<>();
@@ -133,10 +138,10 @@ public class ChinaLifeTest {
 
             System.out.println(jsonObject.toStringPretty());
 
-            String sm4Key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
+//            String sm4Key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
 
             //prod
-//        String sm4Key = "DC29886F96FFA3DF2786F18166958EF5";
+        String sm4Key = "DC29886F96FFA3DF2786F18166958EF5";
 
 
             String encryptEcb = Sm4Util.encryptECB(sm4Key, jsonObject.toString());

@@ -39,6 +39,8 @@ public enum RuleSourceCodeV2 {
     MEDEX_MZ("medex_mz", "零免赔医疗分数对应表"),
     DJBX_LIFE("djbx_life", "大家保险寿险分数对应规则"),
     MEDEX_V8("medex_v8", "一般医疗V8分数对应表"),
+    SCOR_LE("scor_le", "法再两全寿险分数对应表"),
+    SCOR_L("scor_l", "法再寿险分数对应表"),
     ;
 
     private String code;

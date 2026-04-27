@@ -666,6 +666,81 @@ if(bairong_v2_portrait != nil && bairong_v2_portrait.FraudRelation_g != nil){
 
 println("br9 = " + br9);
 
+##中银保信风险标签和财务标签
+let cbitScore = -1.0;
+let cbitS1 = -1.0;
+let cbitS2 = -1.0;
+let cbitS3 = -1.0;
+let cbitS4 = -1.0;
+let cbitS5 = -1.0;
+let cbitS6 = -1.0;
+let cbitS7 = -1.0;
+if (Cbit_LifeInsurance != nil && Cbit_LifeInsurance.DsDetail != nil) {
+    println("cbitRiskTag = " + Cbit_LifeInsurance.DsDetail.riskTag);
+    if (Cbit_LifeInsurance.DsDetail.riskTag != nil && Cbit_LifeInsurance.DsDetail.riskTag != "") {
+        ###Ⅴ|Ⅲ|Ⅲ|Y|N.A.|N.A|N.A
+        ###1、累计保额提示
+        ###2、寿险非正常核保结论
+        ###3、健康险非正常核保结论                    ##论
+        ###4、重疾理赔史
+        ###5、特定疾病理赔史
+        ###6、慢性病理赔史
+        ###7、非正常理赔结论
+        let cbitRiskTag = Cbit_LifeInsurance.DsDetail.riskTag;
+        let cbitRiskTagList = string.split(cbitRiskTag,"\\|",-1);
+
+        ###累计保额提示返回结果为Ⅱ/Ⅲ/Ⅳ/Ⅴ任意一项；
+        if(cbitRiskTagList[0] == 'Ⅱ' || cbitRiskTagList[0] == 'Ⅲ' || cbitRiskTagList[0] == 'Ⅳ' || cbitRiskTagList[0] == 'Ⅴ'){
+            cbitS1 = 51.0 + 0.85M;
+        }
+        println("cbitS1 = " + cbitS1);
+
+        ###寿险非正常核保结论Ⅰ赋值71分Ⅱ/Ⅲ61；
+        if(cbitRiskTagList[1] == 'Ⅰ'){
+            cbitS2 = 71.0 + 0.85M;
+        }elsif(cbitRiskTagList[1] == 'Ⅱ' || cbitRiskTagList[1] == 'Ⅲ'){
+            cbitS2 = 61.0 + 0.85M;
+        }
+        println("cbitS2 = " + cbitS2);
+
+        ###健康险非正常核保结论Ⅰ赋值71分Ⅱ/Ⅲ61
+        if(cbitRiskTagList[2] == 'Ⅰ'){
+            cbitS3 = 71.0 + 0.85M;
+        }elsif(cbitRiskTagList[2] == 'Ⅱ' || cbitRiskTagList[2] == 'Ⅲ'){
+            cbitS3 = 61.0 + 0.85M;
+        }
+        println("cbitS3 = " + cbitS3);
+
+        ##重疾理赔史Y；
+        if(cbitRiskTagList[3] == 'Y'){
+             djbx_life_v008001_v1.av = 71.0 + 0.85M;
+        }
+        println("cbitS4 = " + cbitS4);
+
+        ##特定 疾病理赔史Y；
+        if(cbitRiskTagList[4] == 'Y'){
+            cbitS5 = 71.0 + 0.85M;
+        }
+        println("cbitS5 = " + cbitS5);
+
+        ##慢性病理赔史Y；
+        if(cbitRiskTagList[5] == 'Y'){
+            cbitS6 = 71.0 + 0.85M;
+        }
+        println("cbitS6 = " + cbitS6);
+
+        ##非正常理赔结论Y
+        if(cbitRiskTagList[6] == 'Y'){
+            cbitS7 = 71.0 + 0.85M;
+        }
+        println("cbitS7 = " + cbitS7);
+    }
+    cbitScore = max(cbitS1,cbitS2,cbitS3,cbitS4,cbitS5,cbitS6,cbitS7);
+}
+cbitScore = randomScore(cbitScore);
+println("cbitScore = " + cbitScore);
+
+
 
 ##计算结果1-医疗评分：
   ##（1）医疗各数据源反馈的评分超过标准（含），纳入计算范畴
@@ -704,16 +779,18 @@ let finalBehaviorScore = randomScore(tmpMax3);
 
 let scoreMap = seq.map();
 
-let riskScore = max(finalMedexScore,finalFinanceScore,finalBehaviorScore);
+let riskScore = max(finalMedexScore,finalFinanceScore,finalBehaviorScore,cbitScore);
 
 println("finalMedexScore = " + finalMedexScore);
 println("finalFinanceScore = " + finalFinanceScore);
 println("finalBehaviorScore = " + finalBehaviorScore);
+println("cbitScore = " + cbitScore);
 println("finalriskScore = " + riskScore);
 
 seq.put(scoreMap,'healthScore',finalMedexScore);
 seq.put(scoreMap,'financialScore',finalFinanceScore);
 seq.put(scoreMap,'behaviorScore',finalBehaviorScore);
+seq.put(scoreMap,'cbitScore',cbitScore);
 seq.put(scoreMap,'riskScore',riskScore);
 
 
@@ -725,6 +802,5 @@ seq.put(scoreMap,'financialLabel',financialLabel);
 let behaviorLabel = string.join(behaviorLabelList,';');
 println('behaviorLabel='+behaviorLabel);
 seq.put(scoreMap,'behaviorLabel',behaviorLabel);
-
 
 return scoreMap;

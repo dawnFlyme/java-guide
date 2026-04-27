@@ -95,9 +95,15 @@ println("br2 = " + br2);
 println("br3 = " + br3);
 println("br4 = " + br4);
 
+##新增融信二要素
+let rx1 = -1.0;
+if(rongxin_IdCardTwoCheck != nil){
+   rx1 = (rongxin_IdCardTwoCheck.id_check_result == 2) ? 50.5 : 0.0;
+}
+println("rx1 = " + rx1);
 
 ### 身份证二要素验证和行为风险的评分取大
-let finalBehaviorScore = randomScore(max(br1,br2,br3));
+let finalBehaviorScore = randomScore(max(br1,br2,br3,rx1));
 
 
 ## 收入分数

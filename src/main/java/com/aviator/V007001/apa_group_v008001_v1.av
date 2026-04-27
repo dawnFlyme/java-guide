@@ -713,10 +713,10 @@ if (source != nil && source.type == 'corp') {
          seq.add(corpScoreList, 91.0);
     }
 
-    ##企业行政处罚信息查询	BizAdminPenaltySea	存在处罚记录	40	存在行政处罚记录
+    ##企业行政处罚信息查询	BizAdminPenaltySea	存在处罚记录	30	存在行政处罚记录
     if(brcorp_BizAdminPenaltySea != nil && brcorp_BizAdminPenaltySea.adminPenaltyFlag == '1'){
          seq.add(labelList, '存在行政处罚记录');
-         seq.add(corpScoreList, 24.0);
+         seq.add(corpScoreList, 30.0);
     }
 
     ##企业司法拍卖信息查询	BizJudicialAuctionSea	存在司法拍卖记录	90	存在司法拍卖记录
@@ -802,7 +802,7 @@ if (source != nil && source.type == 'corp') {
              let val = mapConvert('group_area',province);
              if(val == '1'){
                  seq.add(labelList, '高风险地区：' + province);
-                 seq.add(corpScoreList, 40.0);
+                 seq.add(corpScoreList, 30.0);
              }
 
              if(city != nil && city != ''){
@@ -810,7 +810,7 @@ if (source != nil && source.type == 'corp') {
                 let val = mapConvert('group_area', str);
                 if(val == '1'){
                     seq.add(labelList, '高风险地区：' + str);
-                    seq.add(corpScoreList, 40.0);
+                    seq.add(corpScoreList, 30.0);
                  }
              }
 
@@ -819,7 +819,7 @@ if (source != nil && source.type == 'corp') {
                 let val = mapConvert('group_area', str);
                 if(val == '1'){
                     seq.add(labelList, '高风险地区：' + str);
-                    seq.add(corpScoreList, 40.0);
+                    seq.add(corpScoreList, 30.0);
                 }
              }
           }
@@ -855,11 +855,11 @@ if (source != nil && source.type == 'corp') {
           }
 
           if(decimal(registeredCapital) <= 50000){
-              seq.add(labelList, '注册资本较低，为' + registeredCapital + '元');
-              seq.add(corpScoreList, 30.0);
+              ###seq.add(labelList, '注册资本较低，为' + registeredCapital + '元');
+              seq.add(corpScoreList, 0.0);
           }elsif(decimal(registeredCapital) > 50000 && decimal(registeredCapital) <= 100000){
-              seq.add(labelList, '注册资本较低，为' + registeredCapital + '元');
-              seq.add(corpScoreList, 24.0);
+              ###seq.add(labelList, '注册资本较低，为' + registeredCapital + '元');
+              seq.add(corpScoreList, 0.0);
           }
        }
 

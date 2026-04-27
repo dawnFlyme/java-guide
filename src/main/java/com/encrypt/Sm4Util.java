@@ -90,12 +90,15 @@ public class Sm4Util {
         Security.addProvider(new BouncyCastleProvider());
     }
 
+
+
     public static void main(String[] args) {
 
-        String key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
+
+//        String key = "E259FBF83B2BF95CC5F0015DA2CB75BB";
 
         //prod
-//        String key = "DC29886F96FFA3DF2786F18166958EF5";
+        String key = "DC29886F96FFA3DF2786F18166958EF5";
 
         @Language("JSON") String cipher = "{\n" +
                 "  \"birthday\": \"1970/01/03\",\n" +
@@ -133,7 +136,7 @@ public class Sm4Util {
 //            System.out.println(json);
 //
              //dd6b9aae073244cf9aa777e379706c96e3f6b0b966e435cc2fcdf1d645452116ea95c94c5409cebe0c6974969398e6c4a50300736263b59a0fb3926efbc73fa97703df86f2626b595f882991fa8b8b3c9b6bd725bbd593ae588a75c25285e1b43ece7441f515fce093d5ad6a75187db1425235b1bde6acc44a4d407201210b73c4602b9e4a7670555d021a371d22bfb585f1d51b610d769c7860b60b7d92dff34955ab0897cb61325fee37df016dd9ae83b936e66afae837fbedf1a2b723289159036729d2a89c4af27a40a8b807325613377fa968d23cd9eccec06257a2e6df0f3b2e3ee599f799621045840683ac619d0128797ddec3af09eb577b72f71dc2eaf21ab662f576e29cc78036bd1745c4c9f89fd5ae229d1e8b03c19b91b3f70e4d9b0e0c5b559ebd13d53281c3c19ac14a1d8906bb2372fa60f512c9f3677f1a46c2f75629bc8b081702b7fc6eb2fc01
-            System.out.println(decryptECB(key,"b25d5305a4e8639749ed430899454dc5343ef725687b25fad5260f4a35591bbd533ff0811865d3e6d770a490590ef55b20c051ec6159ba783f41a666b2a41bf5f3542ea4e116ac9ee644fe71c3ffd967f90cf941daa85580628b21afd579b199c4e2da52640cccdb7bbc2c70523a3903fc67639fad459884ad8729bf43180f7eaf102c952046a97115b49a7bc7488fec7358685a992d91b80d85aabbb213ab127ae75dddf54fbb8cf21ce6b9dcc17cbae46841696ed01ca2c95d3805c45be8b21ff1442e5966c3d9f81582e18076024cfe1d76da38a5d03d26fd51589fea4a47b04bfb9caa261214915686441fbd7cdac90b1176751bf085db363f7f31fe4d30e567fab6e736b362dcb9bdee9ca3f1ce674419ed58b6dd6fac96b59a87ef9cc54482bf0e6267c2728182e9347dc3a17dfb1e1a5870c525c85943159ed0333def"));
+            System.out.println(decryptECB(key,"aa283e58cc51c490ad4ce2c9d61a7ddd538ded1cf2ae080be01b09185f9330ad0a83a7fb1ebe15da2aafa4b876390402b7a6e29da759211b4dbb552cedb990b26b029eb8115bc68b11264ce519fdf6149a89c790b9574cf557233a6845aa46fd997877503e1aa18cc1d10578e23dbdf3"));
         } catch (Exception exception) {
             exception.printStackTrace();
         }

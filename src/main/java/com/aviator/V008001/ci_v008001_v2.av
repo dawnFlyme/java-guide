@@ -196,6 +196,7 @@ fn calcHospitalScore(dsDetail){
        ##360天内
        let nzd360MatchData = filter(dsDetail, lambda(x) -> diff_date(x.clinicDate,now) <= 360   end);
        let nzd360Num = calcHospitalNum(nzd360MatchData);
+       println("nzd360Num="+ nzd360Num);
        let score4 = getHospitalBaseScore(nzd360MatchData) +  (nzd360Num - 2) * 5.0;
        println("score4="+ score4);
 

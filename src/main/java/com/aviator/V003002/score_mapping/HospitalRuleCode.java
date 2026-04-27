@@ -13,6 +13,8 @@ public enum HospitalRuleCode {
     MEDEX_MZ("mz", "零免赔医疗医院名称分数对应规则"),
     MEDEX_V8("medex_v8", "一般医疗v8医院名称分数对应规则"),
     PAA("paa", "意外津贴医院名称分数对应规则"),
+    SCOR_LE("scor_le", "法再两全寿险医院名称分数对应规则"),
+    SCOR_L("scor_l", "法再寿险医院名称分数对应规则"),
     ;
 
     private String code;

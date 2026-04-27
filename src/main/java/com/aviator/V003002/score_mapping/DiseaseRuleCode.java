@@ -14,6 +14,8 @@ public enum DiseaseRuleCode {
     MEDEX_MZ("mz", "零免赔医疗疾病名称分数对应规则"),
     MEDEX_V8("medex_v8", "一般医疗v8疾病名称分数对应规则"),
     PAA("paa", "意外津贴疾病名称分数对应规则"),
+    SCOR_LE("scor_le", "法再两全寿险疾病名称分数对应规则"),
+    SCOR_L("scor_l", "法再寿险疾病名称分数对应规则"),
     ;
 
     private String code;

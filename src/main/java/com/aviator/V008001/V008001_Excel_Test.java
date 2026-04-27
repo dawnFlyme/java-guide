@@ -24,11 +24,11 @@ public class V008001_Excel_Test {
     public static void main(String[] args) {
 
 
-        ArrayList<String> strings = Lists.newArrayList("pam");
+        ArrayList<String> strings = Lists.newArrayList("scor_le");
 
         strings.forEach(s -> {
 
-        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V008001/"+s+"_v008001_v1.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V008001/scor_le_v008001_v1.av";
 
 
         AviatorInit.Init();

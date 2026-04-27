@@ -50,7 +50,7 @@ public class PDFTest {
     public static void export() {
         try {
             // pdf模板所在路径，就是网站制作好后下载的pdf模板路径
-            String fileName = "E:\\ALearn\\java-guide\\src\\main\\java\\com\\pdf\\test.pdf";
+            String fileName = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/pdf/authorize_template.pdf";
             PdfReader reader = new PdfReader(fileName);
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             PdfStamper ps = new PdfStamper(reader, bos);
@@ -83,7 +83,7 @@ public class PDFTest {
             InputStream inputStream = new ByteArrayInputStream(bos.toByteArray());
             String fileName2 = makeUploadFileName(IdUtil.fastUUID(), "pdf");
 
-            FileUtil.writeFromStream(inputStream, "E:\\ALearn\\java-guide\\src\\main\\java\\com\\pdf\\test2.pdf");
+            FileUtil.writeFromStream(inputStream, "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/pdf/test2221.pdf");
 
 //            PutObjectArgs putObjectArgs = PutObjectArgs.builder()
 //                    .bucket(bucket)

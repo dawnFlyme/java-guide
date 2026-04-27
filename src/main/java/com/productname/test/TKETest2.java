@@ -37,7 +37,7 @@ public class TKETest2 {
     public static void generatedigest() throws Exception {
 
 
-        Company company = CompanyData.buildCompany("中意人寿", "test", "CL006001");
+        Company company = CompanyData.buildCompany("前海人寿", "test", "A001001");
 
 
 
@@ -57,7 +57,7 @@ public class TKETest2 {
 
 //        String request = "aesVersion=v1;birthday=1992/02/11;channelName=慧择;digest=CF11AEBB9F2ACB967C5D4936614158DF;id=652828199202112419;idAes=OIDKeN0ZBXVrx/ytZgIlIL9oTul5rZx/BC6dfC4IaU0=;idMd5=4bd373e66671113fa174698220e82c1d;insureProvince=41;name=梁雨晨;nameAes=NL+oJK6oc54CqQMAqnIXzQ==;nameMd5=a65c7a61927d3fdb362d44879b958726;payYearsLimit=5;phoneAes=4m2btBWowCbjbgMQvNlXGg==;phoneMd5=ff282eefe27f3b540a57f19e476329b4;securityYearsLimit=3;sex=1;timestamp=1688474058871;authorAgreementUrl=https://lisprd.e-guofu.com/auth/AuthFile.jsp?authkey=800c69821b8b8647787be9fcda30939aae21170d;";
 
-        String request = "birthday=2000/01/01;insureProvince=11;authorContent=本人因向中意人寿申请理赔业务，特向中意人寿授权如下:个人信息本人同意并授权中意人寿在本人理赔业务申请阶段及业务存续期间，基于本人理赔业务审查审核与后续管理的目的,向本人或中意人寿必要的合作伙伴及第三方机构收集有关本人的非敏感个人信息。中意人寿有权出于办理理赔业务的需要，就收集到的本人的非敏感个人信息开展处理活动。非敏感个人信息包括但不限于：本人的姓名、性别、国籍、职业、联系地址、联系方式、工作单位、有效身份证件（类型、号码和有效期 限）等信息。处理活动包括：存储、使用、加工、传输、提供、删除等行为。敏感个人信息本人同意并授权中意人寿在本人理赔业务申请阶段及业务存续期间，基于本人理赔业务审查审核与后续管理的目的,向本人或中意人寿必要的合 作伙伴及第三方机构收集有关本人的敏感个人信息。中意人寿有权出于办理理赔业务的需要，就收集到的本人的敏感个人信息开展处理活动。敏感个人信息包括但不限于：本人的生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等，以及不满十四周岁未成年人的个人 信息。处理活动包括：存储、使用、加工、传输、提供、删除等行为。;aesVersion=v1;phoneMd5=7609af77436539e819cf20056e6729a7;idAes=GhpgHnosuaAboGe7F9KIBb6HeNOiis8EfPUgLEXTNYY=;nameAes=aFA2/tS8Ei/pz/+DHpGBQw==;sex=1;channel=6;reqSerialNo=;productName=中意守护挚爱2.0定期寿险（互联网专属）;nameMd5=8d9f0be2bc28644dd6385ea7d4f2b572;phoneAes=NIepsP8RBrzdbs5aDaMqQg==;productCode=Z047;idMd5=f5d0f7b5b339e9413c7a6b75e522ba63;digest=102606BD228598284CFD4B2E345D0AD8;modelNumber=L;channelName=专业保险中介;insureCity=1100;returnType=1;timestamp=1768789987655;";
+        String request = "birthday=1985/06/25;insureProvince=43;phoneMd5=83d1ed81a36095d9e8f932054a6746e0;idAes=sGmiRIACP4KplvFDk8RneTNsQbQ7LuBg7ZN9j7Z/7IY=;effectiveTime=;authorAgreementUrl=https://appsit.qhins.com/mit-picture/yf/agreement/34a04485-954b-49de-ae9a-1ab105c3c176.png;occupationName=;channel=1;reqSerialNo=;policyNo=;productName=短期重疾险;nameMd5=b0fae41af7bbc74b299b702a3571faed;idMd5=29113fe98867dbe5cefe68fec9ef9d14;insurePolicy=;digest=800E82F0724F576E9621AD321B964A49;insureCity=4304;timestamp=1776823821474;aesVersion=v1;nameAes=61Qf2Q/LDT+DaFOVHn1arw==;occupationGrade=;sex=0;socialIdentity=9;securityYearsLimit=0;phoneAes=fUDMPLFWyli9sbrGIlWe3g==;productCode=QHMOBILE_MALL_SL105;payYearsLimit=0;modelNumber=CI;channelName=前海保";
 
         JSONObject jsonObject = dealLogAccessDetail(request);
 
@@ -69,7 +69,7 @@ public class TKETest2 {
         Object[] arr = jsonObject.keySet().toArray();
         Arrays.sort(arr);
         for (Object key : arr) {
-            if (StrUtil.isNotBlank(String.valueOf(jsonObject.get(key))) && !"timestamp".equals(key) && !"authorAgreementFile".equals(key)) {
+            if (StrUtil.isNotBlank(String.valueOf(jsonObject.get(key))) && !"timestamp".equals(key) &&!"authorAgreementFile".equals(key)) {
                 if (key.equals("insurePolicy")) {
                     stringBuilder.append(jsonObject.getBigDecimal((String) key).toPlainString()).append("_");
                 }else{
@@ -94,7 +94,7 @@ public class TKETest2 {
         for (Object key : jsonObject.keySet()) {
             try {
 
-                curlBuilder.append(key).append("=").append(URLEncoder.encode(jsonObject.get(key).toString(), StandardCharsets.UTF_8.name())).append("&");
+                curlBuilder.append(key).append("=").append(URLEncoder.encode(jsonObject.get(key).toString(), StandardCharsets.UTF_8.name())).append(";");
 
 
 //                    curlBuilder.append(key).append("=").append(jsonObject.get(key).toString()).append(";");

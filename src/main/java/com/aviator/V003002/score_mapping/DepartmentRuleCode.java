@@ -14,6 +14,8 @@ public enum DepartmentRuleCode {
     MEDEX_V8("medex_v8", "一般医疗v8科室名称分数对应规则"),
     PAA("paa", "意外津贴科室分数对应规则"),
     DJBX_LIFE_LT("djbx_lt", "大家定寿科室分数对应规则"),
+    SCOR_LE("scor_le", "法再两全寿险科室分数对应规则"),
+    SCOR_L("scor_l", "法再寿险科室分数对应规则"),
     ;
 
     private String code;

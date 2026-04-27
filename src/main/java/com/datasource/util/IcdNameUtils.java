@@ -22,7 +22,7 @@ public class IcdNameUtils {
 
     static {
 
-            String icdMapping = FileUtil.readUtf8String("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V003002\\icdconvert\\icd_score_convert.csv");
+            String icdMapping = FileUtil.readUtf8String("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V003002/icdconvert/icd_score_convert.csv");
             String[] tmp = icdMapping.split("\n", -1);
             for (String tmp2 : tmp) {
                 String[] tmp3 = tmp2.split("\t");

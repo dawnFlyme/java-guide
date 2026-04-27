@@ -36,9 +36,9 @@ public class TkeGroupTest {
         JSONArray params = new JSONArray();
 
 
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
+        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
 
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
+//        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
 
 //        String aesKey = "a24RE6K_6TbUvJRe";
 //        String aesKey = "fq4Swlq_sTkvmZYJ";
@@ -49,36 +49,43 @@ public class TkeGroupTest {
          * 张十七 152222199704017260
          * 张十六 152222199604010627
          */
-        peopleList.add(People.builder()
-                .name("张十八").idCard("152222199804019087").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("21").insureCity("3707").sex("1").build());
+//        peopleList.add(People.builder()
+//                .name("张十八").idCard("152222199804019087").phone("15201243425")
+//                .birthday("1953/03/18").insureProvince("21").insureCity("3707").sex("1").build());
+//
+//        peopleList.add(People.builder()
+//                .name("张十七").idCard("152222199704017260").phone("15201243425")
+//                .birthday("1953/03/18").insureProvince("50").insureCity("3707").sex("1").build());
+//
+//
+//        peopleList.add(People.builder()
+//                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
+//                .birthday("1913/03/18").insureProvince("35").insureCity("3707").sex("1").build());
+//
+//
+//        peopleList.add(People.builder()
+//                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
+//                .birthday("1913/03/18").insureProvince("35").insureCity("3707").sex("1").build());
+//
+//
+//
+//
+//        peopleList.add(People.builder()
+//                .name("单珊").idCard("321084194506061672").phone("18331960177")
+//                .birthday("1953/03/18").insureProvince("37").insureCity("3707").sex("1").build());
+//
+
+
 
         peopleList.add(People.builder()
-                .name("张十七").idCard("152222199704017260").phone("15201243425")
-                .birthday("1953/03/18").insureProvince("50").insureCity("3707").sex("1").build());
-
-
-        peopleList.add(People.builder()
-                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1913/03/18").insureProvince("35").insureCity("3707").sex("1").build());
-
-
-        peopleList.add(People.builder()
-                .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
-                .birthday("1913/03/18").insureProvince("35").insureCity("3707").sex("1").build());
-
-
-
-
-        peopleList.add(People.builder()
-                .name("单珊").idCard("321084194506061672").phone("18331960177")
+                .name("42068319891009341X").idCard("42068319891009341X").phone("18331960177")
                 .birthday("1953/03/18").insureProvince("37").insureCity("3707").sex("1").build());
 
 
 
-        Company company = CompanyData.buildCompany("众惠财险", "test", "G001001");
+        Company company = CompanyData.buildCompany("北京一蜂科技", "prod", "G001001");
 
-        String Url = CompanyData.getUrl(company, "local");
+        String Url = CompanyData.getUrl(company, "prod");
 
         List<JSONObject> jsonObjects = new ArrayList<>();
         peopleList.forEach(people -> {
@@ -114,11 +121,11 @@ public class TkeGroupTest {
 
         TkeGroupBizParam tkeGroupBizParam = new TkeGroupBizParam();
         tkeGroupBizParam.setModelNumber("PA");
-        tkeGroupBizParam.setCorpName("北京东方通科技股份有限公司");
-        tkeGroupBizParam.setCorpUsCreditCode("91110000633636471E");
-        tkeGroupBizParam.setCorpOwnerName("黄永军");
-        tkeGroupBizParam.setCorpOwnerIdCard("329255196911307086");
-        tkeGroupBizParam.setCorpOwnerPhone("18239825131");
+        tkeGroupBizParam.setCorpName("武汉璟燊建筑工程有限公司");
+        tkeGroupBizParam.setCorpUsCreditCode("91420102MABPPQ2P4A");
+        tkeGroupBizParam.setCorpOwnerName("");
+        tkeGroupBizParam.setCorpOwnerIdCard("");
+        tkeGroupBizParam.setCorpOwnerPhone("");
         tkeGroupBizParam.setInsureProvince(11);
         tkeGroupBizParam.setInsureCity(1120);
         tkeGroupBizParam.setInsuredNum(5);

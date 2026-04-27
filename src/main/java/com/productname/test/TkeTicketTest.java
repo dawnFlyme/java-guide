@@ -1,10 +1,8 @@
 package com.productname.test;
 
-import cn.hutool.crypto.digest.MD5;
-import cn.hutool.json.JSONArray;
+ import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
-import com.encrypt.AesUtils;
-import org.apache.commons.codec.digest.DigestUtils;
+ import org.apache.commons.codec.digest.DigestUtils;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -30,11 +28,6 @@ public class TkeTicketTest {
         JSONArray params = new JSONArray();
 
 
-//        String aesKey = "aM4qskk1mvKukP6AcVMzDP4SNmQIf8Yo";
-//        String aesKey = "a24RE6K_6TbUvJRe";
-        String aesKey = "UePjBg1PQJ944nSsk3NOY1s882VDe63V";
-
-
 
         peopleList.add(People.builder()
                 .name("蜂测壹").idCard("120223201309210094").phone("15201243425")
@@ -48,11 +41,19 @@ public class TkeTicketTest {
             JSONObject jsonObject = new JSONObject(true);
 
 
+            jsonObject.putOpt("productType", "1");
             jsonObject.putOpt("fpdm", "00060225");
             jsonObject.putOpt("fphm", "0000054658");
             jsonObject.putOpt("fpje", "19342.45");
             jsonObject.putOpt("jym", "yex47s");
             jsonObject.putOpt("kprq", "2025-07-28");
+
+
+            jsonObject.putOpt("fpdm", "4180125");
+            jsonObject.putOpt("fphm", "108596251");
+            jsonObject.putOpt("fpje", "1000");
+            jsonObject.putOpt("jym", "daf6f9");
+            jsonObject.putOpt("kprq", "2025-01-01");
 
             jsonObject.putOpt("timestamp", System.currentTimeMillis());
             String serialNo = GeneratorUtils.genSerialNo();

@@ -1,6 +1,7 @@
 package com.taiping;
 
 import cn.hutool.core.date.DateUtil;
+import com.aviator.V003002.icdconvert.DsIcdCodeAndScoreConvert;
 import com.datasource.DsUnifiedDetail;
 import com.datasource.util.DsDetailDealUtil;
 import com.dsjson.DataSourceCode;
@@ -150,6 +151,9 @@ public class MedexDetailUtil {
                     String diagnosticCode = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
                     String diagnosticName = x.stream().map(DsUnifiedDetail::getDiagnosticName).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
 
+                    String diagnosticScore = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank)
+                            .flatMap(k -> Arrays.stream(k.split("/"))).map(DsIcdCodeAndScoreConvert::getIcdScoreByCode).distinct().collect(Collectors.joining("/"));
+
                     //出院日期取最大值
                     String dischDate = x.stream().map(DsUnifiedDetail::getDischDate).filter(StringUtils::isNotBlank).distinct().max(Comparator.comparing(DateUtil::parseDate)).orElse("");
 
@@ -157,6 +161,7 @@ public class MedexDetailUtil {
                     String department = x.stream().map(DsUnifiedDetail::getDepartment).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
 
                     DsUnifiedDetail dsUnifiedDetail = x.get(0);
+                    dsUnifiedDetail.setDiagnosticScore(diagnosticScore);
                     dsUnifiedDetail.setDiagnosticCode(diagnosticCode);
                     dsUnifiedDetail.setDiagnosticName(diagnosticName);
                     dsUnifiedDetail.setDischDate(dischDate);

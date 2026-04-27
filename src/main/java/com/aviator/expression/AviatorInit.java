@@ -39,6 +39,7 @@ public class AviatorInit {
         AviatorEvaluator.addFunction(new DiseaseConvertFunction());
         AviatorEvaluator.addFunction(new HospitalConvertV2Function());
         AviatorEvaluator.addFunction(new OccupationConvertV2Function());
+        AviatorEvaluator.addFunction(new Score2IcdConvertFunction());
 //        AviatorEvaluator.addFunction(new PlusFunction());
 //        AviatorEvaluator.addFunction(new MapFunction());
     }

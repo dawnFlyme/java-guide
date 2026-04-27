@@ -44,7 +44,7 @@ public class CostConvertFunction extends AbstractFunction {
                 mappingVal = CostConvertUtils.convertToScore(mapFlag, version, key.doubleValue());
                 break;
         }
-        logger.info("CostConvertFunction call code: {},version: {},key:{} ,mappingVal:{}", mapFlag, version, key, mappingVal);
+        System.out.println(String.format("CostConvertFunction call code: %s,version: %s,key:%s ,mappingVal:%s", mapFlag, version, key, mappingVal));
 
         return new AviatorDouble(mappingVal) {
         };

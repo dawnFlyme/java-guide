@@ -18,8 +18,7 @@ public class FIN_V007001_Test_Single {
     public static void main(String[] args) {
 
 
-//        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V007001/fin_v007001_v1.av";
-        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V008001/lt_v008001_v1.av";
+        String avPath = "/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V007001/fin_v007001_v1.av";
 
 
         AviatorInit.Init();

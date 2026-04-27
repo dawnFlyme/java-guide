@@ -23,7 +23,7 @@ public class DsIcdCodeAndScoreConvert {
 
     static {
 
-        String icdMapping = FileUtil.readString("E:\\ALearn\\java-guide\\src\\main\\java\\com\\aviator\\V003002\\icdconvert\\icd_code_convert.csv", StandardCharsets.UTF_8);
+        String icdMapping = FileUtil.readString("/Users/xiaofei.zhang/WorkSpace/java-guide/src/main/java/com/aviator/V003002/icdconvert/icd_code_convert.csv", StandardCharsets.UTF_8);
 
         String[] tmp = icdMapping.split("\n", -1);
         for (String tmp2 : tmp) {
