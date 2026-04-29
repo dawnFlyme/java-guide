@@ -88,6 +88,7 @@ public class MedexDetailUtil {
 
         return riskInfoList;
     }
+
     public static Map<String, Map<String, Object>> flatMedexRuleParam(Map<String, Map<String, Object>> outputMapScore) {
         outputMapScore.values().removeIf(Objects::isNull);
 
@@ -103,87 +104,90 @@ public class MedexDetailUtil {
             return finalOutputMapScore;
         }
 
-        //多个医疗数据源合并处理
-        List<DsUnifiedDetail> allMedex = new ArrayList<>();
-        outputMapScore.keySet().stream().filter(includeMedexDs::contains).forEach(dsKey -> {
-            final Map<String, Object> medexMap = outputMapScore.getOrDefault(dsKey, new HashMap<>());
-            if (medexMap != null) {
-                if (medexMap.containsKey(MEDEX_DS_DETAIL_KEY)) {
-                    final List<DsUnifiedDetail> unifiedDetails = (List<DsUnifiedDetail>) medexMap.getOrDefault(MEDEX_DS_DETAIL_KEY, null);
-                    List<DsUnifiedDetail> dsUnifiedDetailList= JacksonUtil.parseList(unifiedDetails, DsUnifiedDetail.class);
-                    if (dsUnifiedDetailList != null && !dsUnifiedDetailList.isEmpty()) {
-                        allMedex.addAll(dsUnifiedDetailList);
+        try {
+            //多个医疗数据源合并处理
+            List<DsUnifiedDetail> allMedex = new ArrayList<>();
+            outputMapScore.keySet().stream().filter(includeMedexDs::contains).forEach(dsKey -> {
+                final Map<String, Object> medexMap = outputMapScore.getOrDefault(dsKey, new HashMap<>());
+                if (medexMap != null) {
+                    if (medexMap.containsKey(MEDEX_DS_DETAIL_KEY)) {
+                        final List<DsUnifiedDetail> unifiedDetails = JacksonUtil.parseList(medexMap.getOrDefault(MEDEX_DS_DETAIL_KEY, null), DsUnifiedDetail.class);
+                        if (unifiedDetails != null && !unifiedDetails.isEmpty()) {
+                            allMedex.addAll(unifiedDetails);
+                        }
                     }
                 }
-            }
-        });
-        List<DsUnifiedDetail> summaryList = allMedex.stream().distinct().collect(Collectors.toList());
+            });
+            List<DsUnifiedDetail> summaryList = allMedex.stream().distinct().collect(Collectors.toList());
 
-        //医疗数据查询后，按就诊日期，医院，类型（门诊，门诊）进行分组，对诊断ICD，疾病名称，费用取最大值
-        //分组前置数据处理
-        summaryList = summaryList.stream().peek(x -> {
-            if (x.getClinicDate() == null) {
-                x.setClinicDate("");
-            }
-            if (x.getMedicalType() == null) {
-                x.setMedicalType("");
-            }
-            if (x.getDiagnosticName() == null) {
-                x.setDiagnosticName("");
-            }
-            if (x.getCost() == null) {
-                x.setCost(0.0);
-            }
-        }).collect(Collectors.toList());
-
-
-        //门诊数据分组后 按 是否存在ICD，疾病名称，以及费用最大值 获取数据
-        summaryList = summaryList.stream()
-                .collect(Collectors.groupingBy(x -> x.getClinicDate() + x.getHospitalName() + x.getMedicalType()))
-                .values().stream().map(x -> {
-                    if (x.size() == 1){
-                        return x.get(0);
-                    }
-                    //获取费用最大值的记录
-                    Double cosMax = x.stream().map(DsUnifiedDetail::getCost).distinct().max(Comparator.comparing(k -> k)).orElse(0.0);
-
-                    //icd 以及 疾病名称 合并处理
-                    String diagnosticCode = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
-                    String diagnosticName = x.stream().map(DsUnifiedDetail::getDiagnosticName).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
-
-                    String diagnosticScore = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank)
-                            .flatMap(k -> Arrays.stream(k.split("/"))).map(DsIcdCodeAndScoreConvert::getIcdScoreByCode).distinct().collect(Collectors.joining("/"));
-
-                    //出院日期取最大值
-                    String dischDate = x.stream().map(DsUnifiedDetail::getDischDate).filter(StringUtils::isNotBlank).distinct().max(Comparator.comparing(DateUtil::parseDate)).orElse("");
-
-                    //合并科室数据
-                    String department = x.stream().map(DsUnifiedDetail::getDepartment).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
-
-                    DsUnifiedDetail dsUnifiedDetail = x.get(0);
-                    dsUnifiedDetail.setDiagnosticScore(diagnosticScore);
-                    dsUnifiedDetail.setDiagnosticCode(diagnosticCode);
-                    dsUnifiedDetail.setDiagnosticName(diagnosticName);
-                    dsUnifiedDetail.setDischDate(dischDate);
-                    dsUnifiedDetail.setCost(cosMax);
-                    dsUnifiedDetail.setDepartment(department);
-                    return dsUnifiedDetail;
-                })
-                .collect(Collectors.toList());
+            //医疗数据查询后，按就诊日期，医院，类型（住院，门诊）进行分组，对诊断ICD，疾病名称，费用取最大值
+            //分组前置数据处理
+            summaryList = summaryList.stream().peek(x -> {
+                if (x.getClinicDate() == null) {
+                    x.setClinicDate("");
+                }
+                if (x.getMedicalType() == null) {
+                    x.setMedicalType("");
+                }
+                if (x.getDiagnosticName() == null) {
+                    x.setDiagnosticName("");
+                }
+                if (x.getCost() == null) {
+                    x.setCost(0.0);
+                }
+            }).collect(Collectors.toList());
 
 
-        DsDetailDealUtil.DsV3UnifiedRuleParam dsV3UnifiedRuleParam = DsDetailDealUtil.buildUnifiedRuleParam(summaryList);
+            //住院数据分组后 按 是否存在ICD，疾病名称，以及费用最大值 获取数据
+            summaryList = summaryList.stream()
+                    .collect(Collectors.groupingBy(x -> x.getClinicDate() + x.getHospitalName() + x.getMedicalType()))
+                    .values().stream().map(x -> {
+                        if (x.size() == 1) {
+                            return x.get(0);
+                        }
+                        //获取费用最大值的记录
+                        Double cosMax = x.stream().map(DsUnifiedDetail::getCost).distinct().max(Comparator.comparing(k -> k)).orElse(0.0);
 
-        Map<String, Object> medexMap = JacksonUtil.parseObject(dsV3UnifiedRuleParam, Map.class);
+                        //icd 以及 疾病名称 合并处理
+                        String diagnosticCode = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
+                        String diagnosticName = x.stream().map(DsUnifiedDetail::getDiagnosticName).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
 
-        medexMap.put(MEDEX_DS_DETAIL_KEY, summaryList);
+                        String diagnosticScore = x.stream().map(DsUnifiedDetail::getDiagnosticCode).filter(StringUtils::isNotBlank)
+                                .flatMap(k -> Arrays.stream(k.split("/"))).map(DsIcdCodeAndScoreConvert::getIcdScoreByCode).distinct().collect(Collectors.joining("/"));
 
-        finalOutputMapScore.put(MEDEX_DS_SUMMARY_KEY, medexMap);
-        outputMapScore.put(MEDEX_DS_SUMMARY_KEY, medexMap);
-        outputMapScore.put("lingtu_v2", medexMap);
 
+                        //出院日期取最大值
+                        String dischDate = x.stream().map(DsUnifiedDetail::getDischDate).filter(StringUtils::isNotBlank).distinct().max(Comparator.comparing(DateUtil::parseDate)).orElse("");
+
+                        //合并科室数据
+                        String department = x.stream().map(DsUnifiedDetail::getDepartment).filter(StringUtils::isNotBlank).flatMap(k -> Arrays.stream(k.split("/"))).distinct().collect(Collectors.joining("/"));
+
+                        DsUnifiedDetail dsUnifiedDetail = x.get(0);
+                        dsUnifiedDetail.setDiagnosticCode(diagnosticCode);
+                        dsUnifiedDetail.setDiagnosticName(diagnosticName);
+                        dsUnifiedDetail.setDischDate(dischDate);
+                        dsUnifiedDetail.setCost(cosMax);
+                        dsUnifiedDetail.setDepartment(department);
+                        dsUnifiedDetail.setDiagnosticScore(diagnosticScore);
+                        return dsUnifiedDetail;
+                    })
+                    .collect(Collectors.toList());
+
+
+            DsDetailDealUtil.DsV3UnifiedRuleParam dsV3UnifiedRuleParam = DsDetailDealUtil.buildUnifiedRuleParam(summaryList);
+
+            Map<String, Object> medexMap = JacksonUtil.parseObject(dsV3UnifiedRuleParam, Map.class);
+
+            medexMap.put(MEDEX_DS_DETAIL_KEY, summaryList);
+
+            finalOutputMapScore.put(MEDEX_DS_SUMMARY_KEY, medexMap);
+            outputMapScore.put(MEDEX_DS_SUMMARY_KEY, medexMap);
+        } catch (Exception e) {
+            logger.error("[flatMedexRuleParam] 医疗数据合并处理失败 error is {}", Throwables.getStackTraceAsString(e));
+        }
         return finalOutputMapScore;
     }
+
 
 
     public static Map<String, Map<String, Object>> flatMedexRuleParam( List<DsUnifiedDetail> allMedex) {
@@ -258,7 +262,7 @@ public class MedexDetailUtil {
         Map<String, Map<String, Object>> outputMapScore = new HashMap<>();
 
         Map<String, Object> map1 = new HashMap<>();
-        map1.put("DsDetail", JacksonUtil.parseList("[{\"clinicDate\":\"2024-03-04\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":100.86},{\"clinicDate\":\"2024-07-21\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":228.16},{\"clinicDate\":\"2024-02-26\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":30.06},{\"clinicDate\":\"2024-07-31\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":21.84},{\"clinicDate\":\"2024-04-29\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":82.0},{\"clinicDate\":\"2024-04-04\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":163.69},{\"clinicDate\":\"2024-04-15\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":54.3},{\"clinicDate\":\"2025-05-19\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":67.74},{\"clinicDate\":\"2024-02-23\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":103.67},{\"clinicDate\":\"2025-01-28\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":103.26},{\"clinicDate\":\"2025-12-16\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学校医院\",\"department\":\"雪莲山内科诊室一\",\"cost\":36.2},{\"clinicDate\":\"2024-05-19\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"眼科门诊\",\"cost\":48.44},{\"clinicDate\":\"2024-05-08\",\"dischDate\":\"\",\"medicalType\":\"门诊\",\"diagnosticName\":\"\",\"diagnosticCode\":\"\",\"diagnosticScore\":\"\",\"hospitalName\":\"新疆医科大学第二附属医院\",\"department\":\"神经内科门诊\",\"cost\":27.7}]",
+        map1.put("DsDetail", JacksonUtil.parseList("[{\"cost\":6112.56,\"dischDate\":\"2024-04-03\",\"clinicDate\":\"2024-04-03\",\"medicalType\":\"住院\",\"hospitalCode\":\"ew09wyJ4E83\",\"hospitalName\":\"西安市人民医院（西安市第四医院）\",\"diagnosticCode\":\"H35/H52\",\"diagnosticName\":\"脉络膜新生血管/高度近视\",\"diagnosticScore\":\"35.028/35.041\"},{\"cost\":1249.33,\"dischDate\":\"2024-05-30\",\"clinicDate\":\"2024-05-30\",\"medicalType\":\"住院\",\"hospitalCode\":\"ew09wyJ4E83\",\"hospitalName\":\"西安市人民医院（西安市第四医院）\",\"diagnosticCode\":\"H35/H52\",\"diagnosticName\":\"脉络膜新生血管/高度近视\",\"diagnosticScore\":\"35.028/35.041\"},{\"cost\":1977.74,\"dischDate\":\"2024-08-22\",\"clinicDate\":\"2024-08-22\",\"medicalType\":\"住院\",\"hospitalCode\":\"ew09wyJ4E83\",\"hospitalName\":\"西安市人民医院（西安市第四医院）\",\"diagnosticCode\":\"H35/H52\",\"diagnosticName\":\"脉络膜新生血管/高度近视\",\"diagnosticScore\":\"35.028/35.041\"}]",
                 DsUnifiedDetail.class));
 
         outputMapScore.put(DataSourceCode.YINSHU.getCode(), map1);

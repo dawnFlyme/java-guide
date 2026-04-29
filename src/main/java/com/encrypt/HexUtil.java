@@ -1,7 +1,7 @@
 package com.encrypt;
 
 
-import com.sun.xml.internal.ws.util.UtilException;
+import cn.hutool.core.exceptions.UtilException;
 import org.apache.commons.lang3.StringUtils;
 
 import java.awt.*;
@@ -202,7 +202,7 @@ public class HexUtil {
     private static int toDigit(char ch, int index) {
         int digit = Character.digit(ch, 16);
         if (digit < 0) {
-            throw new UtilException("Illegal hexadecimal character {} at index {}", ch, index);
+            throw new UtilException("Illegal hexadecimal character {} at index {}");
         } else {
             return digit;
         }

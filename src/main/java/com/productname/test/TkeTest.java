@@ -89,13 +89,13 @@ public class TkeTest {
                 .birthday("1954/03/18").insureProvince("14").sex("1").build());
 
 
-        Company company = CompanyData.buildCompany("融盛保险", "test", "A001001");
+        Company company = CompanyData.buildCompany("复星联合", "test", "A001001");
 
-        String Url = CompanyData.getUrl(company, "real_test");
+        String Url = CompanyData.getUrl(company, "test");
         peopleList.forEach(people -> {
             JSONObject jsonObject = new JSONObject(true);
 
-            jsonObject.putOpt("modelNumber", "PA");
+            jsonObject.putOpt("modelNumber", "MZ");
 //            jsonObject.putOpt("productNumber", "01");
 //            jsonObject.putOpt("policyNo", "1111111111");
 //            jsonObject.putOpt("returnType", "2");
